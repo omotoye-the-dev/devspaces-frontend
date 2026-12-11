@@ -1,18 +1,9 @@
-import type { JSX } from "react";
 import { FiBook, FiVideo, FiCode, FiFolder } from "react-icons/fi";
 import { LuGraduationCap, LuWrench } from "react-icons/lu";
-
-export interface NewPartDraft {
-  id: string;
-  title: string;
-  description?: string;
-  accessType: 0 | 1;
-  contentUrl?: string;
-  partFile?: File | null;
-}
-
-export type ResourceCategoryType =
-  "courses" | "documentation" | "books" | "videos" | "repositories" | "tools";
+import type {
+  CategoryConfig,
+  ResourceCategoryType,
+} from "@/features/resources/types/resources.types";
 
 export const CATEGORY_NAMES: Record<ResourceCategoryType, string> = {
   documentation: "Documentation",
@@ -22,31 +13,6 @@ export const CATEGORY_NAMES: Record<ResourceCategoryType, string> = {
   repositories: "Repository",
   tools: "Tool",
 };
-
-export type UploadMode = "url" | "file";
-
-export interface NewResourcePayload {
-  title: string;
-  category: ResourceCategoryType;
-  uploadMode: UploadMode;
-  url?: string;
-  file?: File | null;
-  coverImage?: string | null;
-  description: string;
-  tags: string[];
-}
-
-export interface CategoryConfig {
-  id: ResourceCategoryType;
-  label: string;
-  icon: JSX.Element;
-  defaultMode: UploadMode;
-  urlPlaceholder: string;
-  urlHint: string;
-  fileLabel: string;
-  fileAccept: string;
-  fileHint: string;
-}
 
 export const CATEGORIES: CategoryConfig[] = [
   {

@@ -7,9 +7,6 @@ export function InputSection(): JSX.Element {
   const [emailVal, setEmailVal] = useState("user@invalid-domain");
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 2. INPUT COMPONENT                                                       */}
-      {/* ========================================================================= */}
       <section
         id="input"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"

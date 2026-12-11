@@ -10,21 +10,7 @@ import type { ResourceListItem } from "@/features/resources/types/resources.type
 import { getDiscussionHistory } from "@/features/discussions/api/discussionApi";
 import type { Discussion } from "@/features/discussions/types/discussions.types";
 import { cn } from "@/shared/lib/utils/cn";
-
-type HistoryFilter = "all" | "article" | "resource" | "discussion";
-
-type HistoryEntry = {
-  id: string;
-  type: Exclude<HistoryFilter, "all">;
-  title: string;
-  description: string;
-  category: string;
-  author: string;
-  createdAt: string;
-  timeLabel: string;
-  route: string;
-  accent: string;
-};
+import type { HistoryEntry, HistoryFilter } from "@/features/history/types/history.types";
 
 const HISTORY_ACCENTS = [
   "bg-primary",

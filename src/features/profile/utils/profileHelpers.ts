@@ -1,4 +1,4 @@
-import type { UserActivityItem } from "@/features/profile/api/user.api";
+import type { UserActivityItem } from "@/features/profile/types/profile.types";
 
 export function describeActivity(item: UserActivityItem): string {
   const type = item.targetType.toLowerCase();

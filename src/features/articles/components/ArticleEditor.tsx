@@ -69,7 +69,6 @@ export function ArticleEditor({
       coverImageAlt: initialData?.coverImageAlt ?? "",
       tagNames: initialData?.tagNames ?? [],
       status: initialData?.status ?? "draft",
-      // scheduledFor: initialData?.scheduledFor ?? "",
       visibility: initialData?.visibility ?? "public",
       series: initialData?.series ?? "",
       readingTime: initialData?.readingTime ?? 0,
@@ -97,17 +96,14 @@ export function ArticleEditor({
     }
   }, [titleValue, setValue, initialData]);
 
-  // Word & Character count calculations
   const characterCount = contentValue.length;
   const wordCount = contentValue.trim() ? contentValue.trim().split(/\s+/).length : 0;
   const computedReadingTime = Math.ceil(wordCount / 200);
 
-  // Sync computed reading time into the form payload
   useEffect(() => {
     setValue("readingTime", computedReadingTime, { shouldValidate: false });
   }, [computedReadingTime, setValue]);
 
-  // Before you publish checklist calculation (2/4, 3/4, 4/4)
   const checklist = [
     { label: "Add a title", isMet: titleValue.trim().length >= 3 },
     { label: "Add at least one tag", isMet: tagNamesValue.length >= 1 },
@@ -115,7 +111,6 @@ export function ArticleEditor({
     { label: "Write at least 300 characters", isMet: characterCount >= 300 },
   ];
 
-  // Insert markdown syntax into content textarea at current cursor position
   const insertMarkdown = (before: string, after: string = "") =>
     applyMarkdown(
       textareaRef.current,
@@ -199,7 +194,6 @@ export function ArticleEditor({
       className={`w-full font-inter bg-background text-text min-h-screen ${isFullscreen ? "fixed inset-0 z-50 overflow-y-auto bg-white p-6" : "p-4 sm:p-6"}`}
     >
       <div className="max-w-360 mx-auto space-y-5">
-        {/* Top Header Bar */}
         <EditorHeader
           isEditing={isEditing}
           statusValue={statusValue}
@@ -209,11 +203,8 @@ export function ArticleEditor({
           onPublish={handleSubmit(handlePublishHandler)}
         />
 
-        {/* 3-Column Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* COLUMN 1: LEFT EDITOR (lg:col-span-5) */}
           <div className="lg:col-span-5 space-y-4">
-            {/* Cover Image Block */}
             <CoverImageCard
               fileInputRef={fileInputRef}
               coverImagePreview={coverImagePreview}
@@ -222,9 +213,7 @@ export function ArticleEditor({
               handleRemoveCoverImage={handleRemoveCoverImage}
             />
 
-            {/* Title & Tags Card */}
             <div className="bg-white border border-border rounded-xl p-4 shadow-2xs space-y-3">
-              {/* Article Title Input */}
               <div>
                 <input
                   type="text"
@@ -239,19 +228,15 @@ export function ArticleEditor({
 
               <div className="h-px bg-border/60" />
 
-              {/* Tags Input */}
               <TagInput
                 tags={tagNamesValue}
                 onChange={(tags) => setValue("tagNames", tags, { shouldValidate: true })}
               />
             </div>
 
-            {/* Formatting Toolbar & Writing Textarea */}
             <div className="bg-white border border-border rounded-xl shadow-2xs overflow-hidden flex flex-col">
-              {/* Toolbar */}
               <MarkdownToolbar insertMarkdown={insertMarkdown} />
 
-              {/* Textarea */}
               <div className="p-4 flex-1 min-h-90">
                 <textarea
                   {...contentRegisterRest}
@@ -268,7 +253,6 @@ export function ArticleEditor({
                 )}
               </div>
 
-              {/* Footer status bar */}
               <EditorStatusBar
                 wordCount={wordCount}
                 characterCount={characterCount}

@@ -26,9 +26,6 @@ export function SkeletonSection(): JSX.Element {
   };
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 11. SKELETON COMPONENT                                                   */}
-      {/* ========================================================================= */}
       <section
         id="skeleton"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -55,7 +52,6 @@ export function SkeletonSection(): JSX.Element {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Shapes */}
           <div className="p-4 bg-background/50 rounded-lg border border-border space-y-3">
             <span className="text-xs font-semibold text-text/60">Individual Shapes</span>
             <div className="space-y-3 bg-white p-3 rounded-md border border-border">
@@ -69,7 +65,6 @@ export function SkeletonSection(): JSX.Element {
             </div>
           </div>
 
-          {/* Paragraph Count */}
           <div className="p-4 bg-background/50 rounded-lg border border-border space-y-3">
             <span className="text-xs font-semibold text-text/60">
               Multi-line Paragraph (count=3)
@@ -79,7 +74,6 @@ export function SkeletonSection(): JSX.Element {
             </div>
           </div>
 
-          {/* Live Swap Simulation */}
           <div className="p-4 bg-background/50 rounded-lg border border-border space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-text/60">Live Card Swap</span>
@@ -105,7 +99,6 @@ export function SkeletonSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Reusable Nav & Sidebar Skeletons */}
         <div className="space-y-4 pt-4 border-t border-border">
           <span className="text-xs font-semibold text-text/60">
             Reusable Layout Skeletons (NavBarSkeleton &amp; SidebarSkeleton)

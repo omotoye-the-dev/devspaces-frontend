@@ -7,7 +7,6 @@ import { SectionHeader, Section, ResultRow } from "@/features/search/components/
 
 import type { GlobalSearch } from "@/features/search/hooks/useGlobalSearch";
 
-/** Dropdown under the search input: loading, recent searches, empty state or grouped results. */
 export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Element {
   const {
     setQuery,
@@ -41,7 +40,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
         "animate-in fade-in-0 slide-in-from-top-1 duration-150",
       )}
     >
-      {/* Loading shimmer */}
       {isLoading && (
         <div className="px-4 py-3 space-y-2.5">
           {[80, 65, 75, 55].map((w, i) => (
@@ -56,7 +54,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
         </div>
       )}
 
-      {/* Recent searches (no query) */}
       {!isLoading && showRecents && (
         <div>
           <SectionHeader icon={<HiOutlineClock className="w-3.5 h-3.5" />} label="Recent" />
@@ -79,7 +76,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
         </div>
       )}
 
-      {/* Empty state */}
       {!isLoading && showEmpty && (
         <div className="px-4 py-8 text-center">
           <MdOutlineSearch className="w-8 h-8 text-text/20 mx-auto mb-2" />
@@ -90,10 +86,8 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
         </div>
       )}
 
-      {/* Results */}
       {!isLoading && results.length > 0 && (
         <div className="py-1 max-h-120 overflow-y-auto hover-scrollbar">
-          {/* Articles */}
           {articles.length > 0 && (
             <Section
               icon={<FiFileText className="w-3.5 h-3.5" />}
@@ -117,7 +111,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
             </Section>
           )}
 
-          {/* Resources */}
           {resources.length > 0 && (
             <Section
               icon={<FiBox className="w-3.5 h-3.5" />}
@@ -141,7 +134,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
             </Section>
           )}
 
-          {/* Discussions */}
           {discussions.length > 0 && (
             <Section
               icon={<FiMessageSquare className="w-3.5 h-3.5" />}
@@ -165,7 +157,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
             </Section>
           )}
 
-          {/* Tags */}
           {tags.length > 0 && (
             <Section icon={<FiHash className="w-3.5 h-3.5" />} label="Tags">
               {tags.map((r) => (
@@ -181,7 +172,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
             </Section>
           )}
 
-          {/* People */}
           {people.length > 0 && (
             <Section
               icon={<FiUser className="w-3.5 h-3.5" />}
@@ -217,7 +207,6 @@ export function SearchDropdown({ search }: { search: GlobalSearch }): JSX.Elemen
             </Section>
           )}
 
-          {/* Footer: full search */}
           <div className="border-t border-border/50 px-4 py-2.5">
             <button
               type="button"

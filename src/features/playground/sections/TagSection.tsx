@@ -23,9 +23,6 @@ export function TagSection(): JSX.Element {
   };
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 6. TAG COMPONENT                                                         */}
-      {/* ========================================================================= */}
       <section
         id="tag"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -40,7 +37,6 @@ export function TagSection(): JSX.Element {
           <Tag variant="primary">Tag.tsx</Tag>
         </div>
 
-        {/* Variants */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">Variants</h3>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -54,7 +50,6 @@ export function TagSection(): JSX.Element {
           </div>
         </div>
 
-        {/* With Status Dots */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             With Status Indicator Dots
@@ -78,7 +73,6 @@ export function TagSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Sizes */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">Sizes</h3>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -94,7 +88,6 @@ export function TagSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Interactive Removable Tags */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">

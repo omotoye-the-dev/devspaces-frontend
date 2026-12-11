@@ -5,7 +5,6 @@ import { DiscussionCard } from "@/features/discussions/components";
 import { DiscussionLiveSync } from "@/features/discussions/components/DiscussionLiveSync";
 import type { UseDiscussionsPageResult } from "@/features/discussions/hooks/useDiscussionsPage";
 
-/** Loading skeletons, empty state or the discussion cards. */
 export function DiscussionsList({ page }: { page: UseDiscussionsPageResult }): JSX.Element {
   const {
     discussions,
@@ -50,7 +49,6 @@ export function DiscussionsList({ page }: { page: UseDiscussionsPageResult }): J
             ))}
           </div>
         ) : discussions.length === 0 ? (
-          /* Empty state when no discussions exist at all */
           <div className="bg-white border border-border rounded-lg p-6 sm:p-10 shadow-2xs">
             <EmptyState
               size="md"
@@ -70,7 +68,6 @@ export function DiscussionsList({ page }: { page: UseDiscussionsPageResult }): J
             />
           </div>
         ) : filteredDiscussions.length === 0 ? (
-          /* Empty state when filters return 0 results */
           <div className="bg-white border border-border rounded-lg p-6 sm:p-10 shadow-2xs">
             <EmptyState
               size="md"
@@ -95,11 +92,9 @@ export function DiscussionsList({ page }: { page: UseDiscussionsPageResult }): J
             />
           </div>
         ) : (
-          /* Reddit-like discussion post sequence */
           <div className="space-y-3">
             {filteredDiscussions.map((discussion) => (
               <div key={discussion.id}>
-                {/* Render-null SignalR sync — one connection per visible card */}
                 <DiscussionLiveSync id={discussion.id} onCounts={handleLiveCounts} />
                 <DiscussionCard
                   discussion={discussion}

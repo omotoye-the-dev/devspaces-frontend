@@ -1,8 +1,6 @@
 import { useLiveHub } from "@/shared/hooks/useLiveHub";
-import {
-  normalizeDiscussionUpdate,
-  type DiscussionCounts,
-} from "@/features/discussions/utils/liveUpdate";
+import { normalizeDiscussionUpdate } from "@/features/discussions/utils/liveUpdate";
+import type { DiscussionCounts } from "@/features/discussions/types/discussions.types";
 
 /**
  * Render-null component that subscribes to the SignalR live hub for a single

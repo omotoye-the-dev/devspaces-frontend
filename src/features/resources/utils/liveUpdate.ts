@@ -6,15 +6,8 @@
  * consumer (ResourceCard, ResourceDetailsPage, …) stays consistent.
  */
 
-export interface ResourceCounts {
-  upvoteCount?: number;
-  downvoteCount?: number;
-  viewCount?: number;
-  saveCount?: number;
-  downloadCount?: number;
-}
+import type { ResourceCounts } from "@/features/resources/types/resources.types";
 
-/** Returns `v` when it is a finite number, otherwise `undefined`. */
 const num = (v: unknown): number | undefined =>
   typeof v === "number" && Number.isFinite(v) ? v : undefined;
 
@@ -44,7 +37,6 @@ export function normalizeResourceUpdate(raw: unknown): ResourceCounts | null {
     Object.entries(out).filter(([, v]) => v !== undefined),
   ) as ResourceCounts;
 
-  // If nothing was recognised, return null so callers can bail early
   if (Object.keys(cleaned).length === 0) return null;
 
   return cleaned;

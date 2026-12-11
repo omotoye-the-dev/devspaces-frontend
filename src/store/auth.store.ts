@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type { AuthUser } from "@/features/auth/types/auth.types";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
 import { queryClient } from "@/shared/lib/queryClient";
+import type { AuthState } from "@/store/types/auth.types";
 
 const getDisplayName = (user?: AuthUser | null): string => {
   if (!user) return "User";
@@ -32,21 +33,6 @@ const persistUser = (user: AuthUser | null): void => {
 
   storage.set(STORAGE_KEYS.userName, getDisplayName(user));
 };
-
-interface AuthState {
-  user: AuthUser | null;
-  token: string | null;
-  refreshToken: string | null;
-  isAuthenticated: boolean;
-  setAuth: (
-    token: string,
-    refreshTokenOrUser?: string | AuthUser | null,
-    maybeUser?: AuthUser,
-  ) => void;
-  setUser: (user: AuthUser | null) => void;
-  setTokens: (token: string, refreshToken?: string | null) => void;
-  logout: () => void;
-}
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: storage.getJSON<AuthUser | null>(STORAGE_KEYS.user, null),

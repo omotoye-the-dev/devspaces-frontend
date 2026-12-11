@@ -1,5 +1,3 @@
-/** View models for the home feed and trending tab. */
-
 export interface Author {
   name: string;
   title: string;

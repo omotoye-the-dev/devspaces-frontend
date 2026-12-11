@@ -3,14 +3,10 @@ import { HiOutlineExclamationTriangle } from "react-icons/hi2";
 import { Modal } from "./Modal";
 import { Button } from "./Button";
 import { cn } from "@/shared/lib/utils/cn";
-import {
-  ConfirmDialogContext,
-  setGlobalConfirmDispatcher,
-  type ConfirmOptions,
-  type ConfirmRequest,
-} from "@/shared/hooks/useConfirmDialog";
-
-export type { ConfirmOptions, ConfirmVariant } from "@/shared/hooks/useConfirmDialog";
+import { ConfirmDialogContext, setGlobalConfirmDispatcher } from "@/shared/hooks/useConfirmDialog";
+import type { ConfirmOptions, ConfirmRequest } from "@/shared/types/confirm.types";
+export type { ConfirmOptions } from "@/shared/types/confirm.types";
+export type { ConfirmVariant } from "@/shared/types/confirm.types";
 
 export interface ConfirmDialogProviderProps {
   children: ReactNode;

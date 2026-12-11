@@ -50,7 +50,6 @@ export function DiscussionDetailModal({
   const [commentText, setCommentText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Most recent replies first
   const sortedComments = useMemo(
     () =>
       [...(discussion?.comments ?? [])].sort(
@@ -137,9 +136,7 @@ export function DiscussionDetailModal({
       }
     >
       <div className="space-y-6">
-        {/* Discussion Question Header & Body */}
         <div className="flex gap-4 items-start">
-          {/* Like column */}
           <div className="w-10 flex flex-col items-center bg-background/60 rounded-md p-1 border border-border/60 shrink-0 select-none">
             <button
               type="button"
@@ -171,13 +168,11 @@ export function DiscussionDetailModal({
             </span>
           </div>
 
-          {/* Main Question Content */}
           <div className="flex-1 min-w-0 space-y-3">
             <h1 className="text-xl font-bold text-text leading-snug tracking-tight">
               {discussion.title}
             </h1>
 
-            {/* Author bar */}
             <div className="flex items-center gap-2.5 py-1">
               <Avatar
                 size="sm"
@@ -200,12 +195,10 @@ export function DiscussionDetailModal({
               </div>
             </div>
 
-            {/* Question Details / Content */}
             <div className="text-sm text-text/80 whitespace-pre-wrap leading-relaxed bg-background/30 p-4 rounded-lg border border-border/50">
               {discussion.content}
             </div>
 
-            {/* Tags row */}
             {discussion.tags.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 {discussion.tags.map((tag) => (
@@ -226,7 +219,6 @@ export function DiscussionDetailModal({
               </div>
             )}
 
-            {/* Action Bar */}
             <div className="flex items-center gap-2 pt-2 text-xs text-text/60 border-t border-border/40">
               <button
                 type="button"
@@ -275,10 +267,8 @@ export function DiscussionDetailModal({
           </div>
         </div>
 
-        {/* Divider */}
         <hr className="border-border" />
 
-        {/* Comments / Answers Section */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-text flex items-center gap-2">
@@ -287,7 +277,6 @@ export function DiscussionDetailModal({
             </h2>
           </div>
 
-          {/* Comment composer */}
           <form onSubmit={handleCommentSubmit} className="space-y-2.5">
             <Textarea
               placeholder="What are your thoughts on this question? Share an answer or ask for clarification..."
@@ -308,7 +297,6 @@ export function DiscussionDetailModal({
             </div>
           </form>
 
-          {/* Comment List */}
           {discussion.comments.length === 0 ? (
             <div className="py-6 px-4 bg-background/50 rounded-lg border border-dashed border-border text-center">
               <EmptyState

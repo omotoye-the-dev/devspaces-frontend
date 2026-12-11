@@ -2,59 +2,25 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { FaRegEnvelope, FaArrowLeft, FaCheckCircle } from "react-icons/fa";
 import { IoLockClosedOutline } from "react-icons/io5";
 
-import {
-  FormInput,
-  Button,
-  defaultPasswordRequirements,
-  OtpInput,
-  ResendOtpButton,
-} from "@/shared/ui";
+import { FormInput, Button, OtpInput, ResendOtpButton } from "@/shared/ui";
 import { toast } from "@/shared/hooks/useToast";
 import { requestPasswordReset, resetPassword } from "@/features/auth/api/auth.api";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-
-// Step 1: Email Request Schema
-const emailStepSchema = z.object({
-  email: z
-    .string()
-    .regex(/^[^\s]/, "Email cannot start with a space")
-    .email("Please enter a valid email address"),
-});
-
-type EmailStepFormData = z.infer<typeof emailStepSchema>;
-
-// Step 2: OTP + New Password Schema
-const resetStepSchema = z
-  .object({
-    otp: z
-      .string()
-      .length(6, "OTP must be exactly 6 digits")
-      .regex(/^\d+$/, "OTP must contain only numbers"),
-    newPassword: z
-      .string()
-      .min(1, "Please enter a new password")
-      .refine((val) => defaultPasswordRequirements.every((req) => req.test(val)), {
-        message: "Please satisfy all password requirements",
-      }),
-    confirmPassword: z.string().min(1, "Please confirm your new password"),
-  })
-  .refine((data) => data.newPassword === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  });
-
-type ResetStepFormData = z.infer<typeof resetStepSchema>;
+import {
+  emailStepSchema,
+  type EmailStepFormData,
+  resetStepSchema,
+  type ResetStepFormData,
+} from "@/features/auth/schemas/authSchemas";
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
   const [step, setStep] = useState<1 | 2>(1);
   const [submittedEmail, setSubmittedEmail] = useState<string>("");
 
-  // Step 1 Form
   const {
     register: registerEmail,
     handleSubmit: handleSubmitEmail,
@@ -67,7 +33,6 @@ export default function ForgotPassword() {
     mode: "onBlur",
   });
 
-  // Step 2 Form
   const {
     register: registerReset,
     handleSubmit: handleSubmitReset,
@@ -88,7 +53,6 @@ export default function ForgotPassword() {
 
   const otpValue = useWatch({ control: controlReset, name: "otp" }) || "";
 
-  // --- Step 1 Submit Handler ---
   const handleEmailSubmit = async (data: EmailStepFormData) => {
     try {
       const response = await requestPasswordReset({ email: data.email.trim() });
@@ -102,7 +66,6 @@ export default function ForgotPassword() {
     }
   };
 
-  // --- Resend OTP Handler ---
   const handleResendOtp = async () => {
     if (!submittedEmail) return;
     try {
@@ -115,7 +78,6 @@ export default function ForgotPassword() {
     }
   };
 
-  // --- Step 2 Submit Handler ---
   const handleResetSubmit = async (data: ResetStepFormData) => {
     try {
       const response = await resetPassword({
@@ -141,20 +103,17 @@ export default function ForgotPassword() {
 
   return (
     <div className="shadow-xl sm:shadow-2xl rounded-lg flex flex-col gap-2.5 p-4 sm:p-6 items-center w-full max-w-md bg-white border border-border my-auto">
-      {/* Mobile Brand Logo */}
       <div className="lg:hidden flex items-center justify-center gap-1.5 pb-0.5">
         <span className="font-mono font-bold text-primary text-base leading-none">&lt;/&gt;</span>
         <span className="font-bold text-lg text-text tracking-tight">DevSpace</span>
       </div>
 
-      {/* Step Indicator Badge */}
       <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
         <span>Step {step} of 2</span>
         <span className="text-primary/40">•</span>
         <span>{step === 1 ? "Email Verification" : "New Password"}</span>
       </div>
 
-      {/* Header */}
       <div className="text-center space-y-0.5 w-full">
         <h1 className="text-text font-bold leading-tight font-inter text-xl sm:text-2xl tracking-tight">
           {step === 1 ? "Forgot password?" : "Reset your password"}
@@ -166,7 +125,6 @@ export default function ForgotPassword() {
         </p>
       </div>
 
-      {/* STEP 1: EMAIL REQUEST FORM */}
       {step === 1 && (
         <form
           onSubmit={handleSubmitEmail(handleEmailSubmit)}
@@ -206,13 +164,11 @@ export default function ForgotPassword() {
         </form>
       )}
 
-      {/* STEP 2: OTP & NEW PASSWORD FORM */}
       {step === 2 && (
         <form
           onSubmit={handleSubmitReset(handleResetSubmit)}
           className="flex flex-col w-full gap-3.5 pt-1"
         >
-          {/* Email recap & Change email button */}
           <div className="flex items-center justify-between bg-background p-2.5 rounded-md border border-border text-xs">
             <div className="flex items-center gap-2 overflow-hidden pr-2">
               <FaCheckCircle className="text-emerald-500 shrink-0 w-3.5 h-3.5" />
@@ -227,7 +183,6 @@ export default function ForgotPassword() {
             </button>
           </div>
 
-          {/* Reusable 6-Digit OTP Input Component */}
           <OtpInput
             label="6-Digit OTP Code"
             subLabel="Numeric digits only"
@@ -242,10 +197,8 @@ export default function ForgotPassword() {
             error={resetErrors.otp?.message}
           />
 
-          {/* Reusable Resend OTP Button */}
           <ResendOtpButton onResend={handleResendOtp} cooldownSeconds={60} initialTimer={60} />
 
-          {/* New Password Field */}
           <FormInput
             label="New Password"
             type="password"
@@ -258,7 +211,6 @@ export default function ForgotPassword() {
             required
           />
 
-          {/* Confirm Password Field */}
           <FormInput
             label="Confirm New Password"
             type="password"
@@ -270,7 +222,6 @@ export default function ForgotPassword() {
             required
           />
 
-          {/* Submit Reset Button */}
           <Button
             type="submit"
             variant="primary"
@@ -295,7 +246,6 @@ export default function ForgotPassword() {
         </form>
       )}
 
-      {/* Footer Navigation */}
       <div className="text-center text-xs text-text/70 pt-1">
         Remember your password?{" "}
         <Link

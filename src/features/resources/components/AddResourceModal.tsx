@@ -8,18 +8,14 @@ import {
   addResourcePart,
 } from "@/features/resources/api/resources.api";
 import {
-  ResourceAccessType,
   type ResourceDetail,
-} from "@/features/resources/types/resources.types";
-import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-import { insertMarkdown as applyMarkdown } from "@/shared/lib/utils/markdown";
-import {
-  CATEGORIES,
-  CATEGORY_NAMES,
   type NewPartDraft,
   type ResourceCategoryType,
   type UploadMode,
-} from "./add-resource/addResource.config";
+} from "@/features/resources/types/resources.types";
+import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
+import { insertMarkdown as applyMarkdown } from "@/shared/lib/utils/markdown";
+import { CATEGORIES, CATEGORY_NAMES } from "./add-resource/addResource.config";
 import { AddResourceHeader } from "./add-resource/AddResourceHeader";
 import { CoverImagePicker } from "./add-resource/CoverImagePicker";
 import { UploadSourceSection } from "./add-resource/UploadSourceSection";
@@ -28,13 +24,11 @@ import { ResourceTagInput } from "./add-resource/ResourceTagInput";
 import { ComposerFooter } from "./add-resource/ComposerFooter";
 import { useTags } from "@/features/articles/api/tagQueries";
 import { invalidateResources } from "@/features/resources/api/resourceQueries";
-
-export type {
-  NewPartDraft,
-  NewResourcePayload,
-  ResourceCategoryType,
-  UploadMode,
-} from "./add-resource/addResource.config";
+import { ResourceAccessType } from "@/features/resources/constants/resourceEnums";
+export type { NewPartDraft } from "@/features/resources/types/resources.types";
+export type { NewResourcePayload } from "@/features/resources/types/resources.types";
+export type { ResourceCategoryType } from "@/features/resources/types/resources.types";
+export type { UploadMode } from "@/features/resources/types/resources.types";
 
 export interface AddResourceModalProps {
   open: boolean;
@@ -74,7 +68,6 @@ export function AddResourceModal({
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  // Chapters / Sub-parts State
   const [parts, setParts] = useState<NewPartDraft[]>([]);
   // Bumped on reset so child form sections (tag search, chapter draft) start fresh.
   const [formKey, setFormKey] = useState(0);
@@ -138,7 +131,6 @@ export function AddResourceModal({
     }
   };
 
-  // Text formatting helpers for daily.dev style toolbar
   const insertFormatting = (prefix: string, suffix: string = ""): void =>
     applyMarkdown(textareaRef.current, setDescription, prefix, suffix);
 
@@ -210,7 +202,6 @@ export function AddResourceModal({
       const accessType =
         uploadMode === "file" ? ResourceAccessType.FileUpload : ResourceAccessType.ExternalLink;
 
-      // 1. Create parent resource
       const response = await createResource({
         title: title.trim(),
         description: description.trim(),
@@ -224,7 +215,6 @@ export function AddResourceModal({
 
       const createdResourceId = response.data?.id;
 
-      // 2. Upload any chapters / modules
       if (parts.length > 0 && createdResourceId) {
         for (let i = 0; i < parts.length; i++) {
           const p = parts[i];
@@ -288,14 +278,12 @@ export function AddResourceModal({
           onRequestClose={handleClose}
         />
 
-        {/* Modal Scrollable Body */}
         <div
           className={cn(
             "flex-1 overflow-y-auto px-3.5 sm:px-6 py-3 sm:py-4 space-y-3 slim-scrollbar",
             isExpanded && "max-w-4xl mx-auto w-full px-4 sm:px-8 py-5 sm:py-8 space-y-5",
           )}
         >
-          {/* Title Input (Frameless, bold) */}
           <input
             type="text"
             value={title}
@@ -339,7 +327,6 @@ export function AddResourceModal({
             availableTags={availableTags}
           />
 
-          {/* Content / Thoughts Textarea */}
           <textarea
             ref={textareaRef}
             rows={isExpanded ? 10 : 4}

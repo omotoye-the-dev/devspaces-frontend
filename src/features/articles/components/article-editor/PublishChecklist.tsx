@@ -1,11 +1,7 @@
 import type { JSX } from "react";
 import { toast } from "@/shared/hooks/useToast";
 import { HiOutlineCheck, HiOutlineLightBulb } from "react-icons/hi2";
-
-export interface ChecklistItem {
-  label: string;
-  isMet: boolean;
-}
+import type { ChecklistItem } from "@/features/articles/types/article.types";
 
 interface PublishChecklistProps {
   checklist: ChecklistItem[];
@@ -16,12 +12,10 @@ export function PublishChecklist({ checklist }: PublishChecklistProps): JSX.Elem
 
   return (
     <div className="bg-white border border-border rounded-xl p-4 shadow-2xs grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {/* Checklist */}
       <div className="space-y-3">
         <h4 className="text-xs font-bold text-text">Before you publish</h4>
 
         <div className="flex items-center gap-4">
-          {/* Circle Meter */}
           <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
             <svg className="w-12 h-12 transform -rotate-90">
               <circle
@@ -51,7 +45,6 @@ export function PublishChecklist({ checklist }: PublishChecklistProps): JSX.Elem
             </span>
           </div>
 
-          {/* Checklist items */}
           <div className="space-y-1.5 text-xs">
             {checklist.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
@@ -71,7 +64,6 @@ export function PublishChecklist({ checklist }: PublishChecklistProps): JSX.Elem
         </div>
       </div>
 
-      {/* Tip Box */}
       <div className="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 flex flex-col justify-between space-y-2">
         <div className="space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-700">

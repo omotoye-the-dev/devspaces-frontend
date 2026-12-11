@@ -1,7 +1,5 @@
 import type { ArticleFormData } from "@/features/articles/schemas/articleSchema";
 
-/* Article, comment and feed API types. */
-
 export interface Attachment {
   id?: string;
   type?: string;
@@ -138,4 +136,58 @@ export interface GetTrendingParams {
   page?: number;
   pageSize?: number;
   search?: string;
+}
+
+export interface TrendingDiscussion {
+  id: string;
+  title: string;
+  author: string;
+  username?: string;
+  avatarUrl?: string | null;
+  timeAgo: string;
+  replies: number;
+  avatarColor: string;
+}
+
+export interface ChecklistItem {
+  label: string;
+  isMet: boolean;
+}
+
+export interface ArticleDetail extends Article {
+  authorName?: string;
+  authorUserName?: string;
+  authorAvatar?: string;
+}
+
+/** Cached snapshot behind the article page (article + the reader's interaction state). */
+export interface ArticleDetailState {
+  article: ArticleDetail | null;
+  isLiked: boolean;
+  isBookmarked: boolean;
+  isFollowing: boolean;
+  likeCount: number;
+  commentCount: number;
+}
+
+export interface ArticleListItem {
+  id: string;
+  authorId?: string;
+  title: string;
+  excerpt: string;
+  tagNames: string[];
+  category?: string;
+  coverImage?: string;
+  status?: "draft" | "published" | "scheduled" | "archived";
+  authorInfo?: string[];
+  authorName?: string;
+  authoruserName?: string;
+  authorAvatar?: string;
+  authorRole?: string;
+  createdAt: string;
+  readTimeMinutes?: number;
+  likes?: number;
+  comments?: number;
+  isLiked?: boolean;
+  isBookmarked?: boolean;
 }

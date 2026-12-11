@@ -4,7 +4,6 @@ import { Button, Modal } from "@/shared/ui";
 
 import type { UseResourceEditorResult } from "@/features/resources/hooks/useResourceEditor";
 
-/** Confirm deleting the whole resource. */
 export function DeleteResourceModal({ editor }: { editor: UseResourceEditorResult }): JSX.Element {
   const { isDeleting, showDeleteModal, setShowDeleteModal, title, handleDeleteResource } = editor;
 

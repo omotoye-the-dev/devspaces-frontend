@@ -84,7 +84,6 @@ export function NotificationBell({ className }: NotificationBellProps): JSX.Elem
     };
   }, []);
 
-  // Real-time pushes: /ws/hub/notifications -> "ReceiveNotification"
   useEffect(() => {
     let isCancelled = false;
     let connection: HubConnection | null = null;
@@ -145,7 +144,6 @@ export function NotificationBell({ className }: NotificationBellProps): JSX.Elem
     };
   }, [open]);
 
-  // Close on outside click / Escape
   useEffect(() => {
     if (!open) return;
 
@@ -263,7 +261,6 @@ export function NotificationBell({ className }: NotificationBellProps): JSX.Elem
           aria-label="Notifications"
           className="absolute right-0 top-full mt-2 z-50 w-[min(24rem,calc(100vw-2rem))] bg-white border border-border rounded-xl shadow-xl overflow-hidden"
         >
-          {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-border">
             <h2 className="text-sm font-bold text-text">Notifications</h2>
             <button
@@ -276,7 +273,6 @@ export function NotificationBell({ className }: NotificationBellProps): JSX.Elem
             </button>
           </div>
 
-          {/* Body */}
           <div className="max-h-96 overflow-y-auto hover-scrollbar">
             {isLoading ? (
               <div className="p-4 space-y-4">

@@ -2,17 +2,7 @@ import type { JSX } from "react";
 import { useNavigate } from "react-router-dom";
 import { HiOutlineArrowTrendingUp, HiOutlineChatBubbleOvalLeft } from "react-icons/hi2";
 import { Skeleton } from "@/shared/ui";
-
-export interface TrendingDiscussion {
-  id: string;
-  title: string;
-  author: string;
-  username?: string;
-  avatarUrl?: string | null;
-  timeAgo: string;
-  replies: number;
-  avatarColor: string;
-}
+import type { TrendingDiscussion } from "@/features/articles/types/article.types";
 
 export function TrendingDiscussionsWidget({
   discussions,

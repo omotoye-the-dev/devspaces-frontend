@@ -4,9 +4,6 @@ import { Avatar, Tag } from "@/shared/ui";
 export function AvatarSection(): JSX.Element {
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 5. AVATAR COMPONENT                                                      */}
-      {/* ========================================================================= */}
       <section
         id="avatar"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -22,7 +19,6 @@ export function AvatarSection(): JSX.Element {
           <Tag variant="primary">Avatar.tsx</Tag>
         </div>
 
-        {/* Sizes and Status */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             Sizes & Status Dots (xs, sm, md, lg, xl)
@@ -36,7 +32,6 @@ export function AvatarSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Shapes */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             Shapes (circle, rounded, square)
@@ -48,7 +43,6 @@ export function AvatarSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Images & Fallbacks */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             Images & Automatic Error Fallback

@@ -1,21 +1,9 @@
 import type {
-  VoteAction,
   VoteResourceResponseData,
+  VoteState,
+  VoteTransitionResult,
 } from "@/features/resources/types/resources.types";
-
-export interface VoteState {
-  upvoteCount: number;
-  downvoteCount: number;
-  isUpvotedByMe: boolean;
-  isDownvotedByMe: boolean;
-}
-
-export interface VoteTransitionResult {
-  allowed: boolean;
-  reason?: string;
-  action?: VoteAction;
-  optimisticState: VoteState;
-}
+import type { VoteAction } from "@/features/resources/constants/resourceEnums";
 
 /**
  * Calculates optimistic state transition for voting on a resource.
@@ -31,7 +19,6 @@ export function calculateVoteTransition(
   targetAction: VoteAction,
 ): VoteTransitionResult {
   if (targetAction === 0) {
-    // Attempting Upvote
     if (current.isDownvotedByMe) {
       return {
         allowed: false,
@@ -54,7 +41,6 @@ export function calculateVoteTransition(
     };
   }
 
-  // Attempting Downvote (action === 1)
   if (current.isUpvotedByMe) {
     return {
       allowed: false,

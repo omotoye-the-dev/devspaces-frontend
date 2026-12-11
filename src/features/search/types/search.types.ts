@@ -1,5 +1,3 @@
-/** Shapes of the global search results, one per section. */
-
 export interface ArticleResult {
   kind: "article";
   id: string;

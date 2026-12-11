@@ -5,31 +5,12 @@ import { Avatar, Skeleton, Tag } from "@/shared/ui";
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
 import { cn } from "@/shared/lib/utils/cn";
-
-type LeaderboardCategoryKey = "articles" | "resources" | "discussions";
-
-type LeaderboardUser = {
-  id: string;
-  name: string;
-  username: string;
-  avatarUrl?: string;
-  role: string;
-  points: number;
-  badge: string;
-};
-
-type LeaderboardCategory = {
-  categoryName: string;
-  description: string;
-  topContributors: LeaderboardUser[];
-};
-
-type LeaderboardApiResponse = {
-  success?: boolean;
-  message?: string;
-  data?: Record<string, unknown> | null;
-  errors?: string[] | null;
-};
+import type {
+  LeaderboardApiResponse,
+  LeaderboardCategory,
+  LeaderboardCategoryKey,
+  LeaderboardUser,
+} from "@/features/leaderboard/types/leaderboard.types";
 
 const DEFAULT_DESCRIPTIONS: Record<LeaderboardCategoryKey, string> = {
   articles: "Top published authors by article likes, views, and comments engagement.",

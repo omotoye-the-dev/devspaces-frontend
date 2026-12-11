@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { HiOutlineFire } from "react-icons/hi2";
 import { LuFileText, LuMessageSquare, LuPackage } from "react-icons/lu";
-import type { TrendingFilter } from "@/features/home/types";
+import type { TrendingFilter } from "@/features/home/types/home.types";
 
 export const PAGE_SIZE = 10;
 export const TRENDING_FILTERS: { label: TrendingFilter; icon: JSX.Element }[] = [

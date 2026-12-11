@@ -4,7 +4,6 @@ import { Button } from "@/shared/ui";
 
 import type { UseArticlesListResult } from "@/features/articles/hooks/useArticlesList";
 
-/** Page title and Write Article button. */
 export function ArticlesHeader({ list }: { list: UseArticlesListResult }): JSX.Element {
   const { navigate } = list;
 

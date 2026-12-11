@@ -4,19 +4,12 @@ import { cn } from "@/shared/lib/utils/cn";
 export interface OtpInputProps {
   /** Length of the OTP (default: 6) */
   length?: number;
-  /** Current concatenated OTP string */
   value?: string;
-  /** Callback fired whenever the OTP value updates */
   onChange: (otp: string) => void;
-  /** Callback fired when all digits are populated */
   onComplete?: (otp: string) => void;
-  /** Error message to display below input */
   error?: string;
-  /** Label text for the field */
   label?: string;
-  /** Sub-label / helper hint */
   subLabel?: string;
-  /** Disabled state */
   disabled?: boolean;
 }
 

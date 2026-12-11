@@ -44,9 +44,6 @@ export async function getNotifications(params?: {
   return { items: [] };
 }
 
-/**
- * GET /api/notifications/unread-count
- */
 export async function getUnreadNotificationCount(): Promise<number> {
   const response = await apiClient.get<{ data?: { unreadCount?: number } }>(
     ENDPOINTS.NOTIFICATIONS.UNREAD_COUNT,
@@ -54,23 +51,14 @@ export async function getUnreadNotificationCount(): Promise<number> {
   return response.data?.data?.unreadCount ?? 0;
 }
 
-/**
- * PATCH /api/notifications/{id}/read
- */
 export async function markNotificationRead(id: string): Promise<void> {
   await apiClient.patch(ENDPOINTS.NOTIFICATIONS.READ(id), {});
 }
 
-/**
- * PATCH /api/notifications/read-all
- */
 export async function markAllNotificationsRead(): Promise<void> {
   await apiClient.patch(ENDPOINTS.NOTIFICATIONS.READ_ALL, {});
 }
 
-/**
- * DELETE /api/notifications/{id}
- */
 export async function deleteNotification(id: string): Promise<void> {
   await apiClient.delete(ENDPOINTS.NOTIFICATIONS.DETAIL(id));
 }

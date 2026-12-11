@@ -5,9 +5,6 @@ export function ButtonSection(): JSX.Element {
   const [btnLoading, setBtnLoading] = useState(false);
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 1. BUTTON COMPONENT                                                      */}
-      {/* ========================================================================= */}
       <section
         id="button"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -22,7 +19,6 @@ export function ButtonSection(): JSX.Element {
           <Tag variant="primary">Button.tsx</Tag>
         </div>
 
-        {/* Variants */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">Variants</h3>
           <div className="flex flex-wrap items-center gap-3">
@@ -35,7 +31,6 @@ export function ButtonSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Sizes */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">Sizes</h3>
           <div className="flex flex-wrap items-center gap-3">
@@ -45,7 +40,6 @@ export function ButtonSection(): JSX.Element {
           </div>
         </div>
 
-        {/* States & Icons */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             States & Icons
@@ -94,7 +88,6 @@ export function ButtonSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Full Width */}
         <div className="space-y-2 max-w-sm">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             Full Width (fullWidth)

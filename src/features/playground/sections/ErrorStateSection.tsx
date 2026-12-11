@@ -6,9 +6,6 @@ export function ErrorStateSection(): JSX.Element {
 
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 13. ERRORSTATE COMPONENT                                                 */}
-      {/* ========================================================================= */}
       <section
         id="errorstate"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"

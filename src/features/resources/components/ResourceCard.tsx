@@ -2,30 +2,7 @@ import type { JSX, MouseEvent } from "react";
 import { FiBookmark, FiArrowUp, FiArrowDown } from "react-icons/fi";
 import { Avatar } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils/cn";
-
-export interface ResourceAuthor {
-  id?: string;
-  name: string;
-  avatarUrl?: string;
-}
-
-export interface ResourceItem {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  icon?: string; // Text initials (e.g. "TS") or image URL
-  iconBgColor?: string; // Optional background color (defaults to blue gradient/primary)
-  url?: string;
-  tags: string[];
-  author: ResourceAuthor;
-  updatedAt: string;
-  upvotesCount: number;
-  downvotesCount?: number;
-  isUpvoted?: boolean;
-  isDownvoted?: boolean;
-  isBookmarked?: boolean;
-}
+import type { ResourceItem } from "@/features/resources/types/resources.types";
 
 export interface ResourceCardProps {
   resource: ResourceItem;
@@ -101,9 +78,7 @@ export function ResourceCard({
         className,
       )}
     >
-      {/* Top Body */}
       <div>
-        {/* Header row: Icon + Category + Title */}
         <div className="flex items-start gap-3 sm:gap-3.5">
           <div
             className={cn(
@@ -129,12 +104,10 @@ export function ResourceCard({
           </div>
         </div>
 
-        {/* Description */}
         <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-text/70 leading-relaxed line-clamp-2">
           {description}
         </p>
 
-        {/* Tags */}
         {tags.length > 0 && (
           <div className="mt-3 sm:mt-4 flex flex-wrap gap-1.5">
             {tags.map((tag) => (
@@ -149,9 +122,7 @@ export function ResourceCard({
         )}
       </div>
 
-      {/* Bottom Footer */}
       <footer className="mt-4 sm:mt-5 pt-3 border-t border-border/80 flex items-center justify-between gap-2">
-        {/* Author details */}
         <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
           <Avatar
             name={author.name}
@@ -170,7 +141,6 @@ export function ResourceCard({
           </div>
         </div>
 
-        {/* Actions: Upvote/Downvote Group + Bookmark */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div className="flex items-center rounded-lg border border-border bg-white shadow-2xs overflow-hidden">
             <button

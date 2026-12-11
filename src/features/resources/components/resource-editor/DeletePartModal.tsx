@@ -4,7 +4,6 @@ import { Button, Modal } from "@/shared/ui";
 
 import type { UseResourceEditorResult } from "@/features/resources/hooks/useResourceEditor";
 
-/** Confirm deleting one chapter. */
 export function DeletePartModal({ editor }: { editor: UseResourceEditorResult }): JSX.Element {
   const { partToDelete, setPartToDelete, isDeletingPart, handleConfirmDeletePart } = editor;
 

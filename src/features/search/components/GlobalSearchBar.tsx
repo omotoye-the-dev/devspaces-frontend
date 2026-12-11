@@ -36,7 +36,6 @@ export function GlobalSearchBar({
       ref={containerRef}
       className={cn("relative", fullWidth ? "w-full" : "w-full max-w-lg", className)}
     >
-      {/* Input */}
       <div className="relative">
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text/40 pointer-events-none">
           <MdOutlineSearch className="w-4.5 h-4.5" />
@@ -85,7 +84,6 @@ export function GlobalSearchBar({
         )}
       </div>
 
-      {/* Dropdown */}
       {isOpen && <SearchDropdown search={search} />}
     </div>
   );

@@ -6,13 +6,12 @@ import { cn } from "@/shared/lib/utils/cn";
 import { useAuthStore } from "@/store";
 import { toast } from "@/shared/hooks/useToast";
 import { Button, Skeleton } from "@/shared/ui";
-import type { Tag } from "@/features/articles/api/tagApi";
 import { FiHash } from "react-icons/fi";
 import { useTags } from "@/features/articles/api/tagQueries";
 import { MAIN_NAV_ITEMS, COMMUNITY_NAV_ITEMS, MOBILE_NAV_ITEMS } from "./sidebar/navItems";
 import { SidebarSkeleton } from "./sidebar/SidebarSkeleton";
+import type { Tag } from "@/features/articles/types/tag.types";
 export { SidebarSkeleton };
-export type { NavItem, TopicItem } from "./sidebar/navItems";
 
 export interface SidebarProps {
   className?: string;
@@ -123,7 +122,6 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop Sidebar (hidden on mobile) */}
       <aside
         onMouseEnter={() => {
           if (isCollapsed) setIsHovered(true);
@@ -138,9 +136,7 @@ export function Sidebar({
         )}
       >
         <div className="flex flex-col min-h-full justify-between w-full">
-          {/* Top navigation container */}
           <div className="w-full space-y-1">
-            {/* Header with Collapse / Expand Toggle Button */}
             <div
               className={cn(
                 "flex items-center pb-2 mb-1 border-b border-border/60 transition-colors",
@@ -179,7 +175,6 @@ export function Sidebar({
               </button>
             </div>
 
-            {/* Main Navigation */}
             <nav aria-label="Main Navigation" className="space-y-0.5 w-full">
               {MAIN_NAV_ITEMS.map((item) => {
                 const isActive = currentActive === item.id;
@@ -206,10 +201,8 @@ export function Sidebar({
               })}
             </nav>
 
-            {/* Divider */}
             <div className="my-2 border-t border-border w-full" />
 
-            {/* Community Section */}
             <div className="space-y-0.5 w-full">
               {isExpanded && (
                 <span className="px-3 text-[10px] font-bold tracking-wider text-text/40 uppercase block mb-1 truncate whitespace-nowrap">
@@ -245,7 +238,6 @@ export function Sidebar({
               </nav>
             </div>
 
-            {/* Popular Tags Section */}
             {isExpanded && (
               <div className="space-y-0.5 w-full pt-2">
                 <span className="px-3 text-[10px] font-bold tracking-wider text-text/40 uppercase block mb-1 truncate whitespace-nowrap">
@@ -290,61 +282,6 @@ export function Sidebar({
             )}
           </div>
 
-          {/* Divider */}
-          {/* <div className="my-2 border-t border-border w-full" /> */}
-
-          {/* Topics Section */}
-          {/*
-          <div className="space-y-0.5 flex-1 flex flex-col justify-between w-full">
-            <div>
-              {isExpanded && (
-                <span className="px-3 text-[10px] font-bold tracking-wider text-text/40 uppercase block mb-1 truncate whitespace-nowrap">
-                  Topics
-                </span>
-              )}
-              <nav aria-label="Topics Navigation" className="space-y-0.5">
-                {TOPIC_ITEMS.map((topic) => {
-                  const isActive = currentActive === topic.id;
-                  return (
-                    <button
-                      key={topic.id}
-                      type="button"
-                      title={!isExpanded ? topic.label : undefined}
-                      onClick={() => handleItemClick(topic.id)}
-                      className={cn(
-                        "flex items-center rounded-lg text-[13px] transition-colors duration-150 cursor-pointer",
-                        isExpanded ? "w-full gap-2.5 px-3 py-1" : "justify-center p-2.5 w-full",
-                        isActive
-                          ? "bg-primary/10 text-primary font-semibold"
-                          : "text-text/70 hover:bg-border/40 hover:text-text font-medium",
-                      )}
-                    >
-                      <span className="flex items-center justify-center w-4 h-4 shrink-0">
-                        {topic.icon}
-                      </span>
-                      {isExpanded && (
-                        <span className="truncate whitespace-nowrap">{topic.label}</span>
-                      )}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
-            {isExpanded && (
-              <button
-                type="button"
-                onClick={() => handleItemClick("view-all-topics")}
-                className="w-full flex items-center gap-2.5 px-3 py-1 rounded-lg text-[13px] text-text/60 hover:bg-border/40 hover:text-text font-medium transition-colors duration-150 cursor-pointer mt-0.5 whitespace-nowrap"
-              >
-                <HiOutlineChevronDown className="w-3.5 h-3.5 text-text/40 shrink-0" />
-                <span className="truncate">View all topics</span>
-              </button>
-            )}
-          </div>
-          */}
-
-          {/* Sidebar Auth Footer Action */}
           <div
             className={cn(
               "border-t border-border mt-2 w-full transition-all duration-300",
@@ -380,7 +317,6 @@ export function Sidebar({
         </div>
       </aside>
 
-      {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile Navigation"
         className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-border flex items-center justify-around py-2 px-3 md:hidden font-inter shadow-md"

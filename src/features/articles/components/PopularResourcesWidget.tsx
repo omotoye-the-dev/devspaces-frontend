@@ -7,7 +7,6 @@ import type { ResourceListItem } from "@/features/resources/types/resources.type
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/shared/lib/queryKeys";
 
-/** Category-to-color map for resource icons */
 const CATEGORY_COLORS: Record<string, string> = {
   frontend: "#61DAFB",
   backend: "#5FA04E",

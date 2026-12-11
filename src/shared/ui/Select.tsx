@@ -1,13 +1,6 @@
 import { useId, type SelectHTMLAttributes, type ReactNode, type JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type SelectSize = "sm" | "md" | "lg";
-
-export interface SelectOption {
-  label: string;
-  value: string | number;
-  disabled?: boolean;
-}
+import type { SelectOption, SelectSize } from "@/shared/types/ui.types";
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> {
   label?: string;
@@ -112,7 +105,6 @@ export function Select({
             : children}
         </select>
 
-        {/* Custom Chevron Indicator */}
         <div
           className={cn(
             "absolute right-3 flex items-center justify-center text-text/50 pointer-events-none",

@@ -31,7 +31,6 @@ export function Textarea({
 
   const hasError = Boolean(errorMessage);
 
-  // Compute character length if controlled or default value is provided
   const currentLength =
     typeof value === "string"
       ? value.length

@@ -4,7 +4,6 @@ import { Avatar } from "@/shared/ui";
 import type { ResourceDetail } from "@/features/resources/types/resources.types";
 import { formatDate } from "@/features/resources/utils/resourceFormat";
 
-/** Category, title, description and meta line. */
 export function ResourceHero({
   resource,
   isOwner,
@@ -30,7 +29,6 @@ export function ResourceHero({
           {resource.title}
         </h1>
 
-        {/* Author Details row */}
         <div className="flex items-center gap-3 pt-1">
           <Avatar
             name={resource.uploader?.name || resource.uploader?.username || "Author"}

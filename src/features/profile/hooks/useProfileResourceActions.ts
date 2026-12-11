@@ -4,8 +4,7 @@ import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
 import { voteResource, saveResource } from "@/features/resources/api/resources.api";
 import { calculateVoteTransition, applyVoteResponse } from "@/features/resources/utils/voteHelper";
-import type { ResourceCounts } from "@/features/resources/utils/liveUpdate";
-import type { ResourceListItem } from "@/features/resources/types/resources.types";
+import type { ResourceListItem, ResourceCounts } from "@/features/resources/types/resources.types";
 
 /** Optimistic upvote / downvote / bookmark handlers for the profile's resource list. */
 export function useProfileResourceActions(
@@ -60,7 +59,6 @@ export function useProfileResourceActions(
       return;
     }
 
-    // Optimistic update
     setResources((prev) =>
       prev.map((r) =>
         r.id === resId
@@ -92,7 +90,6 @@ export function useProfileResourceActions(
         ),
       );
     } catch (err: unknown) {
-      // Rollback
       setResources((prev) =>
         prev.map((r) =>
           r.id === resId

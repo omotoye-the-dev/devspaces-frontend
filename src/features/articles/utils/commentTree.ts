@@ -1,29 +1,10 @@
 import type { Comment } from "@/features/articles/api/articleApi";
+import type { CommentUser, DisplayComment } from "@/features/articles/types/comment.types";
 
 /*
  * Pure helpers for the nested comment tree shown under an article.
  * Every updater returns a new array and never mutates its input.
  */
-
-export interface CommentUser {
-  id: string;
-  username?: string;
-  userName?: string;
-  name?: string;
-  avatarUrl?: string | null;
-  avatar?: string | null;
-}
-
-export interface DisplayComment extends Omit<Comment, "replies" | "user"> {
-  user?: CommentUser | null;
-  replies?: DisplayComment[];
-  repliesCount?: number;
-  isRepliesOpen?: boolean;
-  isLoadingReplies?: boolean;
-  liked?: boolean;
-  likeCount?: number;
-  isLiking?: boolean;
-}
 
 export function normalizeComment(comment: Comment | DisplayComment): DisplayComment {
   const c = comment as unknown as Record<string, unknown>;

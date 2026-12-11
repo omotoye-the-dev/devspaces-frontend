@@ -3,17 +3,13 @@ import { FaRedo } from "react-icons/fa";
 import { cn } from "@/shared/lib/utils/cn";
 
 export interface ResendOtpButtonProps {
-  /** Callback triggered when user clicks Resend */
   onResend: () => Promise<void>;
   /** Countdown cooldown duration in seconds (default: 60) */
   cooldownSeconds?: number;
   /** Initial timer value in seconds (default: 60) */
   initialTimer?: number;
-  /** External disabled state */
   disabled?: boolean;
-  /** Custom container class */
   className?: string;
-  /** Label for non-counting text */
   promptText?: string;
 }
 

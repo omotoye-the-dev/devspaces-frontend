@@ -12,7 +12,7 @@ import { useAuthStore } from "@/store";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
 import { mapApiArticleToFeedItem } from "@/features/home/utils/feedMappers";
 import { PAGE_SIZE } from "@/features/home/constants";
-import type { ArticleFeedItem } from "@/features/home/types";
+import type { ArticleFeedItem } from "@/features/home/types/home.types";
 
 /** Paged article feed for the For You / Following / Latest tabs, with like and save. */
 export function useHomeFeed() {

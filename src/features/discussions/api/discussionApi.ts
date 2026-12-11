@@ -1,20 +1,18 @@
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
-import type { ApiResponse, PaginatedResponse } from "@/features/resources/types/resources.types";
 import type {
   CreateCommentDto,
   CreateDiscussionDto,
   Discussion,
   DiscussionAuthor,
   DiscussionComment,
+  DiscussionCollectionResponse,
+  DiscussionQueryParams,
+  DiscussionResponse,
+  ReplyCollectionResponse,
+  ReplyResponse,
 } from "@/features/discussions/types/discussions.types";
-
-type DiscussionCollectionResponse =
-  ApiResponse<Discussion[]> | PaginatedResponse<Discussion> | Discussion[];
-
-type DiscussionResponse = ApiResponse<Discussion> | Discussion;
-type ReplyCollectionResponse = ApiResponse<DiscussionComment[]> | DiscussionComment[];
-type ReplyResponse = ApiResponse<DiscussionComment> | DiscussionComment;
+import type { ApiResponse } from "@/shared/types/api.types";
 
 function unwrap<T>(response: ApiResponse<T> | T): T {
   if (
@@ -141,14 +139,6 @@ function normalizeDiscussion(value: unknown): Discussion {
       discussion.isBookmarked ?? discussion.saved ?? discussion.isSaved ?? false,
     ),
   };
-}
-
-export interface DiscussionQueryParams {
-  sort?: string;
-  search?: string;
-  tag?: string;
-  page?: number;
-  pageSize?: number;
 }
 
 export async function getDiscussions(params?: DiscussionQueryParams): Promise<Discussion[]> {

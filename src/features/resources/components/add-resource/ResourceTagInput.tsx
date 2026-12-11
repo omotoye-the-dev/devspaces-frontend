@@ -7,11 +7,11 @@ import {
   type JSX,
   type KeyboardEvent,
 } from "react";
-import type { Tag } from "@/features/articles/api/tagApi";
 import { toast } from "@/shared/hooks/useToast";
 import { cn } from "@/shared/lib/utils/cn";
 import { MAX_TAGS } from "./addResource.config";
 import { FiX, FiHash, FiLock } from "react-icons/fi";
+import type { Tag } from "@/features/articles/types/tag.types";
 
 interface ResourceTagInputProps {
   tags: string[];
@@ -29,7 +29,6 @@ export function ResourceTagInput({
   const [isTagDropdownOpen, setIsTagDropdownOpen] = useState<boolean>(false);
   const [highlightedTagIndex, setHighlightedTagIndex] = useState<number>(-1);
 
-  // Close tag suggestions on click outside
   useEffect(() => {
     function handleClickOutside(e: MouseEvent): void {
       if (tagContainerRef.current && !tagContainerRef.current.contains(e.target as Node)) {
@@ -163,7 +162,6 @@ export function ResourceTagInput({
         </span>
       </div>
 
-      {/* Suggestions Dropdown */}
       {!isTagLimitReached && isTagDropdownOpen && tagSuggestions.length > 0 && (
         <ul
           role="listbox"
@@ -204,7 +202,6 @@ export function ResourceTagInput({
         </ul>
       )}
 
-      {/* Selected Tag Chips (ArticleEditor style) */}
       {tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 pt-0.5">
           {tags.map((t) => (

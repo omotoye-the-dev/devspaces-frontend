@@ -6,7 +6,6 @@ import { useAuthStore } from "@/store";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
 import { FiLogOut } from "react-icons/fi";
 
-/** Back link, logout, and the hero with jump links to every section. */
 export function PlaygroundHeader(): JSX.Element {
   const navigate = useNavigate();
   const logoutStore = useAuthStore((state) => state.logout);
@@ -33,7 +32,6 @@ export function PlaygroundHeader(): JSX.Element {
 
   return (
     <>
-      {/* Navigation & Header */}
       <div className="flex items-center justify-between pb-2 border-b border-border">
         <div className="flex items-center gap-3">
           <Link
@@ -72,7 +70,6 @@ export function PlaygroundHeader(): JSX.Element {
         </div>
       </div>
 
-      {/* Hero Header */}
       <header className="space-y-4">
         <div className="flex items-center gap-3">
           <span className="h-9 w-9 rounded-md bg-primary flex items-center justify-center text-white font-bold text-xl shadow-xs">
@@ -89,7 +86,6 @@ export function PlaygroundHeader(): JSX.Element {
           </div>
         </div>
 
-        {/* Quick Jump Links */}
         <div className="flex flex-wrap items-center gap-2 pt-2 text-xs">
           <span className="font-bold text-text/50 uppercase tracking-wider text-[10px]">
             Jump to:

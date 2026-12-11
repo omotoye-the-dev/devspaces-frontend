@@ -24,12 +24,10 @@ export function ArticlePreview({
       </div>
 
       <div className="p-5 flex-1 space-y-4 font-inter leading-relaxed text-sm overflow-y-auto">
-        {/* Formatted Title */}
         <h1 className="text-2xl font-bold text-text tracking-tight">
           {titleValue.trim() ? titleValue : "Your title will appear here"}
         </h1>
 
-        {/* Formatted Tags */}
         <div className="flex flex-wrap gap-1.5">
           {tagNamesValue.length > 0 ? (
             tagNamesValue.map((t) => (
@@ -52,7 +50,6 @@ export function ArticlePreview({
           )}
         </div>
 
-        {/* Formatted Content Body */}
         <div
           className="prose prose-slate  w-full
                 max-w-none overflow-y-auto max-h-175
@@ -223,7 +220,6 @@ export function ArticlePreview({
         </div>
       </div>
 
-      {/* Preview Footer */}
       <div className="border-t border-border px-4 py-2.5 bg-slate-50/50 flex items-center justify-between text-xs text-text/50 font-mono">
         <span>Reading time: {computedReadingTime} min</span>
         <span>Words: {wordCount}</span>

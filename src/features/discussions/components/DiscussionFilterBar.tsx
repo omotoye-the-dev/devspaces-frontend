@@ -55,14 +55,11 @@ export function DiscussionFilterBar({
   const { data: fetchedTags } = useTags(20);
   const popularTags = (fetchedTags ?? []).map((t) => t.name);
 
-  // Merge tags fetched from the backend with any dynamically created tags, removing duplicates
   const allTags = Array.from(new Set([...availableTags, ...popularTags]));
 
   return (
     <div className="space-y-3.5 bg-white border border-border rounded-lg p-3 sm:p-4 shadow-2xs">
-      {/* Top row: Search and Sort tabs */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        {/* Sort option tabs */}
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 bg-background rounded-lg border border-border/60">
           {SORT_OPTIONS.map((opt) => {
             const isActive = activeSort === opt.id;
@@ -85,7 +82,6 @@ export function DiscussionFilterBar({
           })}
         </div>
 
-        {/* Search input */}
         <div className="relative sm:w-64 md:w-72">
           <Input
             placeholder="Search questions or topics..."
@@ -108,13 +104,11 @@ export function DiscussionFilterBar({
         </div>
       </div>
 
-      {/* Tags row */}
       <div className="pt-2 border-t border-border/60 flex items-center gap-2 overflow-x-auto no-scrollbar">
         <span className="text-[11px] font-bold uppercase tracking-wider text-text/40 shrink-0">
           Topics:
         </span>
 
-        {/* All topics pill */}
         <button
           type="button"
           onClick={() => onTagSelect(null)}
@@ -128,7 +122,6 @@ export function DiscussionFilterBar({
           All Topics
         </button>
 
-        {/* Individual tag pills */}
         {allTags.map((tag) => {
           const isSelected = selectedTag?.toLowerCase() === tag.toLowerCase();
           return (

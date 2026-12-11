@@ -2,8 +2,9 @@ import { useRef, useState, type JSX } from "react";
 import { Button } from "@/shared/ui";
 import { toast } from "@/shared/hooks/useToast";
 import { cn } from "@/shared/lib/utils/cn";
-import { formatFileSize, type NewPartDraft } from "./addResource.config";
+import { formatFileSize } from "./addResource.config";
 import { FiX, FiLayers, FiPlus, FiTrash2 } from "react-icons/fi";
+import type { NewPartDraft } from "@/features/resources/types/resources.types";
 
 interface ChaptersBuilderProps {
   parts: NewPartDraft[];
@@ -11,7 +12,6 @@ interface ChaptersBuilderProps {
   onRemovePart: (partId: string) => void;
 }
 
-/** List of chapters plus an inline form to draft a new one. */
 export function ChaptersBuilder({
   parts,
   onAddPart,
@@ -92,7 +92,6 @@ export function ChaptersBuilder({
         )}
       </div>
 
-      {/* List of already added parts */}
       {parts.length > 0 && (
         <div className="space-y-2">
           {parts.map((p, index) => (
@@ -127,12 +126,10 @@ export function ChaptersBuilder({
         </div>
       )}
 
-      {/* Inline Add Part Form */}
       {isAddingPart && (
         <div className="p-3 rounded-lg border border-primary/20 bg-white space-y-2.5 shadow-2xs">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-text">New Chapter / Part #{parts.length + 1}</span>
-            {/* Mode switcher for this part */}
             <div className="flex items-center bg-slate-100 border border-border rounded-md p-0.5">
               <button
                 type="button"

@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import type { ResourceItem } from "@/features/resources/components/ResourceCard";
 import {
   getResources,
   getResourceCategories,
@@ -8,11 +7,14 @@ import {
   saveResource,
 } from "@/features/resources/api/resources.api";
 import { calculateVoteTransition, applyVoteResponse } from "@/features/resources/utils/voteHelper";
-import type { ResourceListItem } from "@/features/resources/types/resources.types";
+import type {
+  ResourceListItem,
+  ResourceItem,
+  ResourceCounts,
+} from "@/features/resources/types/resources.types";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
 import { toast } from "@/shared/hooks/useToast";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
-import type { ResourceCounts } from "@/features/resources/utils/liveUpdate";
 import {
   CATEGORY_PARAM_MAP,
   SORT_PARAM_MAP,
@@ -37,7 +39,6 @@ export function useResourcesList() {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [selectedDetailId, setSelectedDetailId] = useState<string | null>(null);
 
-  // Debounce search input
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(searchQuery);
@@ -46,7 +47,6 @@ export function useResourcesList() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // Reset page when category or sort changes
   const handleSelectCategory = (categoryId: string): void => {
     setSelectedCategory(categoryId);
     setPage(1);
@@ -57,7 +57,6 @@ export function useResourcesList() {
     setPage(1);
   };
 
-  // Patch live count updates from SignalR into the resource list state
   const handleLiveCounts = useCallback((id: string, counts: ResourceCounts): void => {
     setResources((prev) => prev.map((r) => (r.id === id ? { ...r, ...counts } : r)));
   }, []);
@@ -72,7 +71,6 @@ export function useResourcesList() {
     setError(null);
   }
 
-  // Fetch category counts
   useEffect(() => {
     let isMounted = true;
 
@@ -139,7 +137,6 @@ export function useResourcesList() {
     };
   }, [refreshKey]);
 
-  // Fetch resources feed
   useEffect(() => {
     let isMounted = true;
 
@@ -198,7 +195,6 @@ export function useResourcesList() {
     return [...resources].sort((a, b) => compare(a, b) || byDateDesc(a, b));
   }, [resources, sortBy]);
 
-  // Upvoting handler (action 0)
   const requireAuth = useRequireAuth();
 
   const handleUpvote = async (id: string, e: MouseEvent<HTMLButtonElement>): Promise<void> => {
@@ -222,7 +218,6 @@ export function useResourcesList() {
       return;
     }
 
-    // Optimistic update
     setResources((prev) =>
       prev.map((r) =>
         r.id === id
@@ -254,7 +249,6 @@ export function useResourcesList() {
         ),
       );
     } catch (err: unknown) {
-      // Rollback
       setResources((prev) =>
         prev.map((r) =>
           r.id === id
@@ -272,7 +266,6 @@ export function useResourcesList() {
     }
   };
 
-  // Downvoting handler (action 1)
   const handleDownvote = async (id: string, e: MouseEvent<HTMLButtonElement>): Promise<void> => {
     if (!requireAuth("downvote this resource")) return;
     e.stopPropagation();
@@ -294,7 +287,6 @@ export function useResourcesList() {
       return;
     }
 
-    // Optimistic update
     setResources((prev) =>
       prev.map((r) =>
         r.id === id
@@ -326,7 +318,6 @@ export function useResourcesList() {
         ),
       );
     } catch (err: unknown) {
-      // Rollback
       setResources((prev) =>
         prev.map((r) =>
           r.id === id
@@ -344,7 +335,6 @@ export function useResourcesList() {
     }
   };
 
-  // Optimistic save / bookmark
   const handleBookmark = async (id: string, e: MouseEvent<HTMLButtonElement>): Promise<void> => {
     if (!requireAuth("save this resource")) return;
     e.stopPropagation();
@@ -359,7 +349,6 @@ export function useResourcesList() {
       await saveResource(id, nextSaved);
       toast.success(nextSaved ? "Saved to your bookmarks" : "Removed from bookmarks");
     } catch (err: unknown) {
-      // Rollback
       setResources((prev) =>
         prev.map((r) => (r.id === id ? { ...r, isSavedByMe: !nextSaved } : r)),
       );

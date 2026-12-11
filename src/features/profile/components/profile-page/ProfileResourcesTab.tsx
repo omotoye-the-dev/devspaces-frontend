@@ -1,13 +1,15 @@
-import { useMemo, type JSX, type MouseEvent } from "react";
+import { useMemo, type JSX } from "react";
 import { Button, EmptyState, Skeleton } from "@/shared/ui";
-import { ResourceCard, type ResourceItem } from "@/features/resources/components/ResourceCard";
+import { ResourceCard } from "@/features/resources/components/ResourceCard";
 import { ResourceLiveSync } from "@/features/resources/components/ResourceLiveSync";
-import type { ResourceCounts } from "@/features/resources/utils/liveUpdate";
-import type { ResourceListItem } from "@/features/resources/types/resources.types";
+import type {
+  ResourceListItem,
+  ResourceItem,
+  ResourceCounts,
+} from "@/features/resources/types/resources.types";
 import { mapToResourceCardItem } from "@/features/resources/utils/mapResourceCard";
 import { FiFolder, FiArrowUp, FiArrowDown, FiDownload } from "react-icons/fi";
-
-type ResourceAction = (resId: string, e: MouseEvent<HTMLButtonElement>) => Promise<void>;
+import type { ResourceAction } from "@/features/profile/types/profile.types";
 
 interface ProfileResourcesTabProps {
   isLoading: boolean;
@@ -21,7 +23,6 @@ interface ProfileResourcesTabProps {
   onBookmark: ResourceAction;
 }
 
-/** Engagement stats strip plus the grid of resources this user shared. */
 export function ProfileResourcesTab({
   isLoading,
   resources,
@@ -48,7 +49,6 @@ export function ProfileResourcesTab({
 
   return (
     <div className="space-y-5">
-      {/* Resource Engagement Stats Strip */}
       {!isLoading && resources.length > 0 && (
         <div className="grid grid-cols-3 gap-3 p-3.5 sm:p-4 bg-white border border-border/80 rounded-2xl shadow-2xs text-center">
           <div className="flex flex-col items-center justify-center gap-0.5">

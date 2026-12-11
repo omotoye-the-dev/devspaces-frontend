@@ -1,32 +1,7 @@
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
-import type { Comment } from "./articleApi.types";
+import type { Comment } from "../types/article.types";
 
-/* Article comments: list, create, delete, like. */
-
-/**
- * GET /api/posts/{id}/comments
- *
- * Get top-level comments:
- *
- *   getArticleComments(postId)
- *
- * Request:
- *
- *   GET /api/posts/{postId}/comments
- *
- * Get replies for a specific comment:
- *
- *   getArticleComments(postId, parentId)
- *
- * Request:
- *
- *   GET /api/posts/{postId}/comments?parentId={parentId}
- *
- * The apiClient automatically attaches:
- *
- *   Authorization: Bearer <token>
- */
 export async function getArticleComments(postId: string, parentId?: string): Promise<Comment[]> {
   const response = await apiClient.get<Comment[] | { data?: Comment[] }>(
     `/api/posts/${postId}/comments`,
@@ -55,35 +30,6 @@ export async function getArticleComments(postId: string, parentId?: string): Pro
   return [];
 }
 
-/**
- * POST /api/posts/{id}/comment
- *
- * Create a top-level comment:
- *
- *   createComment(postId, message)
- *
- * Payload:
- *
- *   {
- *     message: "...",
- *     parentId: null
- *   }
- *
- * Create a reply:
- *
- *   createComment(
- *     postId,
- *     message,
- *     parentCommentId
- *   )
- *
- * Payload:
- *
- *   {
- *     message: "...",
- *     parentId: "parent-comment-id"
- *   }
- */
 export async function createComment(
   postId: string,
   message: string,
@@ -129,16 +75,10 @@ export async function createComment(
   };
 }
 
-/**
- * DELETE /api/posts/{id}/comments/{commentId}
- */
 export async function deleteComment(postId: string, commentId: string): Promise<void> {
   await apiClient.delete(ENDPOINTS.POSTS.COMMENT_DETAIL(postId, commentId));
 }
 
-/**
- * POST /api/posts/comments/{commentId}/like
- */
 export async function likeComment(commentId: string): Promise<void> {
   await apiClient.post(ENDPOINTS.POSTS.LIKE_COMMENT(commentId), {});
 }

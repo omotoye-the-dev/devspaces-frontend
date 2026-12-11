@@ -15,7 +15,7 @@ import type {
   TrendingFilter,
   TrendingPostItem,
   TrendingResourceItem,
-} from "@/features/home/types";
+} from "@/features/home/types/home.types";
 
 /** Trending tab: posts, discussions and resources, paged independently and interleaved for "All". */
 export function useTrendingFeed() {
@@ -188,7 +188,6 @@ export function useTrendingFeed() {
     }
   };
 
-  // Derived trending feed
   const trendingFeed: TrendingFeedItem[] = (() => {
     if (trendingFilter === "Posts") return trendingPosts;
     if (trendingFilter === "Discussions") return trendingDiscussions;

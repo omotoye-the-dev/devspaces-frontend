@@ -18,7 +18,6 @@ interface TagInputProps {
   onChange: (tags: string[]) => void;
 }
 
-/** Tag picker with server-backed suggestions and keyboard navigation. */
 export function TagInput({ tags: tagNamesValue, onChange }: TagInputProps): JSX.Element {
   const [tagInput, setTagInput] = useState("");
   const [isTagDropdownOpen, setIsTagDropdownOpen] = useState(false);
@@ -193,7 +192,6 @@ export function TagInput({ tags: tagNamesValue, onChange }: TagInputProps): JSX.
         </span>
       </div>
 
-      {/* Suggestions Dropdown — only shown when not locked */}
       {!isTagLimitReached && isTagDropdownOpen && tagSuggestions.length > 0 && (
         <ul
           role="listbox"

@@ -10,10 +10,7 @@ import {
   followAuthor,
   getUserActivity,
   getUserAbout,
-  type UserActivityItem,
-  type UserAboutInfo,
 } from "@/features/profile/api/user.api";
-import type { ResourceItem } from "@/features/resources/components/ResourceCard";
 import { useAuthStore } from "@/store";
 import { toast } from "@/shared/hooks/useToast";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
@@ -26,8 +23,12 @@ import { ProfileArticlesTab } from "@/features/profile/components/profile-page/P
 import { ProfileResourcesTab } from "@/features/profile/components/profile-page/ProfileResourcesTab";
 import { ProfileActivityTab } from "@/features/profile/components/profile-page/ProfileActivityTab";
 import { ProfileAboutTab } from "@/features/profile/components/profile-page/ProfileAboutTab";
-
-type ProfileTab = "articles" | "resources" | "activity" | "about";
+import type {
+  UserActivityItem,
+  UserAboutInfo,
+  ProfileTab,
+} from "@/features/profile/types/profile.types";
+import type { ResourceItem } from "@/features/resources/types/resources.types";
 
 export default function ProfilePage(): JSX.Element {
   const navigate = useNavigate();
@@ -236,7 +237,6 @@ export default function ProfilePage(): JSX.Element {
     const nextState = !previousState;
     const offsetDelta = nextState ? 1 : -1;
 
-    // Optimistic UI update
     setIsFollowing(nextState);
     setFollowersOffset((prev) => prev + offsetDelta);
     setIsFollowLoading(true);
@@ -252,7 +252,6 @@ export default function ProfilePage(): JSX.Element {
         toast.info(`Unfollowed ${displayName}`);
       }
     } catch (err: unknown) {
-      // Revert on failure
       setIsFollowing(previousState);
       setFollowersOffset((prev) => prev - offsetDelta);
       toast.error(getApiErrorMessage(err) || "Failed to update follow status");
@@ -280,7 +279,6 @@ export default function ProfilePage(): JSX.Element {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-16 font-inter">
-      {/* ── Profile Header Card ───────────────────────────────────────── */}
       {isLoading ? (
         <ProfileHeaderSkeleton />
       ) : (
@@ -307,7 +305,6 @@ export default function ProfilePage(): JSX.Element {
         />
       )}
 
-      {/* ── Navigation Tabs using shared Tabs component ──────────────── */}
       <Tabs
         value={activeTab}
         onChange={(val) => setActiveTab(val as ProfileTab)}
@@ -315,7 +312,6 @@ export default function ProfilePage(): JSX.Element {
         variant="line"
       />
 
-      {/* ── Tab Panels Content ────────────────────────────────────────── */}
       <section aria-label="Profile content" className="pt-2">
         {activeTab === "articles" && (
           <ProfileArticlesTab

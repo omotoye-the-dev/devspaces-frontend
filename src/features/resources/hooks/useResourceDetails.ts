@@ -2,10 +2,10 @@ import { useState, useCallback, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   getResourceById,
-  downloadResource,
   voteResource,
   saveResource,
 } from "@/features/resources/api/resources.api";
+import { useResourceDownload } from "@/features/resources/hooks/useResourceDownload";
 import { calculateVoteTransition, applyVoteResponse } from "@/features/resources/utils/voteHelper";
 import { normalizeResourceUpdate } from "@/features/resources/utils/liveUpdate";
 import type {
@@ -43,8 +43,6 @@ export function useResourceDetails() {
     ? getApiErrorMessage(query.error, "Failed to load resource details.")
     : null;
 
-  const [isDownloading, setIsDownloading] = useState<boolean>(false);
-  const [downloadingPartId, setDownloadingPartId] = useState<string | null>(null);
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [ogCoverImage, setOgCoverImage] = useState<string | null>(null);
   const [bannerError, setBannerError] = useState<boolean>(false);
@@ -65,7 +63,6 @@ export function useResourceDetails() {
     setBannerError(false);
   }
 
-  // Real-time updates via SignalR (/ws/hub/resources/{id}/live)
   useLiveHub({
     type: "resource",
     id,
@@ -97,7 +94,6 @@ export function useResourceDetails() {
       return;
     }
 
-    // Optimistic update
     setResource((prev) =>
       prev
         ? {
@@ -125,7 +121,6 @@ export function useResourceDetails() {
           : null,
       );
     } catch (err: unknown) {
-      // Rollback
       setResource((prev) =>
         prev
           ? {
@@ -160,7 +155,6 @@ export function useResourceDetails() {
       return;
     }
 
-    // Optimistic update
     setResource((prev) =>
       prev
         ? {
@@ -188,7 +182,6 @@ export function useResourceDetails() {
           : null,
       );
     } catch (err: unknown) {
-      // Rollback
       setResource((prev) =>
         prev
           ? {
@@ -236,34 +229,9 @@ export function useResourceDetails() {
     }
   };
 
-  const handleDownload = async (partId?: string): Promise<void> => {
-    if (!requireAuth("download this resource")) return;
-    if (!resource) return;
-
-    if (partId) {
-      setDownloadingPartId(partId);
-    } else {
-      setIsDownloading(true);
-    }
-
-    try {
-      const res = await downloadResource(resource.id, partId);
-      if (res.data?.downloadUrl) {
-        window.open(res.data.downloadUrl, "_blank", "noopener,noreferrer");
-        toast.success(`Download started: ${res.data.fileName || "File"}`);
-      } else {
-        toast.error("Download URL not provided by server");
-      }
-    } catch (err: unknown) {
-      toast.error(getApiErrorMessage(err, "Failed to initialize download"));
-    } finally {
-      if (partId) {
-        setDownloadingPartId(null);
-      } else {
-        setIsDownloading(false);
-      }
-    }
-  };
+  const { isDownloading, downloadingPartId, handleDownload } = useResourceDownload(resource, {
+    canDownload: () => requireAuth("download this resource"),
+  });
 
   const handleShare = async (): Promise<void> => {
     try {
@@ -282,9 +250,7 @@ export function useResourceDetails() {
     isLoading,
     error,
     isDownloading,
-    setIsDownloading,
     downloadingPartId,
-    setDownloadingPartId,
     isCopied,
     setIsCopied,
     ogCoverImage,

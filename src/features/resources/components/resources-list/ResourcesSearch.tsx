@@ -4,7 +4,6 @@ import { MdOutlineSearch, MdClear } from "react-icons/md";
 
 import type { UseResourcesListResult } from "@/features/resources/hooks/useResourcesList";
 
-/** Search input. */
 export function ResourcesSearch({ list }: { list: UseResourcesListResult }): JSX.Element {
   const { searchQuery, setSearchQuery } = list;
 

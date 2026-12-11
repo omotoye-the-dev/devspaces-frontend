@@ -2,44 +2,16 @@ import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
 import { useAuthStore } from "@/store";
 import type { AuthUser } from "@/features/auth/types/auth.types";
-
-export interface UserProfile {
-  id?: string;
-  firstName?: string;
-  lastName?: string;
-  name?: string;
-  fullName?: string;
-  userName?: string;
-  username?: string;
-  email?: string;
-  avatarUrl?: string | null;
-  avatar?: string | null;
-  profilePictureUrl?: string | null;
-  role?: string;
-  bio?: string;
-  totalFollowers?: number;
-  totalFollowed?: number;
-  following?: boolean;
-  isFollowing?: boolean;
-  followersCount?: number | string;
-  followingCount?: number | string;
-  articlesCount?: number | string;
-  resourcesCount?: number | string;
-  isProfileCompleted?: boolean;
-  socialLinks?: {
-    xUrl?: string | null;
-    linkedInUrl?: string | null;
-    githubUrl?: string | null;
-    websiteUrl?: string | null;
-  };
-  [key: string]: unknown;
-}
-
-export interface FollowResponse {
-  isFollowing?: boolean;
-  followersCount?: number;
-  message?: string;
-}
+import type {
+  FollowResponse,
+  ProfileLinks,
+  UserAboutApiResponse,
+  UserAboutInfo,
+  UserActivityApiResponse,
+  UserActivityItem,
+  UserActivityPage,
+  UserProfile,
+} from "@/features/profile/types/profile.types";
 
 export async function getUserProfile(id?: string): Promise<UserProfile> {
   const currentAuthUser = useAuthStore.getState().user;
@@ -129,7 +101,6 @@ export async function getUserProfile(id?: string): Promise<UserProfile> {
     }
   }
 
-  // If requesting another author's profile, query GET /api/authors/{id}
   try {
     const response = await apiClient.get<Record<string, unknown>>(
       ENDPOINTS.AUTHORS.DETAIL(id || ""),
@@ -148,8 +119,6 @@ export async function getUserProfile(id?: string): Promise<UserProfile> {
 }
 
 const profileCache = new Map<string, Promise<UserProfile>>();
-
-// follow user API
 
 export async function followAuthor(authorId: string): Promise<FollowResponse> {
   const response = await apiClient.post<FollowResponse>(ENDPOINTS.AUTHORS.FOLLOW(authorId), {});
@@ -179,9 +148,6 @@ export async function getUserProfileById(id: string): Promise<UserProfile> {
   return request;
 }
 
-/**
- * Formats a display name from a user profile, with graceful fallback.
- */
 export function formatProfileName(
   profile?: UserProfile | null,
   fallback = "DevSpace Author",
@@ -210,9 +176,6 @@ export function formatProfileName(
   return fallback;
 }
 
-/**
- * Retrieves the preferred avatar URL from a user profile.
- */
 export function getProfileAvatar(profile?: UserProfile | null): string | undefined {
   if (!profile) return undefined;
   const p = profile as Record<string, unknown>;
@@ -226,21 +189,11 @@ export function getProfileAvatar(profile?: UserProfile | null): string | undefin
   return typeof value === "string" && value.trim() ? value : undefined;
 }
 
-/**
- * Retrieves the display role from a user profile.
- */
 export function getProfileRole(profile?: UserProfile | null): string | undefined {
   if (!profile) return undefined;
   return typeof profile.role === "string" && profile.role.trim().length > 0
     ? profile.role.trim()
     : undefined;
-}
-
-export interface ProfileLinks {
-  websiteUrl?: string;
-  githubUrl?: string;
-  xUrl?: string;
-  linkedInUrl?: string;
 }
 
 function readStringField(profile: Record<string, unknown>, ...keys: string[]): string | undefined {
@@ -287,38 +240,6 @@ export function isProfileComplete(profile?: UserProfile | null): boolean {
   return Boolean(value);
 }
 
-export interface UserActivityItem {
-  id: string;
-  action: string;
-  targetType: string;
-  targetId: string;
-  targetTitle: string;
-  targetSlug?: string;
-  visibility?: string;
-  createdAt: string;
-}
-
-export interface UserActivityPagination {
-  currentPage: number;
-  pageSize: number;
-  totalCount: number;
-  totalPages: number;
-  hasNext: boolean;
-  hasPrevious: boolean;
-}
-
-export interface UserActivityPage {
-  items: UserActivityItem[];
-  pagination: UserActivityPagination;
-}
-
-interface UserActivityApiResponse {
-  success: boolean;
-  message: string;
-  data: Array<Record<string, unknown>>;
-  pagination?: UserActivityPagination;
-}
-
 function normalizeActivityItem(raw: Record<string, unknown>): UserActivityItem {
   return {
     id: String(
@@ -336,24 +257,6 @@ function normalizeActivityItem(raw: Record<string, unknown>): UserActivityItem {
   };
 }
 
-export interface UserAboutInfo {
-  userId: string;
-  username: string;
-  followersCount: number;
-  followingCount: number;
-}
-
-interface UserAboutApiResponse {
-  success: boolean;
-  message: string;
-  data: Record<string, unknown>;
-  errors: string[] | string | null;
-}
-
-/**
- * Fetches a user's follower/following counts (and basic identity) by username, for use on
- * either the logged-in user's own profile or another user's profile.
- */
 export async function getUserAbout(username: string): Promise<UserAboutInfo> {
   const response = await apiClient.get<UserAboutApiResponse>(ENDPOINTS.USER.ABOUT(username));
   const data = response.data?.data ?? {};
@@ -366,9 +269,6 @@ export async function getUserAbout(username: string): Promise<UserAboutInfo> {
   };
 }
 
-/**
- * Fetches a user's recent activity feed (reads, likes, comments, etc.) for the Activity tab.
- */
 export async function getUserActivity(
   userId: string,
   params?: { page?: number; pageSize?: number },

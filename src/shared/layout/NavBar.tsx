@@ -21,18 +21,15 @@ export function NavBarSkeleton(): JSX.Element {
     <nav className="w-full bg-white border-b border-border" aria-label="Loading Navigation">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Left: Logo Skeleton */}
           <div className="flex items-center gap-2 shrink-0">
             <Skeleton variant="circular" width={28} height={28} />
             <Skeleton variant="text" width={110} height={24} className="rounded-md" />
           </div>
 
-          {/* Middle: Search Bar Skeleton */}
           <div className="w-96 px-4 hidden sm:block">
             <Skeleton variant="rounded" height={38} className="w-full rounded-md" />
           </div>
 
-          {/* Right: Desktop Actions Skeleton */}
           <div className="flex items-center gap-4 shrink-0">
             <div className="hidden md:flex items-center gap-4">
               <Skeleton variant="text" width={60} height={18} />
@@ -114,7 +111,6 @@ export function NavBar({ isLoading: isLoadingProp }: NavBarProps = {}): JSX.Elem
     <nav className="w-full bg-white border-b border-border">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Left: Logo */}
           <div className="flex items-center shrink-0">
             <Link to="/" className="flex items-center gap-2">
               <span className="font-mono font-bold text-primary text-2xl leading-none">
@@ -125,14 +121,11 @@ export function NavBar({ isLoading: isLoadingProp }: NavBarProps = {}): JSX.Elem
             </Link>
           </div>
 
-          {/* Middle: Search */}
           <div className="flex-1 px-4 hidden sm:block max-w-lg">
             <GlobalSearchBar />
           </div>
 
-          {/* Right: Links + Actions */}
           <div className="flex items-center gap-15">
-            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-4 shrink-0">
               <Button
                 type="button"
@@ -172,7 +165,6 @@ export function NavBar({ isLoading: isLoadingProp }: NavBarProps = {}): JSX.Elem
               </Button>
             </div>
 
-            {/* Desktop Actions */}
             <div className="hidden md:flex items-center gap-2 shrink-0">
               <Button
                 variant="primary"
@@ -204,7 +196,6 @@ export function NavBar({ isLoading: isLoadingProp }: NavBarProps = {}): JSX.Elem
               )}
             </div>
 
-            {/* Mobile Actions */}
             <div className="flex items-center gap-2 md:hidden">
               {isAuthenticated && <NotificationBell />}
 
@@ -267,7 +258,6 @@ export function NavBar({ isLoading: isLoadingProp }: NavBarProps = {}): JSX.Elem
           </div>
         </div>
 
-        {/* Mobile Menu Panel */}
         <div
           className={`md:hidden fixed inset-0 z-50 transition-opacity duration-1000 ${
             mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"

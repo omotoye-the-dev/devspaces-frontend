@@ -2,9 +2,9 @@ import type { JSX } from "react";
 import { Link } from "react-router-dom";
 import { EmptyState, Skeleton } from "@/shared/ui";
 import { formatTimeAgo } from "@/shared/lib/utils/date";
-import type { UserActivityItem } from "@/features/profile/api/user.api";
 import { describeActivity, getActivityLink } from "@/features/profile/utils/profileHelpers";
 import { FiActivity } from "react-icons/fi";
+import type { UserActivityItem } from "@/features/profile/types/profile.types";
 
 interface ProfileActivityTabProps {
   isActivityLoading: boolean;

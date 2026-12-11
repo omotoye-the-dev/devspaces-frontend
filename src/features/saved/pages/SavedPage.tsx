@@ -3,7 +3,7 @@ import { FiBookmark, FiMessageSquare } from "react-icons/fi";
 import { MdOutlineSearch, MdClear } from "react-icons/md";
 import { Input, Tabs, EmptyState, Skeleton } from "@/shared/ui";
 import { ArticleCard } from "@/features/articles/components/ArticleCard";
-import { ResourceCard, type ResourceItem } from "@/features/resources/components/ResourceCard";
+import { ResourceCard } from "@/features/resources/components/ResourceCard";
 import { getSavedArticles, saveArticle, type Article } from "@/features/articles/api/articleApi";
 import { getSavedResources, saveResource } from "@/features/resources/api/resources.api";
 import {
@@ -17,18 +17,19 @@ import {
   voteDiscussionReply,
 } from "@/features/discussions/api/discussionApi";
 import { DiscussionCard, DiscussionDetailModal } from "@/features/discussions/components";
-import type { Discussion } from "@/features/discussions/types/discussions.types";
-import type { ResourceListItem } from "@/features/resources/types/resources.types";
+import type { Discussion, DiscussionCounts } from "@/features/discussions/types/discussions.types";
+import type {
+  ResourceListItem,
+  ResourceItem,
+  ResourceCounts,
+} from "@/features/resources/types/resources.types";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
 import { toast } from "@/shared/hooks/useToast";
 import { useAuthStore } from "@/store";
 import { useLiveHub } from "@/shared/hooks/useLiveHub";
-import {
-  normalizeDiscussionUpdate,
-  type DiscussionCounts,
-} from "@/features/discussions/utils/liveUpdate";
-import { type ResourceCounts } from "@/features/resources/utils/liveUpdate";
+import { normalizeDiscussionUpdate } from "@/features/discussions/utils/liveUpdate";
 import { ResourceLiveSync } from "@/features/resources/components/ResourceLiveSync";
+import type { SavedTab } from "@/features/saved/types/saved.types";
 
 function DiscussionLiveSync({
   id,
@@ -47,8 +48,6 @@ function DiscussionLiveSync({
   });
   return null;
 }
-
-type SavedTab = "all" | "articles" | "resources" | "discussions";
 
 function formatDate(dateStr?: string): string {
   if (!dateStr) return "";
@@ -143,12 +142,10 @@ export default function SavedPage(): JSX.Element {
     };
   }, []);
 
-  // Patch live count updates from SignalR into discussion state
   const handleLiveDiscussionCounts = useCallback((id: string, counts: DiscussionCounts): void => {
     setDiscussions((prev) => prev.map((d) => (d.id === id ? { ...d, ...counts } : d)));
   }, []);
 
-  // Patch live count updates from SignalR into resource state
   const handleLiveResourceCounts = useCallback((id: string, counts: ResourceCounts): void => {
     setResources((prev) =>
       prev.map((r) =>
@@ -164,7 +161,6 @@ export default function SavedPage(): JSX.Element {
     );
   }, []);
 
-  // Refresh comments for the open discussion in SavedPage when comment hub fires
   const handleLiveCommentUpdate = useCallback(async (): Promise<void> => {
     if (!selectedDiscussionId) return;
     try {
@@ -177,7 +173,6 @@ export default function SavedPage(): JSX.Element {
     }
   }, [selectedDiscussionId]);
 
-  // Real-time comment updates for currently open discussion
   useLiveHub({
     type: "discussion-comment",
     id: selectedDiscussionId,
@@ -394,7 +389,6 @@ export default function SavedPage(): JSX.Element {
   return (
     <div className="min-h-full bg-background overflow-y-auto">
       <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-6">
-        {/* Header */}
         <header className="space-y-1">
           <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-primary">
             Library
@@ -408,7 +402,6 @@ export default function SavedPage(): JSX.Element {
           </p>
         </header>
 
-        {/* Tabs + Search */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <Tabs
             variant="pills"
@@ -438,7 +431,6 @@ export default function SavedPage(): JSX.Element {
           </div>
         </div>
 
-        {/* Content */}
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {Array.from({ length: 6 }).map((_, idx) => (
@@ -542,7 +534,6 @@ export default function SavedPage(): JSX.Element {
         )}
       </div>
 
-      {/* Discussion Detail Modal */}
       <DiscussionDetailModal
         discussion={selectedDiscussion}
         open={Boolean(selectedDiscussion)}

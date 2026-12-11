@@ -3,7 +3,6 @@ import { Button } from "@/shared/ui";
 
 import type { UseResourcesListResult } from "@/features/resources/hooks/useResourcesList";
 
-/** Title, subtitle and Add Resource button. */
 export function ResourcesHeader({ list }: { list: UseResourcesListResult }): JSX.Element {
   const { handleOpenAddResource } = list;
 

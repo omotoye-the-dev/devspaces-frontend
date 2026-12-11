@@ -1,26 +1,5 @@
 import type { Article } from "@/features/articles/api/articleApi";
-
-export interface DisplayArticle {
-  id: string;
-  authorId?: string;
-  title: string;
-  excerpt: string;
-  tagNames: string[];
-  category?: string;
-  coverImage?: string;
-  status?: "draft" | "published" | "scheduled" | "archived";
-  authorInfo?: string[];
-  authorName?: string;
-  authoruserName?: string;
-  authorAvatar?: string;
-  authorRole?: string;
-  createdAt: string;
-  readTimeMinutes?: number;
-  likes?: number;
-  comments?: number;
-  isLiked?: boolean;
-  isBookmarked?: boolean;
-}
+import type { ArticleListItem } from "@/features/articles/types/article.types";
 
 export function getArticleAuthor(art: Article): {
   name: string;
@@ -48,7 +27,7 @@ export function getArticleAuthor(art: Article): {
   return { name: "DevSpace Author", userName: "devspace", avatar: undefined };
 }
 
-export function mapArticle(art: Article): DisplayArticle {
+export function mapArticle(art: Article): ArticleListItem {
   const { name: authoruserName, avatar: authorAvatar } = getArticleAuthor(art);
   const raw = art as unknown as Record<string, unknown>;
 
@@ -104,7 +83,7 @@ export function mapArticle(art: Article): DisplayArticle {
     })(),
     category: art.series || "General",
     coverImage: art.coverImageUrl || art.coverImage,
-    status: art.status as DisplayArticle["status"],
+    status: art.status as ArticleListItem["status"],
     authoruserName,
     authorAvatar: authorAvatar || (art as unknown as { authorAvatar?: string }).authorAvatar,
     authorRole: undefined,

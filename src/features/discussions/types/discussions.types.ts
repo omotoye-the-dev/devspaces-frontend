@@ -1,3 +1,5 @@
+import type { ApiResponse, PaginatedResponse } from "@/shared/types/api.types";
+
 export interface DiscussionAuthor {
   id: string;
   name: string;
@@ -45,4 +47,31 @@ export interface CreateDiscussionDto {
 
 export interface CreateCommentDto {
   content: string;
+}
+
+export type DiscussionCollectionResponse =
+  ApiResponse<Discussion[]> | PaginatedResponse<Discussion> | Discussion[];
+
+export type DiscussionResponse = ApiResponse<Discussion> | Discussion;
+
+export type ReplyCollectionResponse = ApiResponse<DiscussionComment[]> | DiscussionComment[];
+
+export type ReplyResponse = ApiResponse<DiscussionComment> | DiscussionComment;
+
+export interface DiscussionQueryParams {
+  sort?: string;
+  search?: string;
+  tag?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface DiscussionCounts {
+  likeCount?: number;
+  commentsCount?: number;
+  saveCount?: number;
+}
+
+export interface DiscussionCommentCounts {
+  upvotes?: number;
 }

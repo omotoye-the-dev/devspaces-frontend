@@ -9,36 +9,25 @@ import {
   type FocusEvent,
 } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-import {
-  defaultPasswordRequirements,
-  type PasswordRequirement,
-} from "@/shared/lib/constants/password";
+import { defaultPasswordRequirements } from "@/shared/lib/constants/password";
+import type { PasswordRequirement } from "@/shared/types/password.types";
+import type { FormInputSize } from "@/shared/types/ui.types";
 
-export type FormInputSize = "sm" | "md" | "lg";
 export type { PasswordRequirement };
 
 export interface FormInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
-  /** Label text displayed above the input */
   label?: string;
-  /** Explanatory helper text displayed below the input */
   helperText?: string;
-  /** Error message displayed below the input; activates error styling */
   errorMessage?: string;
   /** Alias for errorMessage for compatibility with form libraries */
   error?: string;
-  /** Element or icon placed inside the left of the input */
   leftIcon?: ReactNode;
-  /** Element or icon placed inside the right of the input */
   rightIcon?: ReactNode;
-  /** Size variant of the input */
   inputSize?: FormInputSize;
-  /** Whether the input occupies full width of its container */
   fullWidth?: boolean;
-  /** Show a toggle button to show/hide password when type="password" */
   showPasswordToggle?: boolean;
   /** Show floating password requirement checklist popup while typing / focused */
   showPasswordRequirements?: boolean;
-  /** Custom password requirements */
   passwordRequirements?: PasswordRequirement[];
 }
 
@@ -115,7 +104,6 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(function F
   const requirements = passwordRequirements ?? defaultPasswordRequirements;
   const shouldShowPopup = showPasswordRequirements && isPasswordType && isFocused;
 
-  // Defaults for email
   const resolvedAutoComplete =
     autoComplete ?? (type === "email" ? "email" : isPasswordType ? "current-password" : undefined);
   const resolvedInputMode = inputMode ?? (type === "email" ? "email" : undefined);
@@ -249,7 +237,6 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(function F
         ) : null}
       </div>
 
-      {/* Floating Password Requirements Popup */}
       {shouldShowPopup && (
         <div
           onMouseDown={(e) => e.preventDefault()}

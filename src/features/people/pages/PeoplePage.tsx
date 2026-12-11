@@ -6,66 +6,13 @@ import { Avatar, Button, Skeleton, Tag } from "@/shared/ui";
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
 import { cn } from "@/shared/lib/utils/cn";
-
-type PeopleFilter = "all" | "active" | "recent";
-
-type PeopleProfile = {
-  id: string;
-  name: string;
-  username: string;
-  role: string;
-  bio: string;
-  status: "online" | "away" | "offline";
-  avatarUrl?: string | null;
-  joinedAt?: string;
-  contributions: {
-    articlesCount: number;
-    resourcesCount: number;
-    discussionsCount: number;
-    totalContributions: number;
-  };
-  followersCount: number;
-  followingCount: number;
-  githubUrl?: string | null;
-};
-
-type SocialLinks = {
-  xUrl?: string | null;
-  linkedInUrl?: string | null;
-  githubUrl?: string | null;
-  websiteUrl?: string | null;
-};
-
-type PeopleApiUser = {
-  userId: string;
-  username: string;
-  firstName?: string | null;
-  lastName?: string | null;
-  fullName?: string | null;
-  avatarUrl?: string | null;
-  bio?: string | null;
-  role?: string | null;
-  hasActiveSession?: boolean | null;
-  joinedAt?: string | null;
-  socialLinks?: SocialLinks | null;
-  contributions?: {
-    articlesCount?: number | null;
-    resourcesCount?: number | null;
-    discussionsCount?: number | null;
-    totalContributions?: number | null;
-  } | null;
-  stats?: {
-    followersCount?: number | null;
-    followingCount?: number | null;
-  } | null;
-};
-
-type PeopleEnvelope = {
-  success?: boolean;
-  message?: string;
-  data?: unknown;
-  errors?: unknown[] | null;
-};
+import type {
+  PeopleApiUser,
+  PeopleEnvelope,
+  PeopleFilter,
+  PeopleProfile,
+  PeopleView,
+} from "@/features/people/types/people.types";
 
 const PEOPLE_ENDPOINTS = [
   `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/v1/people`,
@@ -81,8 +28,6 @@ const FILTERS: { id: PeopleFilter; label: string }[] = [
   { id: "active", label: "Active" },
   { id: "recent", label: "Recent" },
 ];
-
-type PeopleView = "grid" | "list";
 
 function normalizePeople(list: unknown): PeopleApiUser[] {
   if (!Array.isArray(list)) return [];

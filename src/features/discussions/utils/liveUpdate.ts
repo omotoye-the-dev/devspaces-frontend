@@ -9,17 +9,11 @@
  * so caller-owned optimistic state is never silently overwritten.
  */
 
-export interface DiscussionCounts {
-  likeCount?: number;
-  commentsCount?: number;
-  saveCount?: number;
-}
+import type {
+  DiscussionCounts,
+  DiscussionCommentCounts,
+} from "@/features/discussions/types/discussions.types";
 
-export interface DiscussionCommentCounts {
-  upvotes?: number;
-}
-
-/** Returns `v` when it is a finite number, otherwise `undefined`. */
 const num = (v: unknown): number | undefined =>
   typeof v === "number" && Number.isFinite(v) ? v : undefined;
 

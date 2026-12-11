@@ -22,8 +22,8 @@ import {
   setCommentRepliesOpen,
   unwrapComments,
   updateCommentLikeState,
-  type DisplayComment,
 } from "@/features/articles/utils/commentTree";
+import type { DisplayComment } from "@/features/articles/types/comment.types";
 
 /**
  * Comment thread state for one article: loading, live refresh, posting
@@ -70,7 +70,6 @@ export function useArticleComments(
     }
   }, [articleId, onCommentCountChange]);
 
-  // Real-time comment updates via SignalR (/ws/hub/posts/comments/{id}/live)
   useLiveHub({
     type: "comment",
     id: articleId,
@@ -314,7 +313,6 @@ export function useArticleComments(
     const previousLiked = Boolean(target.liked);
     const previousLikeCount = target.likeCount ?? 0;
 
-    // Optimistic update
     setComments((previous) =>
       updateCommentLikeState(previous, commentId, (comment) => ({
         ...comment,
@@ -336,7 +334,6 @@ export function useArticleComments(
     } catch (err: unknown) {
       console.error("Error liking comment:", err);
 
-      // Revert optimistic update on failure
       setComments((previous) =>
         updateCommentLikeState(previous, commentId, (comment) => ({
           ...comment,

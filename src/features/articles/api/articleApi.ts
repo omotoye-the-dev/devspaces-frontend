@@ -1,22 +1,14 @@
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
-import type { Article } from "./articleApi.types";
+import type { Article } from "../types/article.types";
 import type { ArticleFormData } from "@/features/articles/schemas/articleSchema";
 
-/* Single-article endpoints: read, create, update, cover upload, delete, like, save. */
-
-/**
- * GET /api/posts/{id}
- */
 export async function getArticleById(id: string): Promise<Article> {
   const response = await apiClient.get<Article>(ENDPOINTS.POSTS.DETAIL(id));
 
   return response.data;
 }
 
-/**
- * POST /api/posts
- */
 export async function createArticle(data: ArticleFormData): Promise<Article> {
   const isHttpUrl =
     typeof data.coverImage === "string" &&
@@ -43,9 +35,6 @@ export async function createArticle(data: ArticleFormData): Promise<Article> {
   return response.data;
 }
 
-/**
- * PUT /api/posts/{id}
- */
 export async function updateArticle(id: string, data: Partial<ArticleFormData>): Promise<Article> {
   const { status, ...rest } = data;
 
@@ -72,9 +61,6 @@ export async function updateArticle(id: string, data: Partial<ArticleFormData>):
   return response.data;
 }
 
-/**
- * POST /api/posts/{id}/cover-image
- */
 export async function uploadArticleCoverImage(
   id: string,
   file: File,
@@ -98,28 +84,19 @@ export async function uploadArticleCoverImage(
   return response.data;
 }
 
-/**
- * DELETE /api/posts/{id}
- */
 export async function deleteArticle(id: string): Promise<void> {
   await apiClient.delete(ENDPOINTS.POSTS.DETAIL(id));
 }
 
-/**
- * POST /api/posts/{id}/like
- */
 export async function likeArticle(id: string): Promise<void> {
   await apiClient.post(ENDPOINTS.POSTS.LIKE(id), {});
 }
 
-/**
- * POST /api/posts/{id}/save
- */
 export async function saveArticle(id: string): Promise<void> {
   await apiClient.post(`/api/posts/${id}/save`, {});
 }
 
 // Re-exported so existing `@/features/articles/api/articleApi` imports keep working.
-export type * from "./articleApi.types";
+export type * from "../types/article.types";
 export * from "./feedApi";
 export * from "./commentApi";

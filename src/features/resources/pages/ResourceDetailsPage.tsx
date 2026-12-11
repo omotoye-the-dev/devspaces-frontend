@@ -67,21 +67,15 @@ export function ResourceDetailsPage(): JSX.Element {
   return (
     <div className="min-h-full bg-background overflow-y-auto">
       <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-5 sm:space-y-8">
-        {/* Navigation Breadcrumbs */}
         <ResourceBreadcrumbs details={details} />
 
-        {/* Header Hero Section */}
         <ResourceHero resource={resource} isOwner={isOwner} />
 
-        {/* Action Bar (Upvote, Downvote, Save, Direct Resource Link, Edit) */}
         <ResourceActionBar details={details} resource={resource} />
 
-        {/* Two-Column Grid: Content & Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-          {/* Main Content (Left Col, Span 2) */}
           <ResourceMainContent details={details} resource={resource} />
 
-          {/* Right Sidebar: Author & Stats */}
           <ResourceDetailsSidebar details={details} resource={resource} />
         </div>
       </div>

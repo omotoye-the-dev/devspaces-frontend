@@ -1,12 +1,8 @@
 import type { HubConnection } from "@microsoft/signalr";
 import { API_BASE_URL } from "@/shared/lib/api/endpoints";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
+import type { LiveHubType } from "@/shared/types/signalr.types";
 
-export type LiveHubType = "post" | "comment" | "resource" | "discussion" | "discussion-comment";
-
-/**
- * Returns the hub endpoint URL based on entity type and target ID.
- */
 export function getLiveHubUrl(type: LiveHubType, id: string): string {
   const normalizedId = encodeURIComponent(id.trim());
   const baseUrl = (API_BASE_URL || "").replace(/\/+$/, "");

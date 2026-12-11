@@ -1,10 +1,6 @@
 import type { HTMLAttributes, ReactNode, MouseEvent, JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type TagVariant =
-  "primary" | "teal" | "neutral" | "success" | "warning" | "danger" | "outline";
-
-export type TagSize = "sm" | "md" | "lg";
+import type { TagSize, TagVariant } from "@/shared/types/ui.types";
 
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: TagVariant;

@@ -2,8 +2,6 @@ import type { JSX } from "react";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/shared/lib/utils/cn";
 
-/* Building blocks for the search dropdown sections. */
-
 export function SectionHeader({ icon, label }: { icon: JSX.Element; label: string }): JSX.Element {
   return (
     <div className="flex items-center gap-1.5 px-4 pt-3 pb-1">

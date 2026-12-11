@@ -6,9 +6,7 @@ import type {
   TrendingPostItem,
   TrendingDiscussionItem,
   TrendingResourceItem,
-} from "@/features/home/types";
-
-/* Map API models to the home-feed view models. */
+} from "@/features/home/types/home.types";
 
 export function mapApiArticleToFeedItem(art: Article): ArticleFeedItem {
   const authorName =

@@ -1,59 +1,15 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { FaRegUser, FaRegEnvelope, FaGithub } from "react-icons/fa";
 import { IoLockClosedOutline } from "react-icons/io5";
 import { FcGoogle } from "react-icons/fc";
 
-import { FormInput, Button, defaultPasswordRequirements } from "@/shared/ui";
+import { FormInput, Button } from "@/shared/ui";
 import { toast } from "@/shared/hooks/useToast";
 import { initiateOAuth, signUp } from "@/features/auth/api/auth.api";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-
-const signUpSchema = z
-  .object({
-    firstName: z
-      .string()
-      .min(1, "First name is required")
-      .refine((val) => !val.startsWith(" "), "First name cannot start with a space")
-      .refine((val) => val.length >= 2, "First name must be at least 2 characters"),
-    lastName: z
-      .string()
-      .min(1, "Last name is required")
-      .refine((val) => !val.startsWith(" "), "Last name cannot start with a space")
-      .refine((val) => val.length >= 2, "Last name must be at least 2 characters"),
-    username: z
-      .string()
-      .min(1, "Username is required")
-      .refine((val) => !val.startsWith(" "), "Username cannot start with a space")
-      .refine((val) => val.length >= 3, "Username must be at least 3 characters")
-      .refine(
-        (val) => /^[a-zA-Z0-9_]+$/.test(val),
-        "Username can only contain letters, numbers, and underscores",
-      ),
-    email: z
-      .string()
-      .min(1, "Email is required")
-      .refine((val) => !val.startsWith(" "), "Email cannot start with a space")
-      .refine(
-        (val) => z.string().email().safeParse(val).success,
-        "Please enter a valid email address",
-      ),
-    password: z
-      .string()
-      .min(1, "Please enter your password")
-      .refine((val) => defaultPasswordRequirements.every((req) => req.test(val)), {
-        message: "Please satisfy all password requirements",
-      }),
-    confirmPassword: z.string().min(1, "Please confirm your password"),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  });
-
-type SignUpFormData = z.infer<typeof signUpSchema>;
+import { signUpSchema, type SignUpFormData } from "@/features/auth/schemas/authSchemas";
 
 export default function SignUpPage() {
   const navigate = useNavigate();
@@ -107,13 +63,11 @@ export default function SignUpPage() {
 
   return (
     <div className="shadow-xl sm:shadow-2xl rounded-lg flex flex-col gap-2.5 p-4 sm:p-6 items-center w-full max-w-md bg-white border border-border my-auto">
-      {/* Mobile Brand Logo */}
       <div className="lg:hidden flex items-center justify-center gap-1.5 pb-0.5">
         <span className="font-mono font-bold text-primary text-base leading-none">&lt;/&gt;</span>
         <span className="font-bold text-lg text-text tracking-tight">DevSpace</span>
       </div>
 
-      {/* Header */}
       <div className="text-center space-y-0.5 w-full">
         <h1 className="text-text font-bold leading-tight font-inter text-xl sm:text-2xl tracking-tight">
           Let's get you started
@@ -121,7 +75,6 @@ export default function SignUpPage() {
         <p className="text-text/50 text-xs sm:text-sm">Enter your details to create an account</p>
       </div>
 
-      {/* Sign-Up Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col w-full gap-3 pt-1">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
           <FormInput
@@ -201,14 +154,12 @@ export default function SignUpPage() {
         </Button>
       </form>
 
-      {/* Divider */}
       <div className="w-full flex items-center gap-2">
         <hr className="border-border flex-1" />
         <span className="text-text/50 text-xs">or continue with</span>
         <hr className="border-border flex-1" />
       </div>
 
-      {/* Social Logins */}
       <div className="flex gap-2 justify-center items-center w-full">
         <Button
           type="button"
@@ -230,7 +181,6 @@ export default function SignUpPage() {
         </Button>
       </div>
 
-      {/* Footer Navigation */}
       <div className="text-center text-xs text-text/70">
         Already have an account?{" "}
         <Link
@@ -241,7 +191,6 @@ export default function SignUpPage() {
         </Link>
       </div>
 
-      {/* Terms & Privacy */}
       <p className="text-text/50 text-[11px] text-center leading-tight">
         By continuing, you agree to DevSpace's{" "}
         <span className="text-primary hover:underline cursor-pointer">terms of service</span> and{" "}

@@ -28,7 +28,6 @@ export function ArticleSearchDropdown({
   const [trendingPosts, setTrendingPosts] = useState<TrendingPost[]>([]);
   const [isTrendingLoading, setIsTrendingLoading] = useState<boolean>(true);
 
-  // Close on Escape or click outside
   useEffect(() => {
     if (!isOpen) return;
 
@@ -57,7 +56,6 @@ export function ArticleSearchDropdown({
   const { data: tagsData, isLoading: isTagsLoading } = useTags(50, isOpen);
   const tags = useMemo(() => tagsData ?? [], [tagsData]);
 
-  // Fetch trending topics (with debounced search query support)
   useEffect(() => {
     let cancelled = false;
     const timer = setTimeout(() => {
@@ -88,14 +86,12 @@ export function ArticleSearchDropdown({
     };
   }, [searchQuery]);
 
-  // Filter popular tags based on current search query
   const filteredTags = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return tags;
     return tags.filter((t) => t.name.toLowerCase().includes(q));
   }, [tags, searchQuery]);
 
-  // Filter trending posts if query is provided (both from API and in-memory safety)
   const filteredTrending = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return trendingPosts;
@@ -117,7 +113,6 @@ export function ArticleSearchDropdown({
       className="absolute left-0 top-full mt-2 w-full md:w-170 bg-white border border-border/80 rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in-50 slide-in-from-top-2 duration-150"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border/70 max-h-115">
-        {/* ── Left Column: Popular Tags ───────────────────────────── */}
         <div className="p-4 sm:p-5 flex flex-col min-w-0 bg-slate-50/40">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
@@ -207,7 +202,6 @@ export function ArticleSearchDropdown({
           </div>
         </div>
 
-        {/* ── Right Column: Trending Topics ───────────────────────── */}
         <div className="p-4 sm:p-5 flex flex-col min-w-0 bg-white">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
@@ -298,7 +292,6 @@ export function ArticleSearchDropdown({
         </div>
       </div>
 
-      {/* ── Dropdown Footer ────────────────────────────────────────── */}
       <div className="px-4 py-2.5 bg-slate-50 border-t border-border/60 flex items-center justify-between text-[11px] text-text/50">
         <span>
           Tip: Press{" "}

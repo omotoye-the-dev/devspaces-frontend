@@ -9,8 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type ModalSize = "sm" | "md" | "lg" | "xl" | "full";
+import type { ModalSize } from "@/shared/types/ui.types";
 
 export interface ModalProps {
   open: boolean;
@@ -57,18 +56,15 @@ export function Modal({
   const titleId = `${generatedId}-title`;
   const descriptionId = `${generatedId}-desc`;
 
-  // Focus restoration and scroll lock
   useEffect(() => {
     if (!open) return;
 
     // Save previous active element to restore focus when modal closes
     previousActiveElement.current = document.activeElement as HTMLElement | null;
 
-    // Lock body scroll
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Initial focus trap: focus first element or container
     const timer = setTimeout(() => {
       if (modalRef.current) {
         const focusable = modalRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
@@ -89,7 +85,6 @@ export function Modal({
     };
   }, [open]);
 
-  // Global escape key listener
   useEffect(() => {
     if (!open || !closeOnEscape) return;
 
@@ -106,7 +101,6 @@ export function Modal({
 
   if (!open) return null;
 
-  // Focus trap Tab cycling
   const handleKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>): void => {
     if (e.key !== "Tab" || !modalRef.current) return;
 
@@ -161,7 +155,6 @@ export function Modal({
           className,
         )}
       >
-        {/* Header */}
         {(title || description || showCloseButton) && (
           <div className="flex items-start justify-between p-5 border-b border-border bg-white sticky top-0 z-10">
             <div className="space-y-1 pr-6">
@@ -197,12 +190,10 @@ export function Modal({
           </div>
         )}
 
-        {/* Body content */}
         {children && (
           <div className="p-5 overflow-y-auto text-sm text-text/80 space-y-4">{children}</div>
         )}
 
-        {/* Footer */}
         {footer && (
           <div className="p-4 bg-background/60 border-t border-border flex items-center justify-end gap-3 sticky bottom-0 z-10">
             {footer}

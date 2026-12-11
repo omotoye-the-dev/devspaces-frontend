@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { TrendingDiscussion } from "@/features/articles/components";
+import type { TrendingDiscussion } from "@/features/articles/types/article.types";
 import { getDiscussions } from "@/features/discussions/api/discussionApi";
 import { queryKeys } from "@/shared/lib/queryKeys";
 

@@ -4,8 +4,8 @@ import { countAllComments } from "@/features/articles/utils/commentTree";
 import { useArticleComments } from "@/features/articles/hooks/useArticleComments";
 import { CommentItem } from "./comments/CommentItem";
 import { CommentComposer } from "./comments/CommentComposer";
-
-export type { CommentUser, DisplayComment } from "@/features/articles/utils/commentTree";
+export type { CommentUser } from "@/features/articles/types/comment.types";
+export type { DisplayComment } from "@/features/articles/types/comment.types";
 
 export interface ArticleCommentsProps {
   articleId: string;

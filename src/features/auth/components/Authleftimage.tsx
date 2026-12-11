@@ -3,15 +3,12 @@ import GlassIdeGraphic from "./GlassIdeGraphic";
 export default function Authleftimage() {
   return (
     <div className=" hidden relative overflow-hidden lg:flex flex-col justify-between h-screen max-h-screen  top-0 bg-linear-to-b from-primary via-primary-dark to-teal p-6 lg:p-8 text-background font-inter">
-      {/* Top Brand Logo */}
       <div className="flex items-center gap-2 shrink-0">
         <span className="font-mono font-bold text-lg leading-none tracking-tighter">&lt;/&gt;</span>
         <span className="font-bold text-xl tracking-tight text-background">DevSpace</span>
       </div>
 
-      {/* Main Center Content */}
       <div className="w-full my-6 py-2 space-y-4">
-        {/* Main Headline */}
         <div>
           <h1 className="font-bold text-2xl sm:text-3xl lg:text-4xl text-background tracking-wide leading-wider">
             Learn. Build. Share.
@@ -22,15 +19,12 @@ export default function Authleftimage() {
           </p>
         </div>
 
-        {/* Center Graphic */}
         <div className="w-full flex justify-center py-1">
           <GlassIdeGraphic />
         </div>
       </div>
 
-      {/* Bottom Feature Highlights (Learn, Build, Share) */}
       <div className="grid grid-cols-3 gap-2  shrink-0">
-        {/* Learn */}
         <div className="flex items-start gap-2">
           <div className="w-8 h-8 rounded-sm bg-background/15 backdrop-blur-sm  flex items-center justify-center text-background shrink-0 shadow-xs">
             <svg
@@ -55,7 +49,6 @@ export default function Authleftimage() {
           </div>
         </div>
 
-        {/* Build */}
         <div className="flex items-start gap-2">
           <div className="w-8 h-8 rounded-sm bg-background/15 backdrop-blur-sm border border-background/20 flex items-center justify-center text-background shrink-0 shadow-xs">
             <svg
@@ -80,7 +73,6 @@ export default function Authleftimage() {
           </div>
         </div>
 
-        {/* Share */}
         <div className="flex items-start gap-2">
           <div className="w-8 h-8 rounded-sm bg-background/15 backdrop-blur-sm border border-background/20 flex items-center justify-center text-background shrink-0 shadow-xs">
             <svg

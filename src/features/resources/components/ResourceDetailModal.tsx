@@ -1,4 +1,4 @@
-import { useMemo, useState, type JSX } from "react";
+import { useMemo, type JSX } from "react";
 import {
   FiExternalLink,
   FiDownload,
@@ -13,23 +13,20 @@ import {
 import { Modal, Button, Avatar, Skeleton } from "@/shared/ui";
 import {
   getResourceById,
-  downloadResource,
   voteResource,
   saveResource,
 } from "@/features/resources/api/resources.api";
+import { useResourceDownload } from "@/features/resources/hooks/useResourceDownload";
 import { calculateVoteTransition, applyVoteResponse } from "@/features/resources/utils/voteHelper";
 import { ResourceLinkPreviewCard } from "./ResourceLinkPreviewCard";
-import {
-  isPartAFile,
-  type ResourceDetail,
-  type ResourcePart,
-} from "@/features/resources/types/resources.types";
+import { type ResourceDetail, type ResourcePart } from "@/features/resources/types/resources.types";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
 import { toast } from "@/shared/hooks/useToast";
 import { cn } from "@/shared/lib/utils/cn";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import { useCacheValue } from "@/shared/lib/useCacheField";
+import { isPartAFile } from "@/features/resources/utils/resourcePart";
 
 export interface ResourceDetailModalProps {
   resourceId: string | null;
@@ -92,8 +89,7 @@ export function ResourceDetailModal({
   const [cachedDetail, setDetail] = useCacheValue<ResourceDetail | null>(queryKey, query.data);
   const detail = open ? cachedDetail : null;
   const isLoading = open && Boolean(resourceId) && query.isLoading;
-  const [isDownloading, setIsDownloading] = useState<boolean>(false);
-  const [downloadingPartId, setDownloadingPartId] = useState<string | null>(null);
+  const { isDownloading, downloadingPartId, handleDownload } = useResourceDownload(detail);
 
   const handleVoteToggle = async (): Promise<void> => {
     if (!detail) return;
@@ -113,7 +109,6 @@ export function ResourceDetailModal({
       return;
     }
 
-    // Optimistic update
     setDetail((prev) =>
       prev
         ? {
@@ -148,7 +143,6 @@ export function ResourceDetailModal({
         reconciled.downvoteCount,
       );
     } catch (err: unknown) {
-      // Rollback
       setDetail((prev) =>
         prev
           ? {
@@ -182,7 +176,6 @@ export function ResourceDetailModal({
       return;
     }
 
-    // Optimistic update
     setDetail((prev) =>
       prev
         ? {
@@ -217,7 +210,6 @@ export function ResourceDetailModal({
         reconciled.downvoteCount,
       );
     } catch (err: unknown) {
-      // Rollback
       setDetail((prev) =>
         prev
           ? {
@@ -237,7 +229,6 @@ export function ResourceDetailModal({
     if (!detail) return;
     const nextSaveState = !detail.isSavedByMe;
 
-    // Optimistic update
     setDetail((prev) =>
       prev
         ? {
@@ -253,7 +244,6 @@ export function ResourceDetailModal({
       onSaveChange?.(detail.id, nextSaveState);
       toast.success(nextSaveState ? "Resource saved to library" : "Resource removed from library");
     } catch (err: unknown) {
-      // Rollback
       setDetail((prev) =>
         prev
           ? {
@@ -264,34 +254,6 @@ export function ResourceDetailModal({
           : null,
       );
       toast.error(getApiErrorMessage(err, "Failed to update save status"));
-    }
-  };
-
-  const handleDownload = async (partId?: string): Promise<void> => {
-    if (!detail) return;
-
-    if (partId) {
-      setDownloadingPartId(partId);
-    } else {
-      setIsDownloading(true);
-    }
-
-    try {
-      const res = await downloadResource(detail.id, partId);
-      if (res.data?.downloadUrl) {
-        window.open(res.data.downloadUrl, "_blank", "noopener,noreferrer");
-        toast.success(`Download started: ${res.data.fileName || "File"}`);
-      } else {
-        toast.error("Download URL not provided by server");
-      }
-    } catch (err: unknown) {
-      toast.error(getApiErrorMessage(err, "Failed to initialize download"));
-    } finally {
-      if (partId) {
-        setDownloadingPartId(null);
-      } else {
-        setIsDownloading(false);
-      }
     }
   };
 
@@ -306,7 +268,6 @@ export function ResourceDetailModal({
       className="p-0 overflow-hidden bg-white rounded-2xl border border-border shadow-2xl"
     >
       <div className="flex flex-col max-h-[85vh]">
-        {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-border bg-slate-50/60 shrink-0">
           <div className="flex items-center gap-2">
             {detail?.category && (
@@ -332,7 +293,6 @@ export function ResourceDetailModal({
           </button>
         </div>
 
-        {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 slim-scrollbar">
           {isLoading ? (
             <div className="space-y-4">
@@ -345,7 +305,6 @@ export function ResourceDetailModal({
             </div>
           ) : detail ? (
             <>
-              {/* Title & Cover */}
               <div className="space-y-4">
                 {detail.logoUrl && (
                   <div className="w-full max-h-48 rounded-xl overflow-hidden border border-border bg-slate-100 flex items-center justify-center">
@@ -361,7 +320,6 @@ export function ResourceDetailModal({
                   {detail.title}
                 </h1>
 
-                {/* Author info */}
                 <div className="flex items-center gap-3 py-1">
                   <Avatar
                     name={detail.uploader?.name || detail.uploader?.username || "Author"}
@@ -380,12 +338,10 @@ export function ResourceDetailModal({
                 </div>
               </div>
 
-              {/* Description */}
               <div className="prose prose-sm max-w-none text-text/80 leading-relaxed whitespace-pre-wrap bg-slate-50/50 p-4 rounded-xl border border-border/60">
                 {detail.description}
               </div>
 
-              {/* Primary Attachment or External Link */}
               <div className="space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-text/50">
                   Resource Access
@@ -427,7 +383,6 @@ export function ResourceDetailModal({
                 ) : null}
               </div>
 
-              {/* Sub-parts / Chapters */}
               {detail.parts && detail.parts.length > 0 && (
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between">
@@ -487,7 +442,6 @@ export function ResourceDetailModal({
                 </div>
               )}
 
-              {/* Tags */}
               {detail.tags && detail.tags.length > 0 && (
                 <div className="space-y-2 pt-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-text/50">Tags</h3>
@@ -509,7 +463,6 @@ export function ResourceDetailModal({
           )}
         </div>
 
-        {/* Footer actions */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-t border-border bg-slate-50/60 shrink-0">
           <div className="flex items-center gap-2">
             <div className="inline-flex items-center rounded-lg border border-border bg-white shadow-2xs overflow-hidden">

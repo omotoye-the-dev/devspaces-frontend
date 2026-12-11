@@ -4,9 +4,6 @@ import { Button, Tag, EmptyState } from "@/shared/ui";
 export function EmptyStateSection(): JSX.Element {
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 12. EMPTYSTATE COMPONENT                                                 */}
-      {/* ========================================================================= */}
       <section
         id="emptystate"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"

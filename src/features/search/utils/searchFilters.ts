@@ -1,6 +1,6 @@
 import { getFeedArticles } from "@/features/articles/api/articleApi";
-import type { Tag } from "@/features/articles/api/tagApi";
-import type { ArticleResult, TagResult } from "@/features/search/types";
+import type { ArticleResult, TagResult } from "@/features/search/types/search.types";
+import type { Tag } from "@/features/articles/types/tag.types";
 
 export const MAX_PER_SECTION = 3;
 
@@ -30,5 +30,3 @@ export function filterTags(tags: Tag[], q: string): TagResult[] {
     .slice(0, MAX_PER_SECTION)
     .map((t) => ({ kind: "tag" as const, name: t.name, slug: t.slug, usageCount: t.usageCount }));
 }
-
-// ─── Component ─────────────────────────────────────────────────────────────────

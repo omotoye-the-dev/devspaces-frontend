@@ -1,8 +1,6 @@
-import type { ResourceItem } from "@/features/resources/components/ResourceCard";
-import type { ResourceListItem } from "@/features/resources/types/resources.types";
+import type { ResourceListItem, ResourceItem } from "@/features/resources/types/resources.types";
 import { formatDate } from "@/features/resources/utils/resourceFormat";
 
-/** Maps an API resource list item to the props ResourceCard expects. */
 export function mapToResourceCardItem(item: ResourceListItem): ResourceItem {
   const upvotes = item.upvoteCount ?? 0;
   const downvotes = item.downvoteCount ?? 0;

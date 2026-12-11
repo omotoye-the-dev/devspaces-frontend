@@ -26,7 +26,6 @@ export function MarkdownToolbar({ insertMarkdown }: MarkdownToolbarProps): JSX.E
 
   return (
     <div className="border-b border-border bg-slate-50/70 p-2 flex items-center gap-1 sm:gap-1.5 flex-wrap text-text/70">
-      {/* Heading dropdown */}
       <div className="relative">
         <button
           type="button"

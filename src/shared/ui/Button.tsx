@@ -1,15 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, JSX, MouseEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "teal" | "danger";
-
-export type ButtonSize = "sm" | "md" | "lg" | "icon";
-
-type BaseHTMLAttributes = Omit<
-  ButtonHTMLAttributes<HTMLButtonElement> & AnchorHTMLAttributes<HTMLAnchorElement>,
-  "onClick"
->;
+import type { BaseHTMLAttributes, ButtonSize, ButtonVariant } from "@/shared/types/ui.types";
 
 export interface ButtonProps extends BaseHTMLAttributes {
   variant?: ButtonVariant;

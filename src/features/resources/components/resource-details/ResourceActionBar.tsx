@@ -13,7 +13,6 @@ import { cn } from "@/shared/lib/utils/cn";
 
 import type { UseResourceDetailsResult } from "@/features/resources/hooks/useResourceDetails";
 
-/** Upvote, downvote, save, open link and edit actions. */
 export function ResourceActionBar({
   details,
   resource,
@@ -35,7 +34,6 @@ export function ResourceActionBar({
     <>
       <div className="p-3.5 sm:p-5 rounded-2xl bg-white border border-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 shadow-2xs">
         <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* Unified Voting Control */}
           <div className="inline-flex items-center rounded-xl border border-border bg-white shadow-2xs overflow-hidden">
             <button
               type="button"
@@ -87,7 +85,6 @@ export function ResourceActionBar({
           </button>
         </div>
 
-        {/* Main Action (Edit if Author, plus Download or External Link) */}
         <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           {Boolean(
             currentUser &&

@@ -4,7 +4,6 @@ import { FiArrowLeft, FiShare2, FiCheck } from "react-icons/fi";
 
 import type { UseResourceDetailsResult } from "@/features/resources/hooks/useResourceDetails";
 
-/** Back link and edit shortcut. */
 export function ResourceBreadcrumbs({
   details,
 }: {

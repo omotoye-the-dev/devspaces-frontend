@@ -2,16 +2,12 @@ import type { JSX } from "react";
 import { FiExternalLink, FiDownload, FiFile, FiLayers, FiEye, FiEyeOff } from "react-icons/fi";
 import { Button } from "@/shared/ui";
 import { ResourceLinkPreviewCard } from "@/features/resources/components/ResourceLinkPreviewCard";
-import {
-  isPartAFile,
-  type ResourceDetail,
-  type ResourcePart,
-} from "@/features/resources/types/resources.types";
+import { type ResourceDetail, type ResourcePart } from "@/features/resources/types/resources.types";
 import { cn } from "@/shared/lib/utils/cn";
 import { formatFileSize } from "@/features/resources/utils/resourceFormat";
 import type { UseResourceDetailsResult } from "@/features/resources/hooks/useResourceDetails";
+import { isPartAFile } from "@/features/resources/utils/resourcePart";
 
-/** Cover, overview, file/link preview, chapters and tags. */
 export function ResourceMainContent({
   details,
   resource,
@@ -34,7 +30,6 @@ export function ResourceMainContent({
   return (
     <>
       <main className="lg:col-span-2 space-y-5 sm:space-y-6">
-        {/* Banner / Cover Image */}
         {!bannerError && (resource.logoUrl || ogCoverImage) && (
           <div className="w-full rounded-2xl overflow-hidden border border-border bg-slate-100 max-h-80 shadow-2xs">
             <img
@@ -46,7 +41,6 @@ export function ResourceMainContent({
           </div>
         )}
 
-        {/* Overview / Description Card */}
         <div className="p-4 sm:p-6 rounded-2xl bg-white border border-border space-y-3 shadow-2xs">
           <h2 className="text-base font-bold text-text">Overview & Description</h2>
           <div className="prose prose-sm max-w-none text-text/80 leading-relaxed whitespace-pre-wrap">
@@ -54,7 +48,6 @@ export function ResourceMainContent({
           </div>
         </div>
 
-        {/* Attached File or External Link Preview Card */}
         <div className="p-4 sm:p-6 rounded-2xl bg-white border border-border space-y-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-text">Access Material</h2>
@@ -104,7 +97,6 @@ export function ResourceMainContent({
           )}
         </div>
 
-        {/* Chapters / Sub-Parts (Modules) */}
         {resource.parts && resource.parts.length > 0 && (
           <div className="p-4 sm:p-6 rounded-2xl bg-white border border-border space-y-4 shadow-2xs">
             <div className="flex items-center justify-between">
@@ -199,7 +191,6 @@ export function ResourceMainContent({
                       </div>
                     </div>
 
-                    {/* Expandable Module Link Preview */}
                     {part.contentUrl && isPreviewOpen && (
                       <div className="pt-2 border-t border-border/60">
                         <ResourceLinkPreviewCard
@@ -216,7 +207,6 @@ export function ResourceMainContent({
           </div>
         )}
 
-        {/* Tags Section */}
         {resource.tags && resource.tags.length > 0 && (
           <div className="p-4 sm:p-6 rounded-2xl bg-white border border-border space-y-3 shadow-2xs">
             <h2 className="text-sm font-bold text-text">Tags & Topics</h2>

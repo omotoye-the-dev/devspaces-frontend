@@ -1,7 +1,6 @@
 import type { ReactNode, JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type EmptyStateSize = "sm" | "md" | "lg";
+import type { EmptyStateSize } from "@/shared/types/ui.types";
 
 export interface EmptyStateProps {
   icon?: ReactNode;

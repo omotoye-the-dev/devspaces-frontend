@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { FaRegEnvelope, FaArrowLeft, FaCheckCircle } from "react-icons/fa";
 
 import { FormInput, Button, OtpInput, ResendOtpButton } from "@/shared/ui";
@@ -10,28 +9,16 @@ import { toast } from "@/shared/hooks/useToast";
 import { verifyAccount, resendOtp } from "@/features/auth/api/auth.api";
 import { useAuthStore } from "@/store";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-
-interface LocationState {
-  email?: string;
-}
-
-const verifyAccountSchema = z.object({
-  email: z
-    .string()
-    .regex(/^[^\s]/, "Email cannot start with a space")
-    .email("Please enter a valid email address"),
-  otp: z
-    .string()
-    .length(6, "OTP must be exactly 6 digits")
-    .regex(/^\d+$/, "OTP must contain only numbers"),
-});
-
-type VerifyAccountFormData = z.infer<typeof verifyAccountSchema>;
+import type { VerifyAccountLocationState } from "@/features/auth/types/auth.types";
+import {
+  verifyAccountSchema,
+  type VerifyAccountFormData,
+} from "@/features/auth/schemas/authSchemas";
 
 export default function VerifyAccount() {
   const navigate = useNavigate();
   const location = useLocation();
-  const state = location.state as LocationState | undefined;
+  const state = location.state as VerifyAccountLocationState | undefined;
   const setAuth = useAuthStore((s) => s.setAuth);
 
   const initialEmail = state?.email || "";
@@ -57,7 +44,6 @@ export default function VerifyAccount() {
   const emailValue = useWatch({ control, name: "email" }) || "";
   const otpValue = useWatch({ control, name: "otp" }) || "";
 
-  // --- Submit Verification ---
   const handleVerifySubmit = async (data: VerifyAccountFormData) => {
     try {
       const response = await verifyAccount({
@@ -81,7 +67,6 @@ export default function VerifyAccount() {
     }
   };
 
-  // --- Resend OTP Handler ---
   const handleResendOtp = async () => {
     if (!emailValue.trim()) {
       toast.error("Please enter a valid email address to resend OTP.");
@@ -102,13 +87,11 @@ export default function VerifyAccount() {
 
   return (
     <div className="shadow-xl sm:shadow-2xl rounded-lg flex flex-col gap-2.5 p-4 sm:p-6 items-center w-full max-w-md bg-white border border-border my-auto">
-      {/* Mobile Brand Logo */}
       <div className="lg:hidden flex items-center justify-center gap-1.5 pb-0.5">
         <span className="font-mono font-bold text-primary text-base leading-none">&lt;/&gt;</span>
         <span className="font-bold text-lg text-text tracking-tight">DevSpace</span>
       </div>
 
-      {/* Header */}
       <div className="text-center space-y-0.5 w-full">
         <h1 className="text-text font-bold leading-tight font-inter text-xl sm:text-2xl tracking-tight">
           Verify your account
@@ -118,12 +101,10 @@ export default function VerifyAccount() {
         </p>
       </div>
 
-      {/* Form */}
       <form
         onSubmit={handleSubmit(handleVerifySubmit)}
         className="flex flex-col w-full gap-3.5 pt-1"
       >
-        {/* Email Field or Email Display */}
         {isEditingEmail ? (
           <FormInput
             label="Email address"
@@ -151,7 +132,6 @@ export default function VerifyAccount() {
           </div>
         )}
 
-        {/* Reusable 6-Digit OTP Input */}
         <OtpInput
           label="6-Digit Verification Code"
           subLabel="Numeric digits only"
@@ -166,10 +146,8 @@ export default function VerifyAccount() {
           error={errors.otp?.message}
         />
 
-        {/* Reusable Resend OTP Button */}
         <ResendOtpButton onResend={handleResendOtp} cooldownSeconds={60} initialTimer={60} />
 
-        {/* Submit Verification Button */}
         <Button
           type="submit"
           variant="primary"
@@ -182,7 +160,6 @@ export default function VerifyAccount() {
         </Button>
       </form>
 
-      {/* Footer Links */}
       <div className="pt-2 text-center flex flex-col gap-1.5 text-xs text-text/70">
         <div>
           Wrong email address?{" "}

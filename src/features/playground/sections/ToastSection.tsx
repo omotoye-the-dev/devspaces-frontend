@@ -6,9 +6,6 @@ export function ToastSection(): JSX.Element {
 
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 10. TOAST COMPONENT                                                      */}
-      {/* ========================================================================= */}
       <section
         id="toast"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"

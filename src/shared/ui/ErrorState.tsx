@@ -1,8 +1,7 @@
 import { useState, type ReactNode, type JSX } from "react";
 import { Button } from "./Button";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type ErrorStateSize = "sm" | "md" | "lg";
+import type { ErrorStateSize } from "@/shared/types/ui.types";
 
 export interface ErrorStateProps {
   title?: ReactNode;

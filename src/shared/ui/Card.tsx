@@ -7,13 +7,8 @@ import {
 } from "react";
 import { cn } from "@/shared/lib/utils/cn";
 import { Skeleton } from "./Skeleton";
+import type { CardPadding, CardVariant } from "@/shared/types/ui.types";
 
-export type CardVariant = "default" | "elevated" | "outlined" | "interactive" | "gradient";
-export type CardPadding = "none" | "sm" | "md" | "lg";
-
-// ---------------------------------------------------------
-// Root Card Component
-// ---------------------------------------------------------
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
   padding?: CardPadding;
@@ -83,9 +78,6 @@ export function Card({
   );
 }
 
-// ---------------------------------------------------------
-// CardHeader Component
-// ---------------------------------------------------------
 export interface CardHeaderProps extends HTMLAttributes<HTMLDivElement> {
   avatar?: ReactNode;
   action?: ReactNode;
@@ -116,9 +108,6 @@ export function CardHeader({
   );
 }
 
-// ---------------------------------------------------------
-// CardTitle Component
-// ---------------------------------------------------------
 export interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "span";
   className?: string;
@@ -144,9 +133,6 @@ export function CardTitle({
   );
 }
 
-// ---------------------------------------------------------
-// CardDescription Component
-// ---------------------------------------------------------
 export interface CardDescriptionProps extends HTMLAttributes<HTMLParagraphElement> {
   className?: string;
   children?: ReactNode;
@@ -164,9 +150,6 @@ export function CardDescription({
   );
 }
 
-// ---------------------------------------------------------
-// CardContent Component
-// ---------------------------------------------------------
 export interface CardContentProps extends HTMLAttributes<HTMLDivElement> {
   className?: string;
   children?: ReactNode;
@@ -183,9 +166,6 @@ export function CardContent({ className, children, ...restProps }: CardContentPr
   );
 }
 
-// ---------------------------------------------------------
-// CardFooter Component
-// ---------------------------------------------------------
 export interface CardFooterProps extends HTMLAttributes<HTMLDivElement> {
   bordered?: boolean;
   className?: string;
@@ -212,9 +192,6 @@ export function CardFooter({
   );
 }
 
-// ---------------------------------------------------------
-// CardMedia / Cover Component
-// ---------------------------------------------------------
 export interface CardMediaProps extends HTMLAttributes<HTMLDivElement> {
   src?: string;
   alt?: string;
@@ -264,9 +241,6 @@ export function CardMedia({
   );
 }
 
-// ---------------------------------------------------------
-// CardSkeleton Component (Matching Placeholder)
-// ---------------------------------------------------------
 export interface CardSkeletonProps {
   hasCover?: boolean;
   hasAvatar?: boolean;

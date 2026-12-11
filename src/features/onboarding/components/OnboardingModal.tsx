@@ -7,13 +7,12 @@ import { toast } from "@/shared/hooks/useToast";
 import { cn } from "@/shared/lib/utils/cn";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
 import { useTags } from "@/features/articles/api/tagQueries";
+import type { OnboardingStep } from "@/features/onboarding/types/onboarding.types";
 
 export interface OnboardingModalProps {
   open: boolean;
   onComplete: () => void;
 }
-
-type OnboardingStep = "tags" | "profile";
 
 export function OnboardingModal({ open, onComplete }: OnboardingModalProps): JSX.Element {
   const currentUser = useAuthStore((state) => state.user);
@@ -113,7 +112,6 @@ export function OnboardingModal({ open, onComplete }: OnboardingModalProps): JSX
       showCloseButton={false}
     >
       <div className="space-y-5">
-        {/* Step indicator */}
         <div className="flex items-center gap-2">
           <div
             className={cn(

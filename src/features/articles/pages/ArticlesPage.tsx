@@ -12,16 +12,12 @@ export function ArticlesPage(): JSX.Element {
 
   return (
     <div ref={topRef} className="max-w-4xl mx-auto space-y-6 font-inter">
-      {/* Header */}
       <ArticlesHeader list={list} />
 
-      {/* Filter & Search Bar */}
       <ArticlesFilterBar list={list} />
 
-      {/* Loading skeletons */}
       <ArticlesFeed list={list} />
 
-      {/* Floating scroll-to-top */}
       <ScrollToTopButton list={list} />
     </div>
   );

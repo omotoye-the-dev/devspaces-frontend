@@ -6,9 +6,6 @@ export function SelectSection(): JSX.Element {
   const [selectedRegion, setSelectedRegion] = useState("us-east-1");
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 4. SELECT COMPONENT                                                      */}
-      {/* ========================================================================= */}
       <section
         id="select"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"

@@ -6,7 +6,6 @@ import { getResources } from "@/features/resources/api/resources.api";
 import type { ResourceListItem } from "@/features/resources/types/resources.types";
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
-import type { UserProfile } from "@/features/profile/api/user.api";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
 import { useDebounce } from "@/shared/hooks/useDebounce";
 import { MAX_PER_SECTION, filterArticles, filterTags } from "@/features/search/utils/searchFilters";
@@ -17,9 +16,10 @@ import type {
   TagResult,
   PersonResult,
   SearchResult,
-} from "@/features/search/types";
+} from "@/features/search/types/search.types";
 import { queryClient } from "@/shared/lib/queryClient";
 import { tagsQuery } from "@/features/articles/api/tagQueries";
+import type { UserProfile } from "@/features/profile/types/profile.types";
 
 /**
  * Global search state: debounced query, parallel fetches across articles,
@@ -47,7 +47,6 @@ export function useGlobalSearch() {
     storage.getJSON<string[]>(STORAGE_KEYS.recentSearches, []),
   );
 
-  // ── Close on click outside / Escape ──────────────────────────────────────────
   useEffect(() => {
     if (!isOpen) return;
 
@@ -73,7 +72,6 @@ export function useGlobalSearch() {
     };
   }, [isOpen]);
 
-  // ── Parallel search across all entities ──────────────────────────────────────
   useEffect(() => {
     if (!debouncedQuery || debouncedQuery.length < 2) {
       return;
@@ -100,12 +98,10 @@ export function useGlobalSearch() {
 
       const combined: SearchResult[] = [];
 
-      // Articles
       if (articlesRes.status === "fulfilled") {
         combined.push(...filterArticles(articlesRes.value.data ?? [], q));
       }
 
-      // Resources
       if (resourcesRes.status === "fulfilled") {
         const items: ResourceListItem[] = resourcesRes.value.data ?? [];
         const filtered = items
@@ -125,7 +121,6 @@ export function useGlobalSearch() {
         combined.push(...filtered);
       }
 
-      // Discussions
       if (discussionsRes.status === "fulfilled") {
         const discussions = discussionsRes.value
           .filter(
@@ -143,12 +138,10 @@ export function useGlobalSearch() {
         combined.push(...discussions);
       }
 
-      // Tags
       if (tagsRes.status === "fulfilled") {
         combined.push(...filterTags(tagsRes.value, q));
       }
 
-      // People
       if (usersRes.status === "fulfilled") {
         const body = usersRes.value.data;
         const people: UserProfile[] = Array.isArray(body)
@@ -197,7 +190,6 @@ export function useGlobalSearch() {
     };
   }, [debouncedQuery]);
 
-  // ── Navigation on result select ───────────────────────────────────────────────
   const saveRecent = useCallback((term: string): void => {
     setRecentSearches((prev) => {
       const next = [term, ...prev.filter((s) => s !== term)].slice(0, 5);
@@ -236,7 +228,6 @@ export function useGlobalSearch() {
     [navigate, saveRecent],
   );
 
-  // ── Keyboard navigation ───────────────────────────────────────────────────────
   const flatResults: SearchResult[] = results;
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
@@ -253,7 +244,6 @@ export function useGlobalSearch() {
       if (activeIndex >= 0 && flatResults[activeIndex]) {
         handleSelect(flatResults[activeIndex]);
       } else if (query.trim()) {
-        // Full search → navigate to articles with query
         saveRecent(query.trim());
         navigate(`/articles?search=${encodeURIComponent(query.trim())}`);
         setIsOpen(false);
@@ -262,7 +252,6 @@ export function useGlobalSearch() {
     }
   };
 
-  // ── Grouped results for rendering ────────────────────────────────────────────
   const articles = results.filter((r): r is ArticleResult => r.kind === "article");
   const resources = results.filter((r): r is ResourceResult => r.kind === "resource");
   const discussions = results.filter((r): r is DiscussionResult => r.kind === "discussion");

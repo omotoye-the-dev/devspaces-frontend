@@ -39,7 +39,6 @@ export interface ArticleCardProps {
   onBookmark?: () => void;
   /** Currently selected tag to highlight with a glow effect */
   selectedTag?: string;
-  /** Callback when a tag is clicked */
   onTagClick?: (tag: string) => void;
   /** "horizontal" = feed list row · "vertical" = grid card */
   variant?: "horizontal" | "vertical";
@@ -147,7 +146,6 @@ export function ArticleCard({
     setLiveComments(comments);
   }
 
-  // Subscribe to real-time article (post) updates
   useLiveHub<Record<string, unknown>>({
     type: "post",
     id,
@@ -233,14 +231,12 @@ export function ArticleCard({
 
     const wasLiked = hasLiked;
     const offsetDelta = wasLiked ? -1 : 1;
-    // Optimistic toggle (standalone mode)
     setLikedOverride(!wasLiked);
     setLikeOffset((prev) => prev + offsetDelta);
     setIsLiking(true);
     try {
       await likeArticle(id);
     } catch {
-      // Revert on failure
       setLikedOverride(wasLiked);
       setLikeOffset((prev) => prev - offsetDelta);
       toast.error("Failed to update like status");
@@ -255,7 +251,6 @@ export function ArticleCard({
     onBookmark?.();
   };
 
-  /* ── Vertical (grid) variant ──────────────────────────────────────── */
   if (variant === "vertical") {
     return (
       <article
@@ -266,7 +261,6 @@ export function ArticleCard({
         aria-label={title}
         className="bg-white border border-border rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-border/80 transition-all duration-200 flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        {/* Cover */}
         <CoverImage
           src={coverImage}
           alt={title}
@@ -274,7 +268,6 @@ export function ArticleCard({
         />
 
         <div className="p-4 flex flex-col flex-1 gap-3">
-          {/* Author & Status */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <Avatar
@@ -307,15 +300,12 @@ export function ArticleCard({
             )}
           </div>
 
-          {/* Title */}
           <h2 className="text-sm font-bold text-text line-clamp-2 group-hover:text-primary transition-colors leading-snug">
             {title}
           </h2>
 
-          {/* Excerpt */}
           <p className="text-xs text-text/60 line-clamp-2 leading-relaxed flex-1">{excerpt}</p>
 
-          {/* Tags */}
           {tagNames.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {tagNames.slice(0, 3).map((tag) => {
@@ -351,10 +341,8 @@ export function ArticleCard({
             </div>
           )}
 
-          {/* Footer */}
           <div className="flex items-center justify-between pt-2 border-t border-border/60">
             <div className="flex items-center gap-3 text-xs text-text/50">
-              {/* Like */}
               <button
                 type="button"
                 onClick={handleLike}
@@ -372,7 +360,6 @@ export function ArticleCard({
                 <span>{localLikes}</span>
               </button>
 
-              {/* Comments */}
               <button
                 type="button"
                 className="flex items-center gap-1 hover:text-primary transition-colors"
@@ -382,7 +369,6 @@ export function ArticleCard({
                 <span>{liveComments}</span>
               </button>
 
-              {/* Bookmark */}
               <button
                 type="button"
                 onClick={handleBookmark}
@@ -410,7 +396,6 @@ export function ArticleCard({
     );
   }
 
-  /* ── Horizontal (feed) variant ─────────────────────────────────────── */
   return (
     <article
       onClick={handleCardClick}
@@ -420,7 +405,6 @@ export function ArticleCard({
       aria-label={title}
       className="bg-white border border-border rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-border/80 transition-all duration-200 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      {/* Author row */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2.5">
           <Avatar
@@ -467,20 +451,16 @@ export function ArticleCard({
         </div>
       </div>
 
-      {/* Body: text + image (image hidden on mobile) */}
       <div className="flex items-start gap-4 sm:gap-5">
         <div className="flex-1 min-w-0 space-y-2">
-          {/* Title */}
           <h2 className="text-sm sm:text-base font-bold text-text line-clamp-2 group-hover:text-primary transition-colors leading-snug">
             {title}
           </h2>
 
-          {/* Excerpt */}
           <p className="text-xs sm:text-sm text-text/60 line-clamp-2 sm:line-clamp-3 leading-relaxed">
             {excerpt}
           </p>
 
-          {/* Tags */}
           {tagNames.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {tagNames.map((tag) => {
@@ -517,7 +497,6 @@ export function ArticleCard({
           )}
         </div>
 
-        {/* Cover — hidden on mobile, shown sm+ */}
         <div className="shrink-0 hidden sm:block">
           <CoverImage
             src={coverImage}
@@ -527,10 +506,8 @@ export function ArticleCard({
         </div>
       </div>
 
-      {/* Footer */}
       <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/60">
         <div className="flex items-center gap-3 sm:gap-4 text-text/50">
-          {/* Like */}
           <button
             type="button"
             onClick={handleLike}
@@ -548,7 +525,6 @@ export function ArticleCard({
             <span className="text-xs font-medium">{localLikes}</span>
           </button>
 
-          {/* Comments */}
           <button
             type="button"
             className="flex items-center gap-1.5 hover:text-primary transition-colors"
@@ -558,7 +534,6 @@ export function ArticleCard({
             <span className="text-xs font-medium">{liveComments}</span>
           </button>
 
-          {/* Bookmark */}
           <button
             type="button"
             onClick={handleBookmark}

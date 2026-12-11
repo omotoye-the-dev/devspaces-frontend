@@ -1,22 +1,18 @@
 import { useState, useEffect, useCallback, type ReactNode, type JSX } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/shared/lib/utils/cn";
-import {
-  ToastContext,
-  setGlobalToastDispatchers,
-  type ToastItem,
-  type ToastOptions,
-  type ToastPosition,
-  type ToastVariant,
-} from "@/shared/hooks/useToast";
-
-export type {
+import { ToastContext, setGlobalToastDispatchers } from "@/shared/hooks/useToast";
+import type {
   ToastItem,
   ToastOptions,
   ToastPosition,
   ToastVariant,
-  ToastAction,
-} from "@/shared/hooks/useToast";
+} from "@/shared/types/toast.types";
+export type { ToastItem } from "@/shared/types/toast.types";
+export type { ToastOptions } from "@/shared/types/toast.types";
+export type { ToastPosition } from "@/shared/types/toast.types";
+export type { ToastVariant } from "@/shared/types/toast.types";
+export type { ToastAction } from "@/shared/types/toast.types";
 
 const variantStyles: Record<
   ToastVariant,

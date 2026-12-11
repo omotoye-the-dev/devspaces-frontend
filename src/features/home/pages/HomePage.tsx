@@ -25,7 +25,6 @@ import { invalidateProfiles, useMyProfile } from "@/features/profile/api/profile
 
 export function HomePage(): JSX.Element {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  // Regular feed
   const [activeTab, setActiveTab] = useState<string>("For You");
   const {
     articles,
@@ -63,7 +62,6 @@ export function HomePage(): JSX.Element {
   const showOnboarding =
     isAuthenticated && Boolean(myProfile) && !isProfileComplete(myProfile) && !onboardingDone;
 
-  // Tab switch
   useEffect(() => {
     activeTabRef.current = activeTab;
     if (isGuestGated) return;
@@ -80,7 +78,6 @@ export function HomePage(): JSX.Element {
     }
   }, [activeTab, isGuestGated, fetchArticles, fetchTrendingInitial, nextPageRef, setHasMore]);
 
-  // Infinite scroll — regular feed
   useEffect(() => {
     if (activeTab === "Trending" || isGuestGated) return;
     const sentinel = sentinelRef.current;
@@ -97,7 +94,6 @@ export function HomePage(): JSX.Element {
     return () => observer.disconnect();
   }, [activeTab, isGuestGated, hasMore, isFetchingMore, isLoading, fetchArticles, nextPageRef]);
 
-  // Infinite scroll — trending feed
   useEffect(() => {
     if (activeTab !== "Trending" || isGuestGated) return;
     const sentinel = sentinelRef.current;
@@ -214,10 +210,8 @@ export function HomePage(): JSX.Element {
             )}
           </div>
 
-          {/* Infinite scroll sentinel */}
           {!isGuestGated && <div ref={sentinelRef} className="h-4" aria-hidden="true" />}
 
-          {/* Loading more indicator */}
           {isFetchingMore && (
             <div className="flex items-center justify-center py-6">
               <div className="flex items-center gap-2.5 text-text/40">

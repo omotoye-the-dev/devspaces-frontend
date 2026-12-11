@@ -5,7 +5,8 @@ import { Card, Avatar, Button } from "@/shared/ui";
 
 import type { AuthorInfo } from "@/features/articles/api/articleApi";
 import { getArticles, getMyPosts } from "@/features/articles/api/articleApi";
-import { getUserProfileById, type UserProfile } from "@/features/profile/api/user.api";
+import { getUserProfileById } from "@/features/profile/api/user.api";
+import type { UserProfile } from "@/features/profile/types/profile.types";
 
 export interface AuthorCardProps {
   authorId?: string;
@@ -52,13 +53,6 @@ export function AuthorCard({
   const displayBio =
     authorBio || "Building accessible, resilient, and performant web applications.";
 
-  /**
-   * Converts the different possible API
-   * response formats into a number.
-   *
-   * This follows the same logic used
-   * in ProfilePage.
-   */
   const getStatNumber = (...candidates: unknown[]): number => {
     for (const value of candidates) {
       if (typeof value === "number" && Number.isFinite(value)) {
@@ -104,7 +98,6 @@ export function AuthorCard({
   useEffect(() => {
     if (!targetAuthorId) return;
 
-    // Check if article count was already provided via props or author object
     const providedArticles = getStatNumber(
       articlesCount,
       articlesCounts,
@@ -200,7 +193,6 @@ export function AuthorCard({
         font-inter
       "
     >
-      {/* Header title */}
       <h3
         className="
           mb-4
@@ -213,7 +205,6 @@ export function AuthorCard({
         About the author
       </h3>
 
-      {/* Author Identity */}
       <div className="mb-4 flex items-center gap-3.5">
         <Avatar
           src={displayAvatar}
@@ -286,7 +277,6 @@ export function AuthorCard({
         </div>
       </div>
 
-      {/* Bio */}
       <p
         className="
           mb-4
@@ -299,7 +289,6 @@ export function AuthorCard({
         {displayBio}
       </p>
 
-      {/* Stats row */}
       <div
         className="
           mb-5
@@ -309,7 +298,6 @@ export function AuthorCard({
           text-xs
         "
       >
-        {/* Articles */}
         <div>
           <span
             className="
@@ -329,7 +317,6 @@ export function AuthorCard({
           </span>
         </div>
 
-        {/* Followers */}
         <div>
           <span
             className="
@@ -349,7 +336,6 @@ export function AuthorCard({
           </span>
         </div>
 
-        {/* Following */}
         <div>
           <span
             className="
@@ -370,7 +356,6 @@ export function AuthorCard({
         </div>
       </div>
 
-      {/* View profile button */}
       <Button
         href={profileUrl}
         variant="outline"
