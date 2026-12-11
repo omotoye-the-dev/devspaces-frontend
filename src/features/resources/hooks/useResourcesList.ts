@@ -1,24 +1,19 @@
-import { useState, useEffect, useCallback, useMemo, type MouseEvent } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  getResources,
-  getResourceCategories,
-  voteResource,
-  saveResource,
-} from "@/features/resources/api/resources.api";
-import { calculateVoteTransition, applyVoteResponse } from "@/features/resources/utils/voteHelper";
+import { getResources, getResourceCategories } from "@/features/resources/api/resources.api";
+import { useResourceListActions } from "@/features/resources/hooks/useResourceListActions";
 import type {
   ResourceListItem,
   ResourceItem,
   ResourceCounts,
 } from "@/features/resources/types/resources.types";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-import { toast } from "@/shared/hooks/useToast";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
 import {
   CATEGORY_PARAM_MAP,
   SORT_PARAM_MAP,
 } from "@/features/resources/constants/resourceListOptions";
+import { RESOURCES_PAGE_SIZE } from "@/features/resources/constants/resource.constants";
 
 /** Resources list: category/sort/search filters, paging, live counts, voting, saving and the add/detail modals. */
 export function useResourcesList() {
@@ -147,7 +142,7 @@ export function useResourcesList() {
 
         const res = await getResources({
           page,
-          pageSize: 12,
+          pageSize: RESOURCES_PAGE_SIZE,
           search: debouncedSearch.trim() || undefined,
           category: categoryParam || undefined,
           sortBy: sortByParam,
@@ -197,164 +192,10 @@ export function useResourcesList() {
 
   const requireAuth = useRequireAuth();
 
-  const handleUpvote = async (id: string, e: MouseEvent<HTMLButtonElement>): Promise<void> => {
-    if (!requireAuth("upvote this resource")) return;
-    e.stopPropagation();
-    const target = resources.find((r) => r.id === id);
-    if (!target) return;
-
-    const currentVoteState = {
-      upvoteCount: target.upvoteCount ?? 0,
-      downvoteCount: target.downvoteCount ?? 0,
-      isUpvotedByMe: Boolean(target.isUpvotedByMe),
-      isDownvotedByMe: Boolean(target.isDownvotedByMe),
-    };
-
-    const transition = calculateVoteTransition(currentVoteState, 0);
-    if (!transition.allowed) {
-      if (transition.reason) {
-        toast.info(transition.reason);
-      }
-      return;
-    }
-
-    setResources((prev) =>
-      prev.map((r) =>
-        r.id === id
-          ? {
-              ...r,
-              isUpvotedByMe: transition.optimisticState.isUpvotedByMe,
-              isDownvotedByMe: transition.optimisticState.isDownvotedByMe,
-              upvoteCount: transition.optimisticState.upvoteCount,
-              downvoteCount: transition.optimisticState.downvoteCount,
-            }
-          : r,
-      ),
-    );
-
-    try {
-      const res = await voteResource(id, 0);
-      const reconciled = applyVoteResponse(transition.optimisticState, res.data);
-      setResources((prev) =>
-        prev.map((r) =>
-          r.id === id
-            ? {
-                ...r,
-                isUpvotedByMe: reconciled.isUpvotedByMe,
-                isDownvotedByMe: reconciled.isDownvotedByMe,
-                upvoteCount: reconciled.upvoteCount,
-                downvoteCount: reconciled.downvoteCount,
-              }
-            : r,
-        ),
-      );
-    } catch (err: unknown) {
-      setResources((prev) =>
-        prev.map((r) =>
-          r.id === id
-            ? {
-                ...r,
-                isUpvotedByMe: currentVoteState.isUpvotedByMe,
-                isDownvotedByMe: currentVoteState.isDownvotedByMe,
-                upvoteCount: currentVoteState.upvoteCount,
-                downvoteCount: currentVoteState.downvoteCount,
-              }
-            : r,
-        ),
-      );
-      toast.error(getApiErrorMessage(err, "Failed to record vote"));
-    }
-  };
-
-  const handleDownvote = async (id: string, e: MouseEvent<HTMLButtonElement>): Promise<void> => {
-    if (!requireAuth("downvote this resource")) return;
-    e.stopPropagation();
-    const target = resources.find((r) => r.id === id);
-    if (!target) return;
-
-    const currentVoteState = {
-      upvoteCount: target.upvoteCount ?? 0,
-      downvoteCount: target.downvoteCount ?? 0,
-      isUpvotedByMe: Boolean(target.isUpvotedByMe),
-      isDownvotedByMe: Boolean(target.isDownvotedByMe),
-    };
-
-    const transition = calculateVoteTransition(currentVoteState, 1);
-    if (!transition.allowed) {
-      if (transition.reason) {
-        toast.info(transition.reason);
-      }
-      return;
-    }
-
-    setResources((prev) =>
-      prev.map((r) =>
-        r.id === id
-          ? {
-              ...r,
-              isUpvotedByMe: transition.optimisticState.isUpvotedByMe,
-              isDownvotedByMe: transition.optimisticState.isDownvotedByMe,
-              upvoteCount: transition.optimisticState.upvoteCount,
-              downvoteCount: transition.optimisticState.downvoteCount,
-            }
-          : r,
-      ),
-    );
-
-    try {
-      const res = await voteResource(id, 1);
-      const reconciled = applyVoteResponse(transition.optimisticState, res.data);
-      setResources((prev) =>
-        prev.map((r) =>
-          r.id === id
-            ? {
-                ...r,
-                isUpvotedByMe: reconciled.isUpvotedByMe,
-                isDownvotedByMe: reconciled.isDownvotedByMe,
-                upvoteCount: reconciled.upvoteCount,
-                downvoteCount: reconciled.downvoteCount,
-              }
-            : r,
-        ),
-      );
-    } catch (err: unknown) {
-      setResources((prev) =>
-        prev.map((r) =>
-          r.id === id
-            ? {
-                ...r,
-                isUpvotedByMe: currentVoteState.isUpvotedByMe,
-                isDownvotedByMe: currentVoteState.isDownvotedByMe,
-                upvoteCount: currentVoteState.upvoteCount,
-                downvoteCount: currentVoteState.downvoteCount,
-              }
-            : r,
-        ),
-      );
-      toast.error(getApiErrorMessage(err, "Failed to record downvote"));
-    }
-  };
-
-  const handleBookmark = async (id: string, e: MouseEvent<HTMLButtonElement>): Promise<void> => {
-    if (!requireAuth("save this resource")) return;
-    e.stopPropagation();
-    const target = resources.find((r) => r.id === id);
-    if (!target) return;
-
-    const nextSaved = !target.isSavedByMe;
-
-    setResources((prev) => prev.map((r) => (r.id === id ? { ...r, isSavedByMe: nextSaved } : r)));
-
-    try {
-      await saveResource(id, nextSaved);
-      toast.success(nextSaved ? "Saved to your bookmarks" : "Removed from bookmarks");
-    } catch (err: unknown) {
-      setResources((prev) =>
-        prev.map((r) => (r.id === id ? { ...r, isSavedByMe: !nextSaved } : r)),
-      );
-      toast.error(getApiErrorMessage(err, "Failed to update saved status"));
-    }
-  };
+  const { handleUpvote, handleDownvote, handleBookmark } = useResourceListActions(
+    resources,
+    setResources,
+  );
 
   const handleOpenAddResource = (): void => {
     if (requireAuth("add a resource")) setIsModalOpen(true);

@@ -110,3 +110,30 @@ export function applyVoteResponse(
     isDownvotedByMe,
   };
 }
+
+type VoteFields = {
+  upvoteCount?: number;
+  downvoteCount?: number;
+  isUpvotedByMe?: boolean;
+  isDownvotedByMe?: boolean;
+};
+
+/** Reads the vote fields of a resource, filling in missing ones. */
+export function getVoteState(item: VoteFields): VoteState {
+  return {
+    upvoteCount: item.upvoteCount ?? 0,
+    downvoteCount: item.downvoteCount ?? 0,
+    isUpvotedByMe: Boolean(item.isUpvotedByMe),
+    isDownvotedByMe: Boolean(item.isDownvotedByMe),
+  };
+}
+
+export function withVoteState<T extends VoteFields>(item: T, state: VoteState): T {
+  return {
+    ...item,
+    isUpvotedByMe: state.isUpvotedByMe,
+    isDownvotedByMe: state.isDownvotedByMe,
+    upvoteCount: state.upvoteCount,
+    downvoteCount: state.downvoteCount,
+  };
+}

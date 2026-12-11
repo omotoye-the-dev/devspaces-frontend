@@ -8,6 +8,10 @@ import type {
   ToastPosition,
   ToastVariant,
 } from "@/shared/types/toast.types";
+import { CheckIcon } from "@/assets/icons/CheckIcon";
+import { CloseIcon } from "@/assets/icons/CloseIcon";
+import { InfoIcon } from "@/assets/icons/InfoIcon";
+import { WarningIcon } from "@/assets/icons/WarningIcon";
 export type { ToastItem } from "@/shared/types/toast.types";
 export type { ToastOptions } from "@/shared/types/toast.types";
 export type { ToastPosition } from "@/shared/types/toast.types";
@@ -21,53 +25,22 @@ const variantStyles: Record<
   success: {
     container: "border-emerald-200 bg-white text-text",
     iconBg: "bg-emerald-100 text-emerald-600",
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-      </svg>
-    ),
+    icon: <CheckIcon className="w-4 h-4" strokeWidth={2.5} />,
   },
   error: {
     container: "border-red-200 bg-white text-text",
     iconBg: "bg-red-100 text-red-600",
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2.5}
-          d="M6 18L18 6M6 6l12 12"
-        />
-      </svg>
-    ),
+    icon: <CloseIcon className="w-4 h-4" strokeWidth={2.5} />,
   },
   warning: {
     container: "border-amber-200 bg-white text-text",
     iconBg: "bg-amber-100 text-amber-600",
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2.5}
-          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-        />
-      </svg>
-    ),
+    icon: <WarningIcon className="w-4 h-4" strokeWidth={2.5} />,
   },
   info: {
     container: "border-primary/20 bg-white text-text",
     iconBg: "bg-primary/10 text-primary",
-    icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2.5}
-          d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-        />
-      </svg>
-    ),
+    icon: <InfoIcon className="w-4 h-4" />,
   },
 };
 
@@ -144,14 +117,7 @@ export function Toast({ toast: item, onDismiss }: ToastProps): JSX.Element {
         aria-label="Dismiss notification"
         className="shrink-0 inline-flex items-center justify-center h-6 w-6 rounded-md text-text/40 hover:text-text hover:bg-black/5 transition-colors cursor-pointer focus-visible:outline-none"
       >
-        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M6 18L18 6M6 6l12 12"
-          />
-        </svg>
+        <CloseIcon className="w-3.5 h-3.5" />
       </button>
     </div>
   );

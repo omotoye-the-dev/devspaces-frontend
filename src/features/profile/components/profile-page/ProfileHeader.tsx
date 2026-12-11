@@ -144,7 +144,7 @@ export function ProfileHeader({
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[#1DA1F2] hover:underline font-medium"
+                      className="flex items-center gap-1 text-brand-twitter hover:underline font-medium"
                     >
                       <FiTwitter className="w-3.5 h-3.5 shrink-0" />
                       <span>{twitter}</span>
@@ -161,7 +161,7 @@ export function ProfileHeader({
                       href={linkedInUrl.startsWith("http") ? linkedInUrl : `https://${linkedInUrl}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[#0A66C2] hover:underline font-medium"
+                      className="flex items-center gap-1 text-brand-linkedin hover:underline font-medium"
                     >
                       <FiLinkedin className="w-3.5 h-3.5 shrink-0" />
                       <span>LinkedIn</span>

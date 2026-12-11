@@ -276,3 +276,11 @@ export interface VoteTransitionResult {
   action?: VoteAction;
   optimisticState: VoteState;
 }
+
+export type ResourceVoteChangeHandler = (
+  resourceId: string,
+  isUpvoted: boolean,
+  newCount: number,
+  isDownvoted?: boolean,
+  newDownvoteCount?: number,
+) => void;

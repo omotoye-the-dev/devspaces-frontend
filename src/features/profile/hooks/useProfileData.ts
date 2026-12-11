@@ -5,6 +5,7 @@ import { getArticles, getMyPosts, type Article } from "@/features/articles/api/a
 import { getResources } from "@/features/resources/api/resources.api";
 import type { ResourceListItem } from "@/features/resources/types/resources.types";
 import type { UserProfile } from "@/features/profile/types/profile.types";
+import { PROFILE_RESOURCES_PAGE_SIZE } from "@/features/profile/constants/profile.constants";
 
 /**
  * Loads a profile plus that user's articles and resources.
@@ -126,14 +127,14 @@ export function useProfileData(id: string | undefined, isOwnProfile: boolean) {
 
           const resQuery = await getResources({
             uploaderId: targetResId,
-            pageSize: 50,
+            pageSize: PROFILE_RESOURCES_PAGE_SIZE,
           });
 
           if (Array.isArray(resQuery.data) && resQuery.data.length > 0) {
             userResources = resQuery.data;
           } else {
             // Fall back to querying feed and filtering by uploader
-            const allRes = await getResources({ pageSize: 50 });
+            const allRes = await getResources({ pageSize: PROFILE_RESOURCES_PAGE_SIZE });
             if (Array.isArray(allRes.data)) {
               userResources = allRes.data.filter((r) => {
                 const uploaderId = r.uploader?.userId;

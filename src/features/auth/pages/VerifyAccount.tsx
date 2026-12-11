@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FaRegEnvelope, FaArrowLeft, FaCheckCircle } from "react-icons/fa";
+import { OTP_LENGTH, OTP_RESEND_COOLDOWN_SECONDS } from "@/features/auth/constants/auth.constants";
 
 import { FormInput, Button, OtpInput, ResendOtpButton } from "@/shared/ui";
 import { toast } from "@/shared/hooks/useToast";
@@ -135,18 +136,22 @@ export default function VerifyAccount() {
         <OtpInput
           label="6-Digit Verification Code"
           subLabel="Numeric digits only"
-          length={6}
+          length={OTP_LENGTH}
           value={otpValue}
           onChange={(val) => {
             setValue("otp", val);
-            if (val.length === 6) {
+            if (val.length === OTP_LENGTH) {
               trigger("otp");
             }
           }}
           error={errors.otp?.message}
         />
 
-        <ResendOtpButton onResend={handleResendOtp} cooldownSeconds={60} initialTimer={60} />
+        <ResendOtpButton
+          onResend={handleResendOtp}
+          cooldownSeconds={OTP_RESEND_COOLDOWN_SECONDS}
+          initialTimer={OTP_RESEND_COOLDOWN_SECONDS}
+        />
 
         <Button
           type="submit"

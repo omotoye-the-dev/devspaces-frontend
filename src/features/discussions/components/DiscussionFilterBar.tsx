@@ -1,15 +1,11 @@
 import { type JSX } from "react";
-import {
-  HiOutlineArrowTrendingUp,
-  HiOutlineClock,
-  HiOutlineChatBubbleLeftRight,
-  HiXMark,
-} from "react-icons/hi2";
+import { HiXMark } from "react-icons/hi2";
 import { MdOutlineSearch, MdClear } from "react-icons/md";
 import { Input } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils/cn";
 import type { DiscussionSortOption } from "@/features/discussions/types/discussions.types";
 import { useTags } from "@/features/articles/api/tagQueries";
+import { DISCUSSION_SORT_OPTIONS } from "@/features/discussions/constants/discussion.constants";
 
 export interface DiscussionFilterBarProps {
   activeSort: DiscussionSortOption;
@@ -20,28 +16,6 @@ export interface DiscussionFilterBarProps {
   onSearchChange: (query: string) => void;
   availableTags: string[];
 }
-
-const SORT_OPTIONS: Array<{
-  id: DiscussionSortOption;
-  label: string;
-  icon: JSX.Element;
-}> = [
-  {
-    id: "trending",
-    label: "Trending",
-    icon: <HiOutlineArrowTrendingUp className="w-4 h-4" />,
-  },
-  {
-    id: "latest",
-    label: "Latest",
-    icon: <HiOutlineClock className="w-4 h-4" />,
-  },
-  {
-    id: "most_answered",
-    label: "Most Answered",
-    icon: <HiOutlineChatBubbleLeftRight className="w-4 h-4" />,
-  },
-];
 
 export function DiscussionFilterBar({
   activeSort,
@@ -61,7 +35,7 @@ export function DiscussionFilterBar({
     <div className="space-y-3.5 bg-white border border-border rounded-lg p-3 sm:p-4 shadow-2xs">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-1 overflow-x-auto no-scrollbar p-1 bg-background rounded-lg border border-border/60">
-          {SORT_OPTIONS.map((opt) => {
+          {DISCUSSION_SORT_OPTIONS.map((opt) => {
             const isActive = activeSort === opt.id;
             return (
               <button

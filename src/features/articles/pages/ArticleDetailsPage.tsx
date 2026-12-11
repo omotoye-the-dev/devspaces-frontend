@@ -9,6 +9,7 @@ import { useArticleDetails } from "@/features/articles/hooks/useArticleDetails";
 import RelatedArticles from "@/features/articles/components/RelatedArticles";
 import AuthorCard from "@/features/articles/components/AuthorCard";
 import { useReadingProgress } from "@/features/articles/hooks/useReadingProgress";
+import { countWords, getReadingTimeMinutes } from "@/features/articles/utils/articleEditor";
 import { ArticleDetailsSkeleton } from "@/features/articles/components/article-details/ArticleDetailsSkeleton";
 import { ReadingProgressBar } from "@/features/articles/components/article-details/ReadingProgressBar";
 import { ArticleActionRail } from "@/features/articles/components/article-details/ArticleActionRail";
@@ -97,7 +98,7 @@ export function ArticleDetailsPage(): JSX.Element {
   const readingTime =
     article.readingTimeMinutes ??
     article.readingTime ??
-    Math.max(1, Math.ceil((article.content?.length ?? 0) / 200));
+    Math.max(1, getReadingTimeMinutes(countWords(article.content ?? "")));
 
   const coverImage = article.coverImage ?? article.coverImageUrl ?? articlePlaceholder;
 

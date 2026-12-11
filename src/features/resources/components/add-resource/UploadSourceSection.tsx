@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent, type DragEvent, type JSX, type RefObject } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-import { formatFileSize } from "./addResource.config";
+import { formatFileSize } from "@/features/resources/utils/resourceFormat";
 import { FiLink, FiUploadCloud, FiFile, FiX, FiCheckCircle, FiGlobe } from "react-icons/fi";
 import type { CategoryConfig, UploadMode } from "@/features/resources/types/resources.types";
 

@@ -1,7 +1,6 @@
 import type { JSX } from "react";
 import { HiOutlineCog6Tooth } from "react-icons/hi2";
-
-const FEED_TABS = ["For You", "Following", "Latest", "Trending"] as const;
+import { FEED_TABS } from "@/features/articles/constants/article.constants";
 
 export function FeedTabs({
   activeTab,

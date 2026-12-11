@@ -12,3 +12,15 @@ export interface UpdateProfilePayload {
 }
 
 export type OnboardingStep = "tags" | "profile";
+
+export type OnboardingLinks = {
+  xUrl: string;
+  githubUrl: string;
+  linkedInUrl: string;
+  websiteUrl: string;
+};
+
+export type OnboardingProfileFields = Pick<
+  UpdateProfilePayload,
+  "bio" | "xUrl" | "githubUrl" | "linkedInUrl" | "websiteUrl" | "avatar"
+>;

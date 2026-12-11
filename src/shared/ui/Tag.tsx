@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode, MouseEvent, JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
 import type { TagSize, TagVariant } from "@/shared/types/ui.types";
+import { CloseIcon } from "@/assets/icons/CloseIcon";
 
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: TagVariant;
@@ -132,14 +133,7 @@ export function Tag({
             currentSize.close,
           )}
         >
-          <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
+          <CloseIcon className="w-full h-full" />
         </button>
       )}
     </span>

@@ -3,6 +3,7 @@ import { Button, EmptyState, Skeleton } from "@/shared/ui";
 import type { Article } from "@/features/articles/api/articleApi";
 import { ArticleCard } from "@/features/articles/components/ArticleCard";
 import { FiFileText } from "react-icons/fi";
+import { PROFILE_ARTICLE_EXCERPT_LENGTH } from "@/features/profile/constants/profile.constants";
 
 interface ProfileArticlesTabProps {
   isLoading: boolean;
@@ -37,7 +38,7 @@ export function ProfileArticlesTab({
               id={art.id}
               authorId={art.author?.id || art.authorId}
               title={art.title}
-              excerpt={art.excerpt || art.content.slice(0, 110) + "..."}
+              excerpt={art.excerpt || art.content.slice(0, PROFILE_ARTICLE_EXCERPT_LENGTH) + "..."}
               tagNames={art.tags || art.tagNames || []}
               coverImage={art.coverImageUrl || art.coverImage}
               authorName={art.author?.name || art.author?.userName || art.authorName || displayName}

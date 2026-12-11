@@ -15,7 +15,7 @@ export default function GlassIdeGraphic(): JSX.Element {
         ))}
       </div>
 
-      <div className="relative z-10 w-full rounded-xl bg-background/10 backdrop-blur-md border border-background/20 p-5 shadow-[0_12px_32px_0_rgba(0,0,0,0.25)]">
+      <div className="relative z-10 w-full rounded-xl bg-background/10 backdrop-blur-md border border-background/20 p-5 shadow-glass">
         <div className="flex items-center justify-between pb-3 mb-3 border-b border-background/15">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-background/40" />
@@ -88,7 +88,7 @@ export default function GlassIdeGraphic(): JSX.Element {
       </div>
 
       <div className="relative -mt-5 flex items-end justify-between px-1 pointer-events-none">
-        <div className="relative z-20 w-28 rounded-md bg-background/15 backdrop-blur-md border border-background/25 p-2.5 shadow-[0_8px_24px_0_rgba(0,0,0,0.2)]">
+        <div className="relative z-20 w-28 rounded-md bg-background/15 backdrop-blur-md border border-background/25 p-2.5 shadow-glass-sm">
           <div className="text-background text-sm font-bold mb-1.5 leading-none drop-shadow">
             &#123;&nbsp;&#125;
           </div>
@@ -99,12 +99,12 @@ export default function GlassIdeGraphic(): JSX.Element {
           </div>
         </div>
 
-        <div className="relative z-20 w-36 rounded-md bg-background/15 backdrop-blur-md border border-background/25 p-2.5 shadow-[0_8px_24px_0_rgba(0,0,0,0.2)]">
+        <div className="relative z-20 w-36 rounded-md bg-background/15 backdrop-blur-md border border-background/25 p-2.5 shadow-glass-sm">
           <div className="text-background text-xs font-bold mb-1.5 leading-none drop-shadow">
             &gt;_
           </div>
           <div className="space-y-1.5">
-            <div className="h-1.5 w-24 rounded-full bg-teal shadow-[0_0_6px_rgba(20,184,166,0.5)]" />
+            <div className="h-1.5 w-24 rounded-full bg-teal shadow-glow-teal" />
             <div className="h-1.5 w-16 rounded-full bg-teal/70" />
             <div className="h-1.5 w-12 rounded-full bg-teal/50" />
           </div>

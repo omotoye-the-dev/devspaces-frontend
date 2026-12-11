@@ -5,6 +5,7 @@ import { previewLink } from "@/features/resources/api/resources.api";
 import type { LinkPreviewResponseData } from "@/features/resources/types/resources.types";
 import { cn } from "@/shared/lib/utils/cn";
 import { toast } from "@/shared/hooks/useToast";
+import { COPY_FEEDBACK_MS } from "@/features/resources/constants/resource.constants";
 
 export interface ResourceLinkPreviewCardProps {
   url: string;
@@ -109,7 +110,7 @@ export function ResourceLinkPreviewCard({
       await navigator.clipboard.writeText(url);
       setIsCopied(true);
       toast.success("Link copied to clipboard!");
-      setTimeout(() => setIsCopied(false), 2000);
+      setTimeout(() => setIsCopied(false), COPY_FEEDBACK_MS);
     } catch {
       toast.error("Failed to copy link");
     }

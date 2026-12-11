@@ -5,6 +5,7 @@ import { logoutUser } from "@/features/auth/api/auth.api";
 import { useAuthStore } from "@/store";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
 import { FiLogOut } from "react-icons/fi";
+import { ArrowLeftIcon } from "@/assets/icons/ArrowLeftIcon";
 
 export function PlaygroundHeader(): JSX.Element {
   const navigate = useNavigate();
@@ -38,14 +39,7 @@ export function PlaygroundHeader(): JSX.Element {
             to="/"
             className="inline-flex items-center gap-2 text-xs font-semibold text-text/70 hover:text-primary transition-colors"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
-            </svg>
+            <ArrowLeftIcon className="w-4 h-4" />
             <span>Back to DevSpace Home</span>
           </Link>
 

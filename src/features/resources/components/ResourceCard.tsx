@@ -3,6 +3,7 @@ import { FiBookmark, FiArrowUp, FiArrowDown } from "react-icons/fi";
 import { Avatar } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils/cn";
 import type { ResourceItem } from "@/features/resources/types/resources.types";
+import { formatCompactCount } from "@/shared/lib/utils/number";
 
 export interface ResourceCardProps {
   resource: ResourceItem;
@@ -11,13 +12,6 @@ export interface ResourceCardProps {
   onBookmark?: (id: string, e: MouseEvent<HTMLButtonElement>) => void;
   onClick?: (resource: ResourceItem) => void;
   className?: string;
-}
-
-function formatUpvotes(count: number): string {
-  if (count >= 1000) {
-    return `${(count / 1000).toFixed(1).replace(/\.0$/, "")}K`;
-  }
-  return count.toString();
 }
 
 export function ResourceCard({
@@ -83,7 +77,7 @@ export function ResourceCard({
           <div
             className={cn(
               "w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 text-white font-bold text-sm sm:text-base shadow-2xs overflow-hidden",
-              !iconBgColor && "bg-[#1877F2]",
+              !iconBgColor && "bg-resource-icon",
             )}
             style={iconBgColor ? { backgroundColor: iconBgColor } : undefined}
           >
@@ -156,7 +150,7 @@ export function ResourceCard({
               )}
             >
               <FiArrowUp className="w-3.5 h-3.5" />
-              <span>{formatUpvotes(upvotesCount)}</span>
+              <span>{formatCompactCount(upvotesCount)}</span>
             </button>
 
             <div className="w-px h-3.5 bg-border/80" />
@@ -174,7 +168,7 @@ export function ResourceCard({
               )}
             >
               <FiArrowDown className="w-3.5 h-3.5" />
-              <span>{formatUpvotes(downvotesCount ?? 0)}</span>
+              <span>{formatCompactCount(downvotesCount ?? 0)}</span>
             </button>
           </div>
 

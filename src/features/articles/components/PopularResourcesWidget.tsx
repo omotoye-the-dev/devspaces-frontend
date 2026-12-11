@@ -6,27 +6,12 @@ import { getResources } from "@/features/resources/api/resources.api";
 import type { ResourceListItem } from "@/features/resources/types/resources.types";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/shared/lib/queryKeys";
-
-const CATEGORY_COLORS: Record<string, string> = {
-  frontend: "#61DAFB",
-  backend: "#5FA04E",
-  devops: "#2496ED",
-  design: "#FF6B6B",
-  mobile: "#A259FF",
-  "data-science": "#F7931E",
-  "machine-learning": "#FF4081",
-  security: "#EF5350",
-  database: "#336791",
-  cloud: "#FF9900",
-};
+import { CATEGORY_COLORS, DEFAULT_CATEGORY_COLOR } from "@/shared/lib/constants/colors";
+import { POPULAR_RESOURCES_LIMIT } from "@/features/articles/constants/article.constants";
+import { formatCompactCount } from "@/shared/lib/utils/number";
 
 function getCategoryColor(category: string): string {
-  return CATEGORY_COLORS[category?.toLowerCase()] || "#6366f1";
-}
-
-function formatCount(count: number): string {
-  if (count >= 1000) return `${(count / 1000).toFixed(1)}k`;
-  return String(count);
+  return CATEGORY_COLORS[category?.toLowerCase()] || DEFAULT_CATEGORY_COLOR;
 }
 
 function getSafeResourceCategory(category: string | null | undefined): string {
@@ -41,7 +26,7 @@ export function PopularResourcesWidget(): JSX.Element {
       try {
         const response = await getResources({
           page: 1,
-          pageSize: 5,
+          pageSize: POPULAR_RESOURCES_LIMIT,
           sortBy: "upvotes",
         });
 
@@ -154,7 +139,7 @@ export function PopularResourcesWidget(): JSX.Element {
 
                 <div className="flex items-center gap-1 text-[11px] text-text/40 shrink-0">
                   <FiArrowUp className="w-3 h-3" />
-                  <span className="font-medium">{formatCount(upvoteCount)}</span>
+                  <span className="font-medium">{formatCompactCount(upvoteCount)}</span>
                 </div>
               </div>
             );

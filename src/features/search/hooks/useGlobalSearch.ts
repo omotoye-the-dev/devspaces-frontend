@@ -8,7 +8,8 @@ import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
 import { useDebounce } from "@/shared/hooks/useDebounce";
-import { MAX_PER_SECTION, filterArticles, filterTags } from "@/features/search/utils/searchFilters";
+import { useClickOutside } from "@/shared/hooks/useClickOutside";
+import { filterArticles, filterTags } from "@/features/search/utils/searchFilters";
 import type {
   ArticleResult,
   ResourceResult,
@@ -20,6 +21,13 @@ import type {
 import { queryClient } from "@/shared/lib/queryClient";
 import { tagsQuery } from "@/features/articles/api/tagQueries";
 import type { UserProfile } from "@/features/profile/types/profile.types";
+import { SEARCH_RESULTS_PER_SECTION } from "@/features/search/constants/search.constants";
+import {
+  SEARCH_DEBOUNCE_MS,
+  SEARCH_ARTICLE_POOL_SIZE,
+  SEARCH_FETCH_SIZE,
+  MAX_RECENT_SEARCHES,
+} from "@/features/search/constants/search.constants";
 
 /**
  * Global search state: debounced query, parallel fetches across articles,
@@ -34,7 +42,7 @@ export function useGlobalSearch() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  const debouncedQuery = useDebounce(query.trim(), 300);
+  const debouncedQuery = useDebounce(query.trim(), SEARCH_DEBOUNCE_MS);
   const hasMinQuery = debouncedQuery.length >= 2;
   const [rawResults, setRawResults] = useState<{ query: string; items: SearchResult[] }>({
     query: "",
@@ -47,30 +55,23 @@ export function useGlobalSearch() {
     storage.getJSON<string[]>(STORAGE_KEYS.recentSearches, []),
   );
 
+  const close = useCallback((): void => {
+    setIsOpen(false);
+    setActiveIndex(-1);
+  }, []);
+
+  useClickOutside(containerRef, isOpen, close);
+
   useEffect(() => {
     if (!isOpen) return;
 
     function handleKeyDown(e: globalThis.KeyboardEvent): void {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-        setActiveIndex(-1);
-      }
-    }
-
-    function handleClick(e: MouseEvent): void {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-        setActiveIndex(-1);
-      }
+      if (e.key === "Escape") close();
     }
 
     document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handleClick);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handleClick);
-    };
-  }, [isOpen]);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, close]);
 
   useEffect(() => {
     if (!debouncedQuery || debouncedQuery.length < 2) {
@@ -84,13 +85,13 @@ export function useGlobalSearch() {
 
       const [articlesRes, tagsRes, discussionsRes, resourcesRes, usersRes] =
         await Promise.allSettled([
-          getFeedArticles({ page: 1, pageSize: 20 }),
+          getFeedArticles({ page: 1, pageSize: SEARCH_ARTICLE_POOL_SIZE }),
           queryClient.fetchQuery(tagsQuery(50)),
           getDiscussions({ search: q }),
-          getResources({ search: q, pageSize: 5, page: 1 }),
+          getResources({ search: q, pageSize: SEARCH_FETCH_SIZE, page: 1 }),
           apiClient.get<{ data?: UserProfile[] } | UserProfile[]>(
             ENDPOINTS.USER.ALL ?? ENDPOINTS.USER.LIST,
-            { params: { search: q, pageSize: 5 } },
+            { params: { search: q, pageSize: SEARCH_FETCH_SIZE } },
           ),
         ]);
 
@@ -110,7 +111,7 @@ export function useGlobalSearch() {
               r.title.toLowerCase().includes(q.toLowerCase()) ||
               r.description.toLowerCase().includes(q.toLowerCase()),
           )
-          .slice(0, MAX_PER_SECTION)
+          .slice(0, SEARCH_RESULTS_PER_SECTION)
           .map((r): ResourceResult => ({
             kind: "resource",
             id: r.id,
@@ -128,7 +129,7 @@ export function useGlobalSearch() {
               d.title.toLowerCase().includes(q.toLowerCase()) ||
               d.content.toLowerCase().includes(q.toLowerCase()),
           )
-          .slice(0, MAX_PER_SECTION)
+          .slice(0, SEARCH_RESULTS_PER_SECTION)
           .map((d): DiscussionResult => ({
             kind: "discussion",
             id: d.id,
@@ -160,7 +161,7 @@ export function useGlobalSearch() {
             const uname = (u.username ?? u.userName ?? "").toLowerCase();
             return name.includes(q.toLowerCase()) || uname.includes(q.toLowerCase());
           })
-          .slice(0, MAX_PER_SECTION)
+          .slice(0, SEARCH_RESULTS_PER_SECTION)
           .map((u): PersonResult => ({
             kind: "person",
             id: (u.id ?? "") as string,
@@ -192,7 +193,7 @@ export function useGlobalSearch() {
 
   const saveRecent = useCallback((term: string): void => {
     setRecentSearches((prev) => {
-      const next = [term, ...prev.filter((s) => s !== term)].slice(0, 5);
+      const next = [term, ...prev.filter((s) => s !== term)].slice(0, MAX_RECENT_SEARCHES);
       storage.setJSON(STORAGE_KEYS.recentSearches, next);
       return next;
     });

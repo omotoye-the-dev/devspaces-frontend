@@ -2,7 +2,7 @@ import { useRef, useState, type JSX } from "react";
 import { Button } from "@/shared/ui";
 import { toast } from "@/shared/hooks/useToast";
 import { cn } from "@/shared/lib/utils/cn";
-import { formatFileSize } from "./addResource.config";
+import { formatFileSize } from "@/features/resources/utils/resourceFormat";
 import { FiX, FiLayers, FiPlus, FiTrash2 } from "react-icons/fi";
 import type { NewPartDraft } from "@/features/resources/types/resources.types";
 

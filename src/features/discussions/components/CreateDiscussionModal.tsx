@@ -3,6 +3,7 @@ import { HiPlus } from "react-icons/hi2";
 import { Modal, Input, Textarea, Button, Tag } from "@/shared/ui";
 import { toast } from "@/shared/hooks/useToast";
 import { useTags } from "@/features/articles/api/tagQueries";
+import { SUGGESTED_TAGS_LIMIT } from "@/features/discussions/constants/discussion.constants";
 
 export interface CreateDiscussionModalProps {
   open: boolean;
@@ -168,7 +169,7 @@ export function CreateDiscussionModal({
               <div className="flex flex-wrap items-center gap-1">
                 {suggestedTags
                   .filter((t) => !tags.includes(t))
-                  .slice(0, 8)
+                  .slice(0, SUGGESTED_TAGS_LIMIT)
                   .map((suggested) => (
                     <button
                       key={suggested}

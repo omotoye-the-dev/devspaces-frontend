@@ -100,7 +100,7 @@ export function ArticlesFilterBar({ list }: { list: UseArticlesListResult }): JS
         {selectedCategory !== "All" && (
           <div className="flex items-center gap-2 pt-0.5">
             <span className="text-xs text-text/50 font-medium">Filtered by tag:</span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white shadow-[0_0_12px_rgba(99,102,241,0.6)]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white shadow-glow-primary-sm">
               #{selectedCategory}
               <button
                 type="button"

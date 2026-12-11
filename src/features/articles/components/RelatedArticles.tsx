@@ -6,6 +6,7 @@ import { getArticles, type Article } from "@/features/articles/api/articleApi";
 import articlePlaceholder from "@/assets/images/article-placeholder.jpg";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/shared/lib/queryKeys";
+import { RELATED_ARTICLES_LIMIT } from "@/features/articles/constants/article.constants";
 
 interface RelatedArticlesProps {
   currentArticleId: string;
@@ -28,7 +29,7 @@ export function RelatedArticles({ currentArticleId }: RelatedArticlesProps): JSX
     () =>
       (latest ?? [])
         .filter((article) => article.id !== currentArticleId && article.status === "published")
-        .slice(0, 3),
+        .slice(0, RELATED_ARTICLES_LIMIT),
     [latest, currentArticleId],
   );
 

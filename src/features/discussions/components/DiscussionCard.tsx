@@ -15,11 +15,7 @@ import { formatTimeAgo } from "@/shared/lib/utils/date";
 import { toast } from "@/shared/hooks/useToast";
 import { confirmDialog } from "@/shared/hooks/useConfirmDialog";
 import type { Discussion } from "@/features/discussions/types/discussions.types";
-
-function formatCount(value: number): string {
-  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-  return String(value);
-}
+import { formatCompactCount } from "@/shared/lib/utils/number";
 
 export interface DiscussionCardProps {
   discussion: Discussion;
@@ -126,7 +122,7 @@ export function DiscussionCard({
             discussion.isLiked ? "text-rose-500" : "text-text/70",
           )}
         >
-          {formatCount(discussion.likeCount ?? discussion.upvotes)}
+          {formatCompactCount(discussion.likeCount ?? discussion.upvotes)}
         </span>
       </div>
 

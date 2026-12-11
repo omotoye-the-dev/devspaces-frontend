@@ -6,7 +6,7 @@ import { LuPenLine } from "react-icons/lu";
 import { MdOutlineSearch } from "react-icons/md";
 import { Button, Avatar, Skeleton } from "@/shared/ui/index";
 import { useAuthStore } from "@/store";
-import { getProfileAvatar } from "@/features/profile/api/user.api";
+import { getProfileAvatar } from "@/features/profile/utils/profileHelpers";
 import { cn } from "@/shared/lib/utils/cn";
 import { GlobalSearchBar } from "@/features/search/components/GlobalSearchBar";
 import { NotificationBell } from "@/features/notifications/components/NotificationBell";

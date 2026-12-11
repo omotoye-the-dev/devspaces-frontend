@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { Avatar, Tooltip } from "@/shared/ui";
 import { useAuthStore } from "@/store";
 import { cn } from "@/shared/lib/utils/cn";
-import { CATEGORIES } from "./addResource.config";
+import { CATEGORIES } from "../../constants/addResource.constants";
 import { FiX, FiMaximize2, FiMinimize2, FiChevronDown } from "react-icons/fi";
 import type {
   CategoryConfig,

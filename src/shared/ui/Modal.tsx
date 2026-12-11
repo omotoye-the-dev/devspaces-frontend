@@ -10,6 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import { cn } from "@/shared/lib/utils/cn";
 import type { ModalSize } from "@/shared/types/ui.types";
+import { CloseIcon } from "@/assets/icons/CloseIcon";
 
 export interface ModalProps {
   open: boolean;
@@ -177,14 +178,7 @@ export function Modal({
                 aria-label="Close dialog"
                 className="inline-flex items-center justify-center h-8 w-8 rounded-md text-text/50 hover:text-text hover:bg-border/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                <CloseIcon className="w-4 h-4" />
               </button>
             )}
           </div>

@@ -8,7 +8,7 @@ import {
   mapTrendingPost,
   mapTrendingResource,
 } from "@/features/home/utils/feedMappers";
-import { PAGE_SIZE } from "@/features/home/constants";
+import { PAGE_SIZE } from "@/features/home/constants/home.constants";
 import type {
   TrendingDiscussionItem,
   TrendingFeedItem,
@@ -16,6 +16,13 @@ import type {
   TrendingPostItem,
   TrendingResourceItem,
 } from "@/features/home/types/home.types";
+import {
+  toggleLiked,
+  toggleSaved,
+  toggleUpvoted,
+  updateById,
+} from "@/features/home/utils/feedToggles";
+import { toast } from "@/shared/hooks/useToast";
 
 /** Trending tab: posts, discussions and resources, paged independently and interleaved for "All". */
 export function useTrendingFeed() {
@@ -152,39 +159,32 @@ export function useTrendingFeed() {
 
   const handleTrendingLikePost = async (id: string): Promise<void> => {
     if (!requireAuth("like this article")) return;
-    setTrendingPosts((prev) =>
-      prev.map((p) =>
-        p.id === id ? { ...p, liked: !p.liked, likes: p.liked ? p.likes - 1 : p.likes + 1 } : p,
-      ),
-    );
+    setTrendingPosts((prev) => updateById(prev, id, toggleLiked));
     try {
       await likeArticle(id);
     } catch {
-      /* silent */
+      setTrendingPosts((prev) => updateById(prev, id, toggleLiked));
+      toast.error("Unable to like this article.");
     }
   };
   const handleTrendingSavePost = async (id: string): Promise<void> => {
     if (!requireAuth("save this article")) return;
-    setTrendingPosts((prev) => prev.map((p) => (p.id === id ? { ...p, saved: !p.saved } : p)));
+    setTrendingPosts((prev) => updateById(prev, id, toggleSaved));
     try {
       await saveArticle(id);
     } catch {
-      /* silent */
+      setTrendingPosts((prev) => updateById(prev, id, toggleSaved));
+      toast.error("Unable to save this article.");
     }
   };
   const handleTrendingLikeDiscussion = async (id: string): Promise<void> => {
     if (!requireAuth("like this discussion")) return;
-    setTrendingDiscussions((prev) =>
-      prev.map((d) =>
-        d.id === id
-          ? { ...d, liked: !d.liked, upvotes: d.liked ? d.upvotes - 1 : d.upvotes + 1 }
-          : d,
-      ),
-    );
+    setTrendingDiscussions((prev) => updateById(prev, id, toggleUpvoted));
     try {
       await likeDiscussion(id);
     } catch {
-      /* silent */
+      setTrendingDiscussions((prev) => updateById(prev, id, toggleUpvoted));
+      toast.error("Unable to like this discussion.");
     }
   };
 

@@ -1,14 +1,13 @@
-import { useState, type JSX } from "react";
-import { useNavigate } from "react-router-dom";
-import { AiOutlineHeart, AiFillHeart } from "react-icons/ai";
-import { FiMessageCircle, FiMoreHorizontal } from "react-icons/fi";
-import { LuBookmark, LuBookmarkCheck, LuClock } from "react-icons/lu";
-import { clsx } from "clsx";
-import { Avatar } from "@/shared/ui";
-import { toast } from "@/shared/hooks/useToast";
-import articlePlaceholder from "@/assets/images/article-placeholder.jpg";
-import { likeArticle } from "@/features/articles/api/articleApi";
-import { useLiveHub } from "@/shared/hooks/useLiveHub";
+import type { JSX } from "react";
+import { useArticleCardActions } from "@/features/articles/hooks/useArticleCardActions";
+import {
+  formatCardDate,
+  getArticleStatusLabel,
+  type ArticleStatusInput,
+} from "@/features/articles/utils/articleCard";
+import { ArticleCardVertical } from "@/features/articles/components/article-card/ArticleCardVertical";
+import { ArticleCardHorizontal } from "@/features/articles/components/article-card/ArticleCardHorizontal";
+import type { ArticleCardView } from "@/features/articles/types/articleCard.types";
 
 export interface ArticleCardProps {
   id: string;
@@ -28,7 +27,7 @@ export interface ArticleCardProps {
   targetHref?: string;
   /** When true, clicking card navigates to edit mode /articles/:id/edit */
   isEditable?: boolean;
-  status?: "draft" | "published" | 0 | 1 | string | number;
+  status?: ArticleStatusInput;
   createdAt: string;
   readTimeMinutes?: number;
   likes?: number;
@@ -42,59 +41,6 @@ export interface ArticleCardProps {
   onTagClick?: (tag: string) => void;
   /** "horizontal" = feed list row · "vertical" = grid card */
   variant?: "horizontal" | "vertical";
-}
-
-const getStatusLabel = (
-  status?: "draft" | "published" | 0 | 1 | string | number,
-): "published" | "draft" | null => {
-  if (typeof status === "string") {
-    const normalized = status.trim().toLowerCase();
-    if (normalized === "published" || normalized === "1") return "published";
-    if (normalized === "draft" || normalized === "0") return "draft";
-  }
-  if (status === 1) return "published";
-  if (status === 0) return "draft";
-  return null;
-};
-
-function DifficultyDots({ readingTime = 0 }: { readingTime?: number }): JSX.Element {
-  const filled = readingTime <= 3 ? 1 : readingTime <= 6 ? 2 : readingTime <= 10 ? 3 : 4;
-  return (
-    <span className="flex items-center gap-1" aria-label={`Difficulty: ${filled} of 4`}>
-      {Array.from({ length: 4 }).map((_, i) => (
-        <span
-          key={i}
-          className={`w-2 h-2 rounded-full transition-colors ${
-            i < filled ? "bg-emerald-500" : "bg-slate-200"
-          }`}
-        />
-      ))}
-    </span>
-  );
-}
-
-function CoverImage({
-  src,
-  alt,
-  className,
-}: {
-  src?: string | null;
-  alt: string;
-  className: string;
-}): JSX.Element {
-  const [hasError, setHasError] = useState(false);
-
-  return (
-    <div className={`overflow-hidden bg-slate-900 ${className}`}>
-      <img
-        key={src ?? "placeholder"}
-        src={hasError || !src ? articlePlaceholder : src}
-        alt={alt}
-        className="w-full h-full object-cover"
-        onError={() => setHasError(true)}
-      />
-    </div>
-  );
 }
 
 export function ArticleCard({
@@ -124,443 +70,42 @@ export function ArticleCard({
   onTagClick,
   variant = "horizontal",
 }: ArticleCardProps): JSX.Element {
-  const navigate = useNavigate();
-  const [likedOverride, setLikedOverride] = useState<boolean | null>(null);
-  const [likeOffset, setLikeOffset] = useState<number>(0);
-  const [isLiking, setIsLiking] = useState<boolean>(false);
-
-  // Live counts — seeded from props, updated via SignalR
-  const [liveLikes, setLiveLikes] = useState<number>(likes);
-  const [liveComments, setLiveComments] = useState<number>(comments);
-
-  // Re-sync if parent updates props (e.g. after a refetch)
-  const [prevLikes, setPrevLikes] = useState<number>(likes);
-  if (prevLikes !== likes) {
-    setPrevLikes(likes);
-    setLiveLikes(likes);
-  }
-
-  const [prevComments, setPrevComments] = useState<number>(comments);
-  if (prevComments !== comments) {
-    setPrevComments(comments);
-    setLiveComments(comments);
-  }
-
-  useLiveHub<Record<string, unknown>>({
-    type: "post",
+  const destinationHref = targetHref || (isEditable ? `/articles/${id}/edit` : `/articles/${id}`);
+  const actions = useArticleCardActions({
     id,
-    onUpdate: (data) => {
-      if (!data || typeof data !== "object") return;
-
-      const nextLikes =
-        typeof data.likesCount === "number"
-          ? data.likesCount
-          : typeof data.likes === "number"
-            ? data.likes
-            : typeof data.likeCount === "number"
-              ? data.likeCount
-              : null;
-
-      const nextComments =
-        typeof data.commentCount === "number"
-          ? data.commentCount
-          : typeof data.commentsCount === "number"
-            ? data.commentsCount
-            : typeof data.comments === "number"
-              ? data.comments
-              : null;
-
-      if (nextLikes !== null) setLiveLikes(nextLikes);
-      if (nextComments !== null) setLiveComments(nextComments);
-    },
+    destinationHref,
+    likes,
+    comments,
+    isLiked,
+    onLike,
+    onBookmark,
   });
-
-  const statusLabel = getStatusLabel(status);
 
   const isAvatarLinkEnabled = Boolean(isAvatarLink || authorLink);
-  const targetAuthorHref = authorLink || (authorId ? `/profile/${authorId}` : "/profile");
-  const destinationHref = targetHref || (isEditable ? `/articles/${id}/edit` : `/articles/${id}`);
+  const authorHref = authorLink || (authorId ? `/profile/${authorId}` : "/profile");
+  const formattedDate = formatCardDate(createdAt);
 
-  const hasLiked = onLike ? isLiked : likedOverride !== null ? likedOverride : isLiked;
-  // Apply optimistic offset on top of live count
-  const localLikes = onLike ? liveLikes : Math.max(0, liveLikes + likeOffset);
-
-  const displayAuthorName = authorName || "DevSpace Author";
-  const displayAuthorAvatar = authorAvatar;
-  const displayAuthorRole = authorRole;
-
-  const formattedDate = new Date(createdAt).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-  });
-  const authorMeta = [displayAuthorRole, formattedDate].filter(Boolean).join(" · ");
-
-  const handleCardClick = (e: React.MouseEvent<HTMLElement>): void => {
-    const target = e.target as HTMLElement;
-    if (target.closest("button, a, input, textarea, select")) {
-      return;
-    }
-    navigate(destinationHref);
+  const view: ArticleCardView = {
+    title,
+    excerpt,
+    tagNames,
+    coverImage,
+    authorName: authorName || "DevSpace Author",
+    authorAvatar,
+    authorHref: isAvatarLinkEnabled ? authorHref : undefined,
+    authorMeta: [authorRole, formattedDate].filter(Boolean).join(" · ") || formattedDate,
+    statusLabel: getArticleStatusLabel(status),
+    readTimeMinutes,
+    isBookmarked,
+    selectedTag,
+    onTagClick,
+    actions,
   };
 
-  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLElement>): void => {
-    if (e.key === "Enter" || e.key === " ") {
-      const target = e.target as HTMLElement;
-      if (target.closest("button, a, input, textarea, select")) {
-        return;
-      }
-      e.preventDefault();
-      navigate(destinationHref);
-    }
-  };
-
-  const handleLike = async (e: React.MouseEvent<HTMLButtonElement>): Promise<void> => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (isLiking) return;
-
-    if (onLike) {
-      setIsLiking(true);
-      try {
-        await onLike(id);
-      } finally {
-        setIsLiking(false);
-      }
-      return;
-    }
-
-    const wasLiked = hasLiked;
-    const offsetDelta = wasLiked ? -1 : 1;
-    setLikedOverride(!wasLiked);
-    setLikeOffset((prev) => prev + offsetDelta);
-    setIsLiking(true);
-    try {
-      await likeArticle(id);
-    } catch {
-      setLikedOverride(wasLiked);
-      setLikeOffset((prev) => prev - offsetDelta);
-      toast.error("Failed to update like status");
-    } finally {
-      setIsLiking(false);
-    }
-  };
-
-  const handleBookmark = (e: React.MouseEvent<HTMLButtonElement>): void => {
-    e.preventDefault();
-    e.stopPropagation();
-    onBookmark?.();
-  };
-
-  if (variant === "vertical") {
-    return (
-      <article
-        onClick={handleCardClick}
-        onKeyDown={handleCardKeyDown}
-        tabIndex={0}
-        role="article"
-        aria-label={title}
-        className="bg-white border border-border rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-border/80 transition-all duration-200 flex flex-col group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      >
-        <CoverImage
-          src={coverImage}
-          alt={title}
-          className="w-full aspect-video group-hover:opacity-90 transition-opacity"
-        />
-
-        <div className="p-4 flex flex-col flex-1 gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <Avatar
-                src={displayAuthorAvatar}
-                name={displayAuthorName}
-                size="xs"
-                href={isAvatarLinkEnabled ? targetAuthorHref : undefined}
-              />
-              <div className="leading-tight min-w-0">
-                <p className="text-xs font-semibold text-text truncate">{displayAuthorName}</p>
-                <p className="text-[11px] text-text/50 truncate">{authorMeta || formattedDate}</p>
-              </div>
-            </div>
-
-            {statusLabel && (
-              <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${
-                  statusLabel === "published"
-                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                    : "bg-amber-50 text-amber-700 border-amber-200"
-                }`}
-              >
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    statusLabel === "published" ? "bg-emerald-500" : "bg-amber-500"
-                  }`}
-                />
-                {statusLabel === "published" ? "Published" : "Draft"}
-              </span>
-            )}
-          </div>
-
-          <h2 className="text-sm font-bold text-text line-clamp-2 group-hover:text-primary transition-colors leading-snug">
-            {title}
-          </h2>
-
-          <p className="text-xs text-text/60 line-clamp-2 leading-relaxed flex-1">{excerpt}</p>
-
-          {tagNames.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {tagNames.slice(0, 3).map((tag) => {
-                const isSelected = Boolean(
-                  selectedTag &&
-                  selectedTag.trim().toLowerCase() !== "all" &&
-                  tag.trim().toLowerCase() === selectedTag.trim().toLowerCase(),
-                );
-                return (
-                  <span
-                    key={tag}
-                    onClick={
-                      onTagClick
-                        ? (e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onTagClick(tag);
-                          }
-                        : undefined
-                    }
-                    className={clsx(
-                      "px-2 py-0.5 rounded-full text-[11px] transition-all duration-300",
-                      isSelected
-                        ? "bg-primary text-white border border-primary shadow-[0_0_16px_rgba(99,102,241,0.85),0_0_28px_rgba(99,102,241,0.45)] ring-2 ring-primary/60 scale-105 font-semibold"
-                        : "border border-border text-text/60 hover:border-primary hover:text-primary",
-                      onTagClick && "cursor-pointer",
-                    )}
-                  >
-                    {tag}
-                  </span>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="flex items-center justify-between pt-2 border-t border-border/60">
-            <div className="flex items-center gap-3 text-xs text-text/50">
-              <button
-                type="button"
-                onClick={handleLike}
-                disabled={isLiking}
-                className={`flex items-center gap-1 transition-colors disabled:opacity-50 ${
-                  hasLiked ? "text-red-500" : "hover:text-red-500"
-                }`}
-                aria-label={hasLiked ? "Unlike article" : "Like article"}
-              >
-                {hasLiked ? (
-                  <AiFillHeart className="w-3.5 h-3.5" />
-                ) : (
-                  <AiOutlineHeart className="w-3.5 h-3.5" />
-                )}
-                <span>{localLikes}</span>
-              </button>
-
-              <button
-                type="button"
-                className="flex items-center gap-1 hover:text-primary transition-colors"
-                aria-label="View comments"
-              >
-                <FiMessageCircle className="w-3.5 h-3.5" />
-                <span>{liveComments}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleBookmark}
-                className={`flex items-center gap-1 transition-colors ${
-                  isBookmarked ? "text-primary" : "hover:text-primary"
-                }`}
-                aria-label={isBookmarked ? "Remove bookmark" : "Bookmark"}
-              >
-                {isBookmarked ? (
-                  <LuBookmarkCheck className="w-3.5 h-3.5" />
-                ) : (
-                  <LuBookmark className="w-3.5 h-3.5" />
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1.5 text-[11px] text-text/50">
-              <LuClock className="w-3 h-3" />
-              <span>{readTimeMinutes}m</span>
-              <DifficultyDots readingTime={readTimeMinutes} />
-            </div>
-          </div>
-        </div>
-      </article>
-    );
-  }
-
-  return (
-    <article
-      onClick={handleCardClick}
-      onKeyDown={handleCardKeyDown}
-      tabIndex={0}
-      role="article"
-      aria-label={title}
-      className="bg-white border border-border rounded-2xl p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-border/80 transition-all duration-200 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-    >
-      <div className="flex items-start justify-between mb-3">
-        <div className="flex items-center gap-2.5">
-          <Avatar
-            src={displayAuthorAvatar}
-            name={displayAuthorName}
-            size="sm"
-            href={isAvatarLinkEnabled ? targetAuthorHref : undefined}
-          />
-          <div className="leading-tight">
-            <p className="text-sm font-semibold text-text">{displayAuthorName}</p>
-            <p className="text-xs text-text/50">{authorMeta || formattedDate}</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {statusLabel && (
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
-                statusLabel === "published"
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-amber-50 text-amber-700 border-amber-200"
-              }`}
-            >
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  statusLabel === "published" ? "bg-emerald-500" : "bg-amber-500"
-                }`}
-              />
-              {statusLabel === "published" ? "Published" : "Draft"}
-            </span>
-          )}
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-            }}
-            className="p-1.5 rounded-lg text-text/40 hover:text-text hover:bg-slate-100 transition-colors"
-            aria-label="More options"
-          >
-            <FiMoreHorizontal className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      <div className="flex items-start gap-4 sm:gap-5">
-        <div className="flex-1 min-w-0 space-y-2">
-          <h2 className="text-sm sm:text-base font-bold text-text line-clamp-2 group-hover:text-primary transition-colors leading-snug">
-            {title}
-          </h2>
-
-          <p className="text-xs sm:text-sm text-text/60 line-clamp-2 sm:line-clamp-3 leading-relaxed">
-            {excerpt}
-          </p>
-
-          {tagNames.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {tagNames.map((tag) => {
-                const isSelected = Boolean(
-                  selectedTag &&
-                  selectedTag.trim().toLowerCase() !== "all" &&
-                  tag.trim().toLowerCase() === selectedTag.trim().toLowerCase(),
-                );
-                return (
-                  <span
-                    key={tag}
-                    onClick={
-                      onTagClick
-                        ? (e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onTagClick(tag);
-                          }
-                        : undefined
-                    }
-                    className={clsx(
-                      "px-2.5 py-0.5 rounded-full text-xs transition-all duration-300",
-                      isSelected
-                        ? "bg-primary text-white border border-primary shadow-[0_0_16px_rgba(99,102,241,0.85),0_0_28px_rgba(99,102,241,0.45)] ring-2 ring-primary/60 scale-105 font-semibold"
-                        : "border border-border text-text/70 hover:border-primary hover:text-primary",
-                      onTagClick && "cursor-pointer",
-                    )}
-                  >
-                    {tag}
-                  </span>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        <div className="shrink-0 hidden sm:block">
-          <CoverImage
-            src={coverImage}
-            alt={title}
-            className="w-36 h-24 sm:w-44 sm:h-28 rounded-xl group-hover:opacity-90 transition-opacity"
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/60">
-        <div className="flex items-center gap-3 sm:gap-4 text-text/50">
-          <button
-            type="button"
-            onClick={handleLike}
-            disabled={isLiking}
-            className={`flex items-center gap-1.5 transition-colors disabled:opacity-50 ${
-              hasLiked ? "text-red-500" : "hover:text-red-500"
-            }`}
-            aria-label={hasLiked ? "Unlike article" : "Like article"}
-          >
-            {hasLiked ? (
-              <AiFillHeart className="w-4 h-4" />
-            ) : (
-              <AiOutlineHeart className="w-4 h-4" />
-            )}
-            <span className="text-xs font-medium">{localLikes}</span>
-          </button>
-
-          <button
-            type="button"
-            className="flex items-center gap-1.5 hover:text-primary transition-colors"
-            aria-label="View comments"
-          >
-            <FiMessageCircle className="w-4 h-4" />
-            <span className="text-xs font-medium">{liveComments}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleBookmark}
-            className={`flex items-center gap-1.5 transition-colors ${
-              isBookmarked ? "text-primary" : "hover:text-primary"
-            }`}
-            aria-label={isBookmarked ? "Remove bookmark" : "Save article"}
-          >
-            {isBookmarked ? (
-              <LuBookmarkCheck className="w-4 h-4" />
-            ) : (
-              <LuBookmark className="w-4 h-4" />
-            )}
-            <span className="text-xs font-medium hidden sm:inline">
-              {isBookmarked ? "Saved" : "Save"}
-            </span>
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2 text-xs text-text/50">
-          <LuClock className="w-3.5 h-3.5 hidden sm:block" />
-          <span className="hidden sm:inline">{readTimeMinutes} min read</span>
-          <span className="sm:hidden text-[11px]">{readTimeMinutes}m</span>
-          <DifficultyDots readingTime={readTimeMinutes} />
-        </div>
-      </div>
-    </article>
+  return variant === "vertical" ? (
+    <ArticleCardVertical view={view} />
+  ) : (
+    <ArticleCardHorizontal view={view} />
   );
 }
 

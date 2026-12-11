@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defaultPasswordRequirements } from "@/shared/ui";
+import { OTP_LENGTH } from "@/features/auth/constants/auth.constants";
 
 export const signInSchema = z.object({
   usernameOrEmail: z
@@ -66,7 +67,7 @@ export const verifyAccountSchema = z.object({
     .email("Please enter a valid email address"),
   otp: z
     .string()
-    .length(6, "OTP must be exactly 6 digits")
+    .length(OTP_LENGTH, `OTP must be exactly ${OTP_LENGTH} digits`)
     .regex(/^\d+$/, "OTP must contain only numbers"),
 });
 
@@ -85,7 +86,7 @@ export const resetStepSchema = z
   .object({
     otp: z
       .string()
-      .length(6, "OTP must be exactly 6 digits")
+      .length(OTP_LENGTH, `OTP must be exactly ${OTP_LENGTH} digits`)
       .regex(/^\d+$/, "OTP must contain only numbers"),
     newPassword: z
       .string()

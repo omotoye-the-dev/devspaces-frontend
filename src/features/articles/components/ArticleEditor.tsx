@@ -1,11 +1,6 @@
-import { useState, useEffect, useMemo, useRef, type JSX } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-
-import { toast } from "@/shared/hooks/useToast";
-import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-import { insertMarkdown as applyMarkdown } from "@/shared/lib/utils/markdown";
-import { articleSchema, type ArticleFormData } from "@/features/articles/schemas/articleSchema";
+import type { JSX } from "react";
+import type { ArticleFormData } from "@/features/articles/schemas/articleSchema";
+import { useArticleEditor } from "@/features/articles/hooks/useArticleEditor";
 import { EditorHeader } from "./article-editor/EditorHeader";
 import { CoverImageCard } from "./article-editor/CoverImageCard";
 import { TagInput } from "./article-editor/TagInput";
@@ -28,164 +23,34 @@ export function ArticleEditor({
   onSaveDraft,
   onPublish,
 }: ArticleEditorProps): JSX.Element {
-  const [isSaving, setIsSaving] = useState(false);
-  const [isPublishing, setIsPublishing] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [coverImageFile, setCoverImageFile] = useState<File | null>(null);
-  const [coverImagePreview, setCoverImagePreview] = useState<string>(initialData?.coverImage ?? "");
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (coverImagePreview && coverImagePreview.startsWith("blob:")) {
-        URL.revokeObjectURL(coverImagePreview);
-      }
-    };
-  }, [coverImagePreview]);
-
-  const [prevInitialCover, setPrevInitialCover] = useState(initialData?.coverImage);
-  if (initialData?.coverImage !== prevInitialCover) {
-    setPrevInitialCover(initialData?.coverImage);
-    if (!coverImageFile) {
-      setCoverImagePreview(initialData?.coverImage ?? "");
-    }
-  }
-
   const {
     register,
-    handleSubmit,
-    control,
+    errors,
     setValue,
-    formState: { errors },
-  } = useForm<ArticleFormData>({
-    resolver: zodResolver(articleSchema),
-    defaultValues: {
-      title: initialData?.title ?? "",
-      slug: initialData?.slug ?? "",
-      excerpt: initialData?.excerpt ?? "",
-      content: initialData?.content ?? "",
-      coverImage: initialData?.coverImage ?? "",
-      coverImageAlt: initialData?.coverImageAlt ?? "",
-      tagNames: initialData?.tagNames ?? [],
-      status: initialData?.status ?? "draft",
-      visibility: initialData?.visibility ?? "public",
-      series: initialData?.series ?? "",
-      readingTime: initialData?.readingTime ?? 0,
-    },
-  });
-
-  const titleValue = useWatch({ control, name: "title" }) || "";
-  const contentValue = useWatch({ control, name: "content" }) || "";
-  const coverImageValue = useWatch({ control, name: "coverImage" }) || "";
-  const watchedTagNames = useWatch({ control, name: "tagNames" });
-  const tagNamesValue = useMemo(() => watchedTagNames || [], [watchedTagNames]);
-  const visibilityValue = useWatch({ control, name: "visibility" }) || "public";
-  const excerptValue = useWatch({ control, name: "excerpt" }) || "";
-  const statusValue = useWatch({ control, name: "status" }) || "draft";
-
-  // Auto-slugify title if slug is not manually altered
-  useEffect(() => {
-    if (!initialData?.slug && titleValue) {
-      const generatedSlug = titleValue
-        .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, "")
-        .trim()
-        .replace(/\s+/g, "-");
-      setValue("slug", generatedSlug, { shouldValidate: true });
-    }
-  }, [titleValue, setValue, initialData]);
-
-  const characterCount = contentValue.length;
-  const wordCount = contentValue.trim() ? contentValue.trim().split(/\s+/).length : 0;
-  const computedReadingTime = Math.ceil(wordCount / 200);
-
-  useEffect(() => {
-    setValue("readingTime", computedReadingTime, { shouldValidate: false });
-  }, [computedReadingTime, setValue]);
-
-  const checklist = [
-    { label: "Add a title", isMet: titleValue.trim().length >= 3 },
-    { label: "Add at least one tag", isMet: tagNamesValue.length >= 1 },
-    { label: "Add a cover image", isMet: Boolean(coverImageValue.trim()) },
-    { label: "Write at least 300 characters", isMet: characterCount >= 300 },
-  ];
-
-  const insertMarkdown = (before: string, after: string = "") =>
-    applyMarkdown(
-      textareaRef.current,
-      (value) => setValue("content", value, { shouldValidate: true }),
-      before,
-      after,
-    );
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please select a valid image file (PNG, JPG, WEBP, etc.)");
-      return;
-    }
-
-    const maxMb = 10;
-    if (file.size > maxMb * 1024 * 1024) {
-      toast.error(`Image size must be less than ${maxMb}MB`);
-      return;
-    }
-
-    if (coverImagePreview && coverImagePreview.startsWith("blob:")) {
-      URL.revokeObjectURL(coverImagePreview);
-    }
-
-    const previewUrl = URL.createObjectURL(file);
-    setCoverImageFile(file);
-    setCoverImagePreview(previewUrl);
-    setValue("coverImage", file.name, { shouldValidate: true });
-    e.target.value = "";
-  };
-
-  const handleRemoveCoverImage = (): void => {
-    if (coverImagePreview && coverImagePreview.startsWith("blob:")) {
-      URL.revokeObjectURL(coverImagePreview);
-    }
-    setCoverImageFile(null);
-    setCoverImagePreview("");
-    setValue("coverImage", "", { shouldValidate: true });
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
-
-  const handleSaveDraftHandler = async (data: ArticleFormData): Promise<void> => {
-    setIsSaving(true);
-    try {
-      if (onSaveDraft) {
-        await onSaveDraft({ ...data, status: "draft" }, coverImageFile);
-      }
-    } catch (err: unknown) {
-      toast.error(getApiErrorMessage(err, "Failed to save draft"));
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const handlePublishHandler = async (data: ArticleFormData): Promise<void> => {
-    if (data.status === "draft") {
-      await handleSaveDraftHandler(data);
-      return;
-    }
-    setIsPublishing(true);
-    try {
-      if (onPublish) {
-        await onPublish(data, coverImageFile);
-      }
-    } catch (err: unknown) {
-      toast.error(getApiErrorMessage(err, "Failed to publish article"));
-    } finally {
-      setIsPublishing(false);
-    }
-  };
+    fileInputRef,
+    textareaRef,
+    isSaving,
+    isPublishing,
+    isFullscreen,
+    toggleFullscreen,
+    coverImageFile,
+    coverImagePreview,
+    titleValue,
+    contentValue,
+    tagNamesValue,
+    visibilityValue,
+    excerptValue,
+    statusValue,
+    characterCount,
+    wordCount,
+    computedReadingTime,
+    checklist,
+    insertMarkdown,
+    handleFileChange,
+    handleRemoveCoverImage,
+    onSaveDraft: saveDraft,
+    onPublish: publish,
+  } = useArticleEditor({ initialData, onSaveDraft, onPublish });
 
   const { ref: registerContentRef, ...contentRegisterRest } = register("content");
 
@@ -199,8 +64,8 @@ export function ArticleEditor({
           statusValue={statusValue}
           isSaving={isSaving}
           isPublishing={isPublishing}
-          onSaveDraft={handleSubmit(handleSaveDraftHandler)}
-          onPublish={handleSubmit(handlePublishHandler)}
+          onSaveDraft={saveDraft}
+          onPublish={publish}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -258,7 +123,7 @@ export function ArticleEditor({
                 characterCount={characterCount}
                 computedReadingTime={computedReadingTime}
                 isFullscreen={isFullscreen}
-                onToggleFullscreen={() => setIsFullscreen((prev) => !prev)}
+                onToggleFullscreen={toggleFullscreen}
               />
             </div>
 

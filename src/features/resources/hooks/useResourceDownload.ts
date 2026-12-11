@@ -8,8 +8,7 @@ import {
 } from "@/features/resources/utils/resourceDownload";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
 import { toast } from "@/shared/hooks/useToast";
-
-const DOWNLOAD_TOAST_DURATION_MS = 8000;
+import { DOWNLOAD_TOAST_DURATION_MS } from "@/features/resources/constants/resource.constants";
 
 interface UseResourceDownloadOptions {
   /** Return false to cancel, e.g. when the user must sign in first. */

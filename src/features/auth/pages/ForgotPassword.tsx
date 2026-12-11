@@ -1,105 +1,12 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useForm, useWatch } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { FaRegEnvelope, FaArrowLeft, FaCheckCircle } from "react-icons/fa";
-import { IoLockClosedOutline } from "react-icons/io5";
+import type { JSX } from "react";
+import { Link } from "react-router-dom";
+import { useForgotPassword } from "@/features/auth/hooks/useForgotPassword";
+import { ForgotPasswordEmailStep } from "@/features/auth/components/forgot-password/ForgotPasswordEmailStep";
+import { ForgotPasswordResetStep } from "@/features/auth/components/forgot-password/ForgotPasswordResetStep";
 
-import { FormInput, Button, OtpInput, ResendOtpButton } from "@/shared/ui";
-import { toast } from "@/shared/hooks/useToast";
-import { requestPasswordReset, resetPassword } from "@/features/auth/api/auth.api";
-import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-import {
-  emailStepSchema,
-  type EmailStepFormData,
-  resetStepSchema,
-  type ResetStepFormData,
-} from "@/features/auth/schemas/authSchemas";
-
-export default function ForgotPassword() {
-  const navigate = useNavigate();
-  const [step, setStep] = useState<1 | 2>(1);
-  const [submittedEmail, setSubmittedEmail] = useState<string>("");
-
-  const {
-    register: registerEmail,
-    handleSubmit: handleSubmitEmail,
-    formState: { errors: emailErrors, isSubmitting: isSubmittingEmail },
-  } = useForm<EmailStepFormData>({
-    resolver: zodResolver(emailStepSchema),
-    defaultValues: {
-      email: "",
-    },
-    mode: "onBlur",
-  });
-
-  const {
-    register: registerReset,
-    handleSubmit: handleSubmitReset,
-    setValue: setResetValue,
-    control: controlReset,
-    trigger: triggerResetField,
-    formState: { errors: resetErrors, isSubmitting: isSubmittingReset },
-  } = useForm<ResetStepFormData>({
-    resolver: zodResolver(resetStepSchema),
-    defaultValues: {
-      otp: "",
-      newPassword: "",
-      confirmPassword: "",
-    },
-    mode: "onSubmit",
-    reValidateMode: "onChange",
-  });
-
-  const otpValue = useWatch({ control: controlReset, name: "otp" }) || "";
-
-  const handleEmailSubmit = async (data: EmailStepFormData) => {
-    try {
-      const response = await requestPasswordReset({ email: data.email.trim() });
-      setSubmittedEmail(data.email.trim());
-      toast.success(
-        response.message || "OTP sent! Check your email for the 6-digit verification code.",
-      );
-      setStep(2);
-    } catch (error: unknown) {
-      toast.error(getApiErrorMessage(error));
-    }
-  };
-
-  const handleResendOtp = async () => {
-    if (!submittedEmail) return;
-    try {
-      const response = await requestPasswordReset({ email: submittedEmail });
-      toast.success(response.message || "A new 6-digit OTP code has been sent to your email.");
-      setResetValue("otp", "");
-    } catch (error: unknown) {
-      toast.error(getApiErrorMessage(error));
-      throw error; // Let ResendOtpButton know it failed
-    }
-  };
-
-  const handleResetSubmit = async (data: ResetStepFormData) => {
-    try {
-      const response = await resetPassword({
-        email: submittedEmail,
-        otp: data.otp,
-        newPassword: data.newPassword,
-        confirmPassword: data.confirmPassword,
-      });
-
-      toast.success(
-        response.message || "Password reset successfully! Please sign in with your new password.",
-      );
-      navigate("/auth/sign-in");
-    } catch (error: unknown) {
-      toast.error(getApiErrorMessage(error));
-    }
-  };
-
-  const handleBackToStep1 = () => {
-    setStep(1);
-    setResetValue("otp", "");
-  };
+export default function ForgotPassword(): JSX.Element {
+  const flow = useForgotPassword();
+  const { step, submittedEmail } = flow;
 
   return (
     <div className="shadow-xl sm:shadow-2xl rounded-lg flex flex-col gap-2.5 p-4 sm:p-6 items-center w-full max-w-md bg-white border border-border my-auto">
@@ -126,124 +33,19 @@ export default function ForgotPassword() {
       </div>
 
       {step === 1 && (
-        <form
-          onSubmit={handleSubmitEmail(handleEmailSubmit)}
-          className="flex flex-col w-full gap-3 pt-1"
-        >
-          <FormInput
-            label="Email address"
-            type="email"
-            inputSize="md"
-            leftIcon={<FaRegEnvelope className="text-text/40" />}
-            placeholder="you@example.com"
-            {...registerEmail("email")}
-            errorMessage={emailErrors.email?.message}
-            required
-          />
-
-          <Button
-            type="submit"
-            variant="primary"
-            fullWidth
-            isLoading={isSubmittingEmail}
-            size="md"
-            className="mt-1 font-semibold"
-          >
-            Send Reset Code
-          </Button>
-
-          <div className="pt-2 text-center">
-            <Link
-              to="/auth/sign-in"
-              className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:underline transition-colors"
-            >
-              <FaArrowLeft className="w-3 h-3" />
-              <span>Back to Sign In</span>
-            </Link>
-          </div>
-        </form>
+        <ForgotPasswordEmailStep form={flow.emailForm} onSubmit={flow.onEmailSubmit} />
       )}
 
       {step === 2 && (
-        <form
-          onSubmit={handleSubmitReset(handleResetSubmit)}
-          className="flex flex-col w-full gap-3.5 pt-1"
-        >
-          <div className="flex items-center justify-between bg-background p-2.5 rounded-md border border-border text-xs">
-            <div className="flex items-center gap-2 overflow-hidden pr-2">
-              <FaCheckCircle className="text-emerald-500 shrink-0 w-3.5 h-3.5" />
-              <span className="font-medium text-text truncate">{submittedEmail}</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleBackToStep1}
-              className="text-primary hover:underline font-semibold shrink-0"
-            >
-              Change
-            </button>
-          </div>
-
-          <OtpInput
-            label="6-Digit OTP Code"
-            subLabel="Numeric digits only"
-            length={6}
-            value={otpValue}
-            onChange={(val) => {
-              setResetValue("otp", val);
-              if (val.length === 6) {
-                triggerResetField("otp");
-              }
-            }}
-            error={resetErrors.otp?.message}
-          />
-
-          <ResendOtpButton onResend={handleResendOtp} cooldownSeconds={60} initialTimer={60} />
-
-          <FormInput
-            label="New Password"
-            type="password"
-            inputSize="sm"
-            leftIcon={<IoLockClosedOutline className="text-text/40" />}
-            placeholder="••••••••"
-            showPasswordRequirements
-            {...registerReset("newPassword")}
-            errorMessage={resetErrors.newPassword?.message}
-            required
-          />
-
-          <FormInput
-            label="Confirm New Password"
-            type="password"
-            inputSize="sm"
-            leftIcon={<IoLockClosedOutline className="text-text/40" />}
-            placeholder="••••••••"
-            {...registerReset("confirmPassword")}
-            errorMessage={resetErrors.confirmPassword?.message}
-            required
-          />
-
-          <Button
-            type="submit"
-            variant="primary"
-            fullWidth
-            isLoading={isSubmittingReset}
-            size="md"
-            className="mt-1 font-semibold"
-          >
-            Reset Password
-          </Button>
-
-          <div className="pt-1 text-center">
-            <button
-              type="button"
-              onClick={handleBackToStep1}
-              className="inline-flex items-center justify-center gap-2 text-xs font-medium text-text/70 hover:text-text transition-colors"
-            >
-              <FaArrowLeft className="w-3 h-3" />
-              <span>Back to Step 1 (Change Email)</span>
-            </button>
-          </div>
-        </form>
+        <ForgotPasswordResetStep
+          form={flow.resetForm}
+          onSubmit={flow.onResetSubmit}
+          submittedEmail={submittedEmail}
+          otpValue={flow.otpValue}
+          onOtpChange={flow.handleOtpChange}
+          onResendOtp={flow.handleResendOtp}
+          onBack={flow.handleBackToStep1}
+        />
       )}
 
       <div className="text-center text-xs text-text/70 pt-1">

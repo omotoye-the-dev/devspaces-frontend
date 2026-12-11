@@ -1,17 +1,11 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type JSX,
-  type KeyboardEvent,
-} from "react";
+import { useMemo, useRef, useState, type ChangeEvent, type JSX, type KeyboardEvent } from "react";
 import { toast } from "@/shared/hooks/useToast";
 import { cn } from "@/shared/lib/utils/cn";
-import { MAX_TAGS } from "./addResource.config";
+import { MAX_TAGS } from "../../constants/addResource.constants";
 import { FiX, FiHash, FiLock } from "react-icons/fi";
 import type { Tag } from "@/features/articles/types/tag.types";
+import { TAG_SUGGESTION_LIMIT } from "@/features/resources/constants/resource.constants";
+import { useClickOutside } from "@/shared/hooks/useClickOutside";
 
 interface ResourceTagInputProps {
   tags: string[];
@@ -29,17 +23,7 @@ export function ResourceTagInput({
   const [isTagDropdownOpen, setIsTagDropdownOpen] = useState<boolean>(false);
   const [highlightedTagIndex, setHighlightedTagIndex] = useState<number>(-1);
 
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent): void {
-      if (tagContainerRef.current && !tagContainerRef.current.contains(e.target as Node)) {
-        setIsTagDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+  useClickOutside(tagContainerRef, true, () => setIsTagDropdownOpen(false));
 
   const isTagLimitReached = tags.length >= MAX_TAGS;
 
@@ -48,8 +32,10 @@ export function ResourceTagInput({
     const unselected = availableTags.filter(
       (t) => !tags.some((selected) => selected.toLowerCase() === t.name.toLowerCase()),
     );
-    if (!q) return unselected.slice(0, 6);
-    return unselected.filter((t) => t.name.toLowerCase().includes(q)).slice(0, 6);
+    if (!q) return unselected.slice(0, TAG_SUGGESTION_LIMIT);
+    return unselected
+      .filter((t) => t.name.toLowerCase().includes(q))
+      .slice(0, TAG_SUGGESTION_LIMIT);
   }, [tagInput, availableTags, tags]);
 
   const handleAddTag = (tagNameToAdd?: string): void => {

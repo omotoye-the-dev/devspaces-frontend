@@ -1,7 +1,6 @@
 import axios from "axios";
 import type { ResourceDetail } from "@/features/resources/types/resources.types";
-
-const NO_FALLBACK_STATUSES = new Set([401, 403]);
+import { DOWNLOAD_NO_FALLBACK_STATUSES } from "@/features/resources/constants/resource.constants";
 
 export function getStoredDownloadUrl(resource: ResourceDetail, partId?: string): string | null {
   if (partId) {
@@ -18,7 +17,7 @@ export function getStoredDownloadUrl(resource: ResourceDetail, partId?: string):
 export function canFallBackAfterError(error: unknown): boolean {
   if (!axios.isAxiosError(error)) return true;
   const status = error.response?.status;
-  return status === undefined || !NO_FALLBACK_STATUSES.has(status);
+  return status === undefined || !DOWNLOAD_NO_FALLBACK_STATUSES.has(status);
 }
 
 export function openInNewTab(url: string): void {

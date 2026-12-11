@@ -1,5 +1,6 @@
 import { type JSX } from "react";
 import { Button, Tag, EmptyState } from "@/shared/ui";
+import { SearchIcon } from "@/assets/icons/SearchIcon";
 
 export function EmptyStateSection(): JSX.Element {
   return (
@@ -37,21 +38,7 @@ export function EmptyStateSection(): JSX.Element {
             <EmptyState
               size="sm"
               bordered
-              icon={
-                <svg
-                  className="w-5 h-5 text-text/40"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
-              }
+              icon={<SearchIcon className="w-5 h-5 text-text/40" />}
               title="No Search Results Found"
               description="Try checking for typos or searching for a broader technical topic."
               action={

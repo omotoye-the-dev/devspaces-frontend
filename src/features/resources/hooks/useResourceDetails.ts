@@ -1,12 +1,8 @@
 import { useState, useCallback, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import {
-  getResourceById,
-  voteResource,
-  saveResource,
-} from "@/features/resources/api/resources.api";
+import { getResourceById } from "@/features/resources/api/resources.api";
 import { useResourceDownload } from "@/features/resources/hooks/useResourceDownload";
-import { calculateVoteTransition, applyVoteResponse } from "@/features/resources/utils/voteHelper";
+import { useResourceDetailActions } from "@/features/resources/hooks/useResourceDetailActions";
 import { normalizeResourceUpdate } from "@/features/resources/utils/liveUpdate";
 import type {
   ResourceDetail,
@@ -20,6 +16,7 @@ import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/shared/lib/queryKeys";
 import { useCacheValue } from "@/shared/lib/useCacheField";
+import { COPY_FEEDBACK_MS } from "@/features/resources/constants/resource.constants";
 
 /** Loads one resource and exposes voting, saving, sharing and chapter/preview state for the details page. */
 export function useResourceDetails() {
@@ -75,159 +72,11 @@ export function useResourceDetails() {
 
   const requireAuth = useRequireAuth();
 
-  const handleVoteToggle = async (): Promise<void> => {
-    if (!requireAuth("upvote this resource")) return;
-    if (!resource) return;
-
-    const currentVoteState = {
-      upvoteCount: resource.upvoteCount ?? 0,
-      downvoteCount: resource.downvoteCount ?? 0,
-      isUpvotedByMe: Boolean(resource.isUpvotedByMe),
-      isDownvotedByMe: Boolean(resource.isDownvotedByMe),
-    };
-
-    const transition = calculateVoteTransition(currentVoteState, 0);
-    if (!transition.allowed) {
-      if (transition.reason) {
-        toast.info(transition.reason);
-      }
-      return;
-    }
-
-    setResource((prev) =>
-      prev
-        ? {
-            ...prev,
-            isUpvotedByMe: transition.optimisticState.isUpvotedByMe,
-            isDownvotedByMe: transition.optimisticState.isDownvotedByMe,
-            upvoteCount: transition.optimisticState.upvoteCount,
-            downvoteCount: transition.optimisticState.downvoteCount,
-          }
-        : null,
-    );
-
-    try {
-      const res = await voteResource(resource.id, 0);
-      const reconciled = applyVoteResponse(transition.optimisticState, res.data);
-      setResource((prev) =>
-        prev
-          ? {
-              ...prev,
-              isUpvotedByMe: reconciled.isUpvotedByMe,
-              isDownvotedByMe: reconciled.isDownvotedByMe,
-              upvoteCount: reconciled.upvoteCount,
-              downvoteCount: reconciled.downvoteCount,
-            }
-          : null,
-      );
-    } catch (err: unknown) {
-      setResource((prev) =>
-        prev
-          ? {
-              ...prev,
-              isUpvotedByMe: currentVoteState.isUpvotedByMe,
-              isDownvotedByMe: currentVoteState.isDownvotedByMe,
-              upvoteCount: currentVoteState.upvoteCount,
-              downvoteCount: currentVoteState.downvoteCount,
-            }
-          : null,
-      );
-      toast.error(getApiErrorMessage(err, "Failed to record vote"));
-    }
-  };
-
-  const handleDownvoteToggle = async (): Promise<void> => {
-    if (!requireAuth("downvote this resource")) return;
-    if (!resource) return;
-
-    const currentVoteState = {
-      upvoteCount: resource.upvoteCount ?? 0,
-      downvoteCount: resource.downvoteCount ?? 0,
-      isUpvotedByMe: Boolean(resource.isUpvotedByMe),
-      isDownvotedByMe: Boolean(resource.isDownvotedByMe),
-    };
-
-    const transition = calculateVoteTransition(currentVoteState, 1);
-    if (!transition.allowed) {
-      if (transition.reason) {
-        toast.info(transition.reason);
-      }
-      return;
-    }
-
-    setResource((prev) =>
-      prev
-        ? {
-            ...prev,
-            isUpvotedByMe: transition.optimisticState.isUpvotedByMe,
-            isDownvotedByMe: transition.optimisticState.isDownvotedByMe,
-            upvoteCount: transition.optimisticState.upvoteCount,
-            downvoteCount: transition.optimisticState.downvoteCount,
-          }
-        : null,
-    );
-
-    try {
-      const res = await voteResource(resource.id, 1);
-      const reconciled = applyVoteResponse(transition.optimisticState, res.data);
-      setResource((prev) =>
-        prev
-          ? {
-              ...prev,
-              isUpvotedByMe: reconciled.isUpvotedByMe,
-              isDownvotedByMe: reconciled.isDownvotedByMe,
-              upvoteCount: reconciled.upvoteCount,
-              downvoteCount: reconciled.downvoteCount,
-            }
-          : null,
-      );
-    } catch (err: unknown) {
-      setResource((prev) =>
-        prev
-          ? {
-              ...prev,
-              isUpvotedByMe: currentVoteState.isUpvotedByMe,
-              isDownvotedByMe: currentVoteState.isDownvotedByMe,
-              upvoteCount: currentVoteState.upvoteCount,
-              downvoteCount: currentVoteState.downvoteCount,
-            }
-          : null,
-      );
-      toast.error(getApiErrorMessage(err, "Failed to record downvote"));
-    }
-  };
-
-  const handleSaveToggle = async (): Promise<void> => {
-    if (!requireAuth("save this resource")) return;
-    if (!resource) return;
-    const nextSaved = !resource.isSavedByMe;
-
-    setResource((prev) =>
-      prev
-        ? {
-            ...prev,
-            isSavedByMe: nextSaved,
-            saveCount: Math.max(0, prev.saveCount + (nextSaved ? 1 : -1)),
-          }
-        : null,
-    );
-
-    try {
-      await saveResource(resource.id, nextSaved);
-      toast.success(nextSaved ? "Resource saved to library" : "Removed from library");
-    } catch (err: unknown) {
-      setResource((prev) =>
-        prev
-          ? {
-              ...prev,
-              isSavedByMe: !nextSaved,
-              saveCount: resource.saveCount,
-            }
-          : null,
-      );
-      toast.error(getApiErrorMessage(err, "Failed to update save status"));
-    }
-  };
+  const { handleVoteToggle, handleDownvoteToggle, handleSaveToggle } = useResourceDetailActions(
+    resource,
+    setResource,
+    { canAct: requireAuth },
+  );
 
   const { isDownloading, downloadingPartId, handleDownload } = useResourceDownload(resource, {
     canDownload: () => requireAuth("download this resource"),
@@ -238,7 +87,7 @@ export function useResourceDetails() {
       await navigator.clipboard.writeText(window.location.href);
       setIsCopied(true);
       toast.success("Link copied to clipboard!");
-      setTimeout(() => setIsCopied(false), 2000);
+      setTimeout(() => setIsCopied(false), COPY_FEEDBACK_MS);
     } catch {
       toast.error("Could not copy link to clipboard");
     }

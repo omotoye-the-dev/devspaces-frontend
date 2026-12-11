@@ -2,6 +2,8 @@ import { useState, type ReactNode, type JSX } from "react";
 import { Button } from "./Button";
 import { cn } from "@/shared/lib/utils/cn";
 import type { ErrorStateSize } from "@/shared/types/ui.types";
+import { RefreshIcon } from "@/assets/icons/RefreshIcon";
+import { WarningIcon } from "@/assets/icons/WarningIcon";
 
 export interface ErrorStateProps {
   title?: ReactNode;
@@ -65,16 +67,7 @@ export function ErrorState({
   const errorMessage =
     error instanceof Error ? error.message : typeof error === "string" ? error : null;
 
-  const defaultIcon = (
-    <svg className="w-1/2 h-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-      />
-    </svg>
-  );
+  const defaultIcon = <WarningIcon className="w-1/2 h-1/2" />;
 
   return (
     <div
@@ -112,16 +105,7 @@ export function ErrorState({
               variant="primary"
               size={size === "lg" ? "lg" : size === "sm" ? "sm" : "md"}
               onClick={onRetry}
-              leftIcon={
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                  />
-                </svg>
-              }
+              leftIcon={<RefreshIcon className="w-4 h-4" />}
             >
               Try Again
             </Button>
