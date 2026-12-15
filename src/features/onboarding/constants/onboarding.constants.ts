@@ -3,6 +3,9 @@ import type { OnboardingLinks } from "@/features/onboarding/types/onboarding.typ
 /** How many suggested interests to show on the first step. */
 export const ONBOARDING_TAG_LIMIT = 24;
 
+/** Most interests a user can select. */
+export const ONBOARDING_MAX_SELECTED_TAGS = 10;
+
 export const ONBOARDING_LINK_FIELDS: {
   key: keyof OnboardingLinks;
   label: string;

@@ -10,6 +10,7 @@ import type {
 } from "@/features/onboarding/types/onboarding.types";
 import {
   EMPTY_ONBOARDING_LINKS,
+  ONBOARDING_MAX_SELECTED_TAGS,
   ONBOARDING_TAG_LIMIT,
 } from "@/features/onboarding/constants/onboarding.constants";
 import { buildOnboardingProfileFields, toggleId } from "@/features/onboarding/utils/onboarding";
@@ -44,24 +45,47 @@ export function useOnboarding(open: boolean, onComplete: () => void) {
     setAvatarPreview(URL.createObjectURL(file));
   };
 
-  const finishOnboarding = async (profileFields: OnboardingProfileFields = {}): Promise<void> => {
+  // Step 1 -> 2: save interests now so a failure surfaces here, on the step that caused it.
+  const goToProfile = async (): Promise<void> => {
+    if (selectedTagIds.length === 0) {
+      setStep("profile");
+      return;
+    }
     setIsSubmitting(true);
     try {
       await updateInterestedTags(selectedTagIds);
+      setStep("profile");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Couldn't save your interests. Please try again."));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const finishOnboarding = async (profileFields: OnboardingProfileFields = {}): Promise<void> => {
+    setIsSubmitting(true);
+    try {
       await updateProfile({ ...profileFields, isProfileCompleted: true });
       toast.success("Welcome to DevSpace!");
       onComplete();
     } catch (err: unknown) {
-      toast.error(
-        getApiErrorMessage(
-          err,
-          "Something went wrong finishing setup. You can update this later from your profile.",
-        ),
-      );
-      onComplete();
+      // Stay open so the user keeps what they typed and can retry or skip.
+      toast.error(getApiErrorMessage(err, "Couldn't save your profile. Please try again."));
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // Skipping from step 1 still saves any interests already picked (best effort).
+  const skipFromTags = async (): Promise<void> => {
+    if (selectedTagIds.length > 0) {
+      try {
+        await updateInterestedTags(selectedTagIds);
+      } catch {
+        // Non-blocking: interests can be edited later from the profile.
+      }
+    }
+    await finishOnboarding();
   };
 
   return {
@@ -69,7 +93,13 @@ export function useOnboarding(open: boolean, onComplete: () => void) {
     availableTags,
     isLoadingTags,
     selectedTagIds,
-    toggleTag: (id: string) => setSelectedTagIds((prev) => toggleId(prev, id)),
+    toggleTag: (id: string) => {
+      if (!selectedTagIds.includes(id) && selectedTagIds.length >= ONBOARDING_MAX_SELECTED_TAGS) {
+        toast.error(`You can pick up to ${ONBOARDING_MAX_SELECTED_TAGS} interests.`);
+        return;
+      }
+      setSelectedTagIds((prev) => toggleId(prev, id));
+    },
     bio,
     setBio,
     links,
@@ -78,8 +108,8 @@ export function useOnboarding(open: boolean, onComplete: () => void) {
     avatarPreview,
     handleAvatarChange,
     isSubmitting,
-    goToProfile: () => setStep("profile"),
-    skip: () => void finishOnboarding(),
+    goToProfile: () => void goToProfile(),
+    skip: () => void (step === "tags" ? skipFromTags() : finishOnboarding()),
     submitProfile: () =>
       void finishOnboarding(buildOnboardingProfileFields(bio, links, avatarFile)),
   };

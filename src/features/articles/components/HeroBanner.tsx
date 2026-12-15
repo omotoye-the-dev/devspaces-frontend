@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import heroPlaceholder from "@/assets/placeholder.avif";
 
 export function HeroBanner(): JSX.Element {
   return (
@@ -8,8 +9,9 @@ export function HeroBanner(): JSX.Element {
         alt="Where developers learn in public"
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         onError={(e) => {
-          (e.target as HTMLImageElement).src =
-            "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop";
+          const img = e.currentTarget;
+          img.onerror = null; // avoid a loop if the fallback itself fails
+          img.src = heroPlaceholder;
         }}
       />
       <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10 md:px-12 bg-black/30">

@@ -48,7 +48,12 @@ export function OnboardingTagsStep({ state }: { state: OnboardingState }): JSX.E
         <Button variant="ghost" onClick={state.skip} disabled={isSubmitting}>
           Skip for now
         </Button>
-        <Button variant="primary" onClick={state.goToProfile} disabled={isSubmitting}>
+        <Button
+          variant="primary"
+          onClick={state.goToProfile}
+          isLoading={isSubmitting}
+          disabled={isSubmitting}
+        >
           Continue
         </Button>
       </div>

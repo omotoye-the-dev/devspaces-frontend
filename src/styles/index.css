@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   /* color system */
@@ -63,6 +64,13 @@
   --color-category-cloud: #ff9900;
 }
 
+/* Code inside a code block takes the block's colours, not the inline-code pill styles. */
+.prose pre code {
+  color: inherit;
+  background-color: transparent;
+  padding: 0;
+}
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -91,31 +99,27 @@
   }
 }
 
+/* Always-visible, small, faded scrollbar. Don't set scrollbar-width/color on the
+   WebKit path: Chrome then ignores ::-webkit-scrollbar and uses its own, thicker bar. */
 @utility hover-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-
   &::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+    width: 3px;
+    height: 3px;
   }
   &::-webkit-scrollbar-track {
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: transparent;
+    background: var(--color-scrollbar-thumb);
     border-radius: 9999px;
   }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-thumb-hover);
+  }
 
-  &:hover {
+  /* Firefox has no ::-webkit-scrollbar */
+  @supports not selector(::-webkit-scrollbar) {
     scrollbar-width: thin;
     scrollbar-color: var(--color-scrollbar-thumb) transparent;
-
-    &::-webkit-scrollbar-thumb {
-      background: var(--color-scrollbar-thumb);
-    }
-    &::-webkit-scrollbar-thumb:hover {
-      background: var(--color-scrollbar-thumb-hover);
-    }
   }
 }
