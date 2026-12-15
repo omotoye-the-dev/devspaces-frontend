@@ -4,7 +4,6 @@ import { Button } from "@/shared/ui";
 
 import type { UseDiscussionsPageResult } from "@/features/discussions/hooks/useDiscussionsPage";
 
-/** Title, subtitle and Ask Question button. */
 export function DiscussionsHeader({ page }: { page: UseDiscussionsPageResult }): JSX.Element {
   const { setIsCreateModalOpen } = page;
 

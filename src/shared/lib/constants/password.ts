@@ -1,8 +1,4 @@
-export interface PasswordRequirement {
-  id: string;
-  label: string;
-  test: (value: string) => boolean;
-}
+import type { PasswordRequirement } from "@/shared/types/password.types";
 
 export const defaultPasswordRequirements: PasswordRequirement[] = [
   {

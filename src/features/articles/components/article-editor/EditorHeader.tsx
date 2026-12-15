@@ -36,31 +36,6 @@ export function EditorHeader({
       </div>
 
       <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
-        {/* <div
-              className={`hidden md:flex items-center gap-1.5 text-xs font-medium mr-2 px-2.5 py-1 rounded-full border ${
-                statusValue === "published"
-                  ? "text-blue-600 bg-blue-50 border-blue-100"
-                  : "text-emerald-600 bg-emerald-50 border-emerald-100"
-              }`}
-            >
-               <span
-                className={`w-4 h-4 rounded-full text-white flex items-center justify-center text-[10px] ${
-                  statusValue === "published" ? "bg-blue-500" : "bg-emerald-500"
-                }`}
-              >
-                <HiOutlineCheck className="w-3 h-3 stroke-3" />
-              </span> 
-            </div> */}
-
-        {/* <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              className="bg-white border-border hover:bg-slate-50 text-text/80 font-medium"
-            >
-              Preview
-            </Button> */}
-
         {statusValue !== "draft" && (
           <Button
             type="button"
@@ -81,7 +56,6 @@ export function EditorHeader({
             size="sm"
             isLoading={statusValue === "draft" ? isSaving : isPublishing}
             onClick={statusValue === "draft" ? onSaveDraft : onPublish}
-            // rightIcon={<HiOutlineChevronDown className="w-3.5 h-3.5 ml-0.5" />}
             className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium"
           >
             {statusValue === "draft" ? "Save Draft" : "Publish"}

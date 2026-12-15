@@ -2,15 +2,11 @@ import type { FormEvent, JSX } from "react";
 import { Avatar, Button } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils/cn";
 import type { AuthUser } from "@/features/auth/types/auth.types";
-import {
-  extractLeadingMention,
-  formatCommentTimeAgo,
-  type DisplayComment,
-} from "@/features/articles/utils/commentTree";
+import { extractLeadingMention, formatCommentTimeAgo } from "@/features/articles/utils/commentTree";
 import { AiFillLike, AiOutlineLike } from "react-icons/ai";
 import { HiOutlineTrash } from "react-icons/hi2";
+import type { DisplayComment } from "@/features/articles/types/comment.types";
 
-/** One comment plus its reply form and (recursively) its open replies. */
 export interface CommentItemProps {
   comment: DisplayComment;
   depth: number;
@@ -83,9 +79,7 @@ export function CommentItem({
         marginLeft: indentation > 0 ? `${indentation}px` : undefined,
       }}
     >
-      {/* COMMENT */}
       <div className="flex gap-3">
-        {/* Avatar */}
         <Avatar
           src={displayAvatar}
           name={displayName}
@@ -94,9 +88,7 @@ export function CommentItem({
           className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
         />
 
-        {/* Content */}
         <div className="min-w-0 flex-1">
-          {/* User information */}
           <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <p className="wrap-break-word text-[10px] font-semibold text-gray-900 sm:text-xs">
               {displayName}
@@ -113,21 +105,17 @@ export function CommentItem({
             </span>
           </div>
 
-          {/* Replied-to indicator */}
           {repliedToUsername && (
             <p className="mb-1 text-[9px] text-gray-400 sm:text-[10px]">
               Replied to <span className="font-semibold text-gray-600">@{repliedToUsername}</span>
             </p>
           )}
 
-          {/* Message */}
           <p className="mb-2.5 wrap-break-words text-[10px] leading-relaxed text-gray-700 sm:text-xs">
             {displayMessage}
           </p>
 
-          {/* Actions */}
           <div className="flex items-center gap-3 sm:gap-4">
-            {/* Like */}
             <button
               type="button"
               disabled={comment.isLiking}
@@ -157,7 +145,6 @@ export function CommentItem({
               </span>
             </button>
 
-            {/* Reply */}
             <button
               type="button"
               onClick={() => onReplyClick(comment)}
@@ -166,7 +153,6 @@ export function CommentItem({
               Reply
             </button>
 
-            {/* Delete (own comments only) */}
             {isOwnComment && (
               <button
                 type="button"
@@ -180,7 +166,6 @@ export function CommentItem({
             )}
           </div>
 
-          {/* View/Hide Replies Toggle */}
           {effectiveRepliesCount > 0 && (
             <button
               type="button"
@@ -199,7 +184,6 @@ export function CommentItem({
             </button>
           )}
 
-          {/* REPLY INPUT */}
           {replyingTo === comment.id && (
             <form
               onSubmit={(event) => onSubmitReply(event, comment.id)}
@@ -248,7 +232,6 @@ export function CommentItem({
         </div>
       </div>
 
-      {/* NESTED REPLIES */}
       {comment.isRepliesOpen && comment.replies && comment.replies.length > 0 && (
         <div className="space-y-4 border-l border-gray-200 pl-3 sm:pl-4">
           {comment.replies.map((reply) => (

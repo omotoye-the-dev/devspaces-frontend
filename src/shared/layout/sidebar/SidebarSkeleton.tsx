@@ -14,7 +14,6 @@ export function SidebarSkeleton({ className }: { className?: string }): JSX.Elem
       >
         <div className="flex flex-col min-h-full justify-between space-y-4">
           <div className="space-y-4">
-            {/* Main Nav Items Skeleton */}
             <div className="space-y-2">
               {Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className="flex items-center gap-3 px-3 py-1.5">
@@ -26,7 +25,6 @@ export function SidebarSkeleton({ className }: { className?: string }): JSX.Elem
 
             <div className="my-2 border-t border-border" />
 
-            {/* Community Section Skeleton */}
             <div className="space-y-2">
               <Skeleton variant="text" width={70} height={12} className="px-3 mb-1" />
               {Array.from({ length: 4 }).map((_, i) => (
@@ -38,27 +36,12 @@ export function SidebarSkeleton({ className }: { className?: string }): JSX.Elem
             </div>
           </div>
 
-          {/* <div className="my-2 border-t border-border" /> */}
-
-          {/* Topics Section Skeleton */}
-          {/* <div className="space-y-2 flex-1">
-            <Skeleton variant="text" width={55} height={12} className="px-3 mb-1" />
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center gap-3 px-3 py-1">
-                <Skeleton variant="circular" width={14} height={14} />
-                <Skeleton variant="text" width={`${50 + (i % 4) * 10}%`} height={14} />
-              </div>
-            ))}
-          </div> */}
-
-          {/* Footer Skeleton */}
           <div className="pt-3 border-t border-border">
             <Skeleton variant="rounded" height={36} className="w-full rounded-md" />
           </div>
         </div>
       </aside>
 
-      {/* Mobile Bottom Navigation Skeleton */}
       <nav
         aria-label="Loading Mobile Navigation"
         className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-border flex items-center justify-around py-2 px-3 md:hidden font-inter shadow-md"

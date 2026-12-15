@@ -1,13 +1,10 @@
-import axios, { type InternalAxiosRequestConfig } from "axios";
+import axios from "axios";
 import { API_BASE_URL } from "./endpoints";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
 import { useAuthStore } from "@/store";
 import { toast } from "@/shared/hooks/useToast";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
-
-interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
-  _retry?: boolean;
-}
+import type { CustomAxiosRequestConfig } from "@/shared/types/api.types";
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -16,7 +13,6 @@ export const apiClient = axios.create({
   },
 });
 
-// Request interceptor to attach JWT token if present
 apiClient.interceptors.request.use((config) => {
   const token = storage.get(STORAGE_KEYS.token);
   if (token && config.headers) {
@@ -42,7 +38,6 @@ const processQueue = (error: unknown, token: string | null = null) => {
   failedQueue = [];
 };
 
-// Response interceptor to handle session expiration (401), refresh token, and error formatting
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: unknown) => {
@@ -52,7 +47,6 @@ apiClient.interceptors.response.use(
 
     const originalRequest = error.config as CustomAxiosRequestConfig | undefined;
 
-    // Check if error is 401 Unauthorized and request has not already been retried
     if (error.response.status === 401 && originalRequest && !originalRequest._retry) {
       // Guests have no session to expire: let the caller handle the 401 instead of
       // showing "Session expired" and bouncing them to the sign-in page.
@@ -62,7 +56,6 @@ apiClient.interceptors.response.use(
 
       const refreshToken = storage.get(STORAGE_KEYS.refreshToken);
 
-      // If no refresh token exists, perform full logout
       if (!refreshToken) {
         useAuthStore.getState().logout();
         toast.error("Session expired. Please sign in again.");
@@ -72,7 +65,6 @@ apiClient.interceptors.response.use(
         return Promise.reject(error);
       }
 
-      // If a refresh is already in progress, queue this request
       if (isRefreshing) {
         return new Promise<string>((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -103,22 +95,17 @@ apiClient.interceptors.response.use(
           throw new Error("No access token received from refresh endpoint");
         }
 
-        // Update tokens in the auth store (persisted via @/shared/lib/storage)
         useAuthStore.getState().setTokens(newAccessToken, newRefreshToken);
 
-        // Update default header and original request header
         apiClient.defaults.headers.common.Authorization = `Bearer ${newAccessToken}`;
         if (originalRequest.headers) {
           originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
         }
 
-        // Replay all waiting queued requests with the new token
         processQueue(null, newAccessToken);
 
-        // Retry the original failed request
         return apiClient(originalRequest);
       } catch (refreshError: unknown) {
-        // If refresh token fails (expired/revoked), log the user out
         processQueue(refreshError, null);
         useAuthStore.getState().logout();
         toast.error("Session expired. Please sign in again.");

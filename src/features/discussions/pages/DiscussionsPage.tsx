@@ -36,10 +36,8 @@ export default function DiscussionsPage(): JSX.Element {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-12 font-inter">
-      {/* Page Header */}
       <DiscussionsHeader page={page} />
 
-      {/* Filter and Search Bar */}
       <DiscussionFilterBar
         activeSort={activeSort}
         onSortChange={setActiveSort}
@@ -50,16 +48,12 @@ export default function DiscussionsPage(): JSX.Element {
         availableTags={availableTags}
       />
 
-      {/* Main Grid: Discussions List & Sidebar */}
       <div className="flex flex-col lg:flex-row items-start gap-6">
-        {/* Left / Center: Discussions Sequence */}
         <DiscussionsList page={page} />
 
-        {/* Right Sidebar: Helpful Guidelines & Info */}
         <DiscussionsSidebar page={page} />
       </div>
 
-      {/* Discussion Detail Modal */}
       <DiscussionDetailModal
         discussion={selectedDiscussion}
         open={Boolean(selectedDiscussion)}
@@ -75,7 +69,6 @@ export default function DiscussionsPage(): JSX.Element {
         isOwner={Boolean(selectedDiscussion) && selectedDiscussion?.author.id === currentUserId}
       />
 
-      {/* Create Discussion Modal */}
       <CreateDiscussionModal
         open={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}

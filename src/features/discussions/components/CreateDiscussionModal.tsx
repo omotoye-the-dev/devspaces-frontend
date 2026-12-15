@@ -3,6 +3,7 @@ import { HiPlus } from "react-icons/hi2";
 import { Modal, Input, Textarea, Button, Tag } from "@/shared/ui";
 import { toast } from "@/shared/hooks/useToast";
 import { useTags } from "@/features/articles/api/tagQueries";
+import { SUGGESTED_TAGS_LIMIT } from "@/features/discussions/constants/discussion.constants";
 
 export interface CreateDiscussionModalProps {
   open: boolean;
@@ -114,7 +115,6 @@ export function CreateDiscussionModal({
       description="Start a community discussion by asking a clear and specific question."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Title */}
         <Input
           label="Question Title"
           placeholder="e.g. How do you handle optimistic UI updates with React Query?"
@@ -128,11 +128,9 @@ export function CreateDiscussionModal({
           autoFocus
         />
 
-        {/* Tags Selection */}
         <div className="space-y-2">
           <label className="text-xs font-medium text-text block">Tags (up to 4)</label>
 
-          {/* Active Tags */}
           {tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pb-1">
               {tags.map((tag) => (
@@ -143,7 +141,6 @@ export function CreateDiscussionModal({
             </div>
           )}
 
-          {/* Tag input */}
           <div className="flex items-center gap-2">
             <Input
               placeholder="Type a tag and press Enter..."
@@ -166,14 +163,13 @@ export function CreateDiscussionModal({
 
           {errors.tags && <p className="text-xs text-red-500 font-medium">{errors.tags}</p>}
 
-          {/* Suggested tags */}
           {tags.length < 4 && suggestedTags.some((t) => !tags.includes(t)) && (
             <div className="pt-1">
               <span className="text-[11px] text-text/50 block mb-1">Suggested topics:</span>
               <div className="flex flex-wrap items-center gap-1">
                 {suggestedTags
                   .filter((t) => !tags.includes(t))
-                  .slice(0, 8)
+                  .slice(0, SUGGESTED_TAGS_LIMIT)
                   .map((suggested) => (
                     <button
                       key={suggested}
@@ -189,7 +185,6 @@ export function CreateDiscussionModal({
           )}
         </div>
 
-        {/* Content / Question Details */}
         <Textarea
           label="Question Details & Context"
           placeholder="Describe your situation, what you've tried, code snippets or error messages, and what outcome you're looking for..."
@@ -201,7 +196,6 @@ export function CreateDiscussionModal({
           rows={5}
         />
 
-        {/* Form Actions */}
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-border">
           <Button
             type="button"

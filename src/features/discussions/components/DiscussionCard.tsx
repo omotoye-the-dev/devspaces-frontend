@@ -15,11 +15,7 @@ import { formatTimeAgo } from "@/shared/lib/utils/date";
 import { toast } from "@/shared/hooks/useToast";
 import { confirmDialog } from "@/shared/hooks/useConfirmDialog";
 import type { Discussion } from "@/features/discussions/types/discussions.types";
-
-function formatCount(value: number): string {
-  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-  return String(value);
-}
+import { formatCompactCount } from "@/shared/lib/utils/number";
 
 export interface DiscussionCardProps {
   discussion: Discussion;
@@ -96,7 +92,6 @@ export function DiscussionCard({
         className,
       )}
     >
-      {/* Left side: discussion like column */}
       <div
         className="w-12 sm:w-14 bg-background/50 border-r border-border/70 flex flex-col items-center py-3 shrink-0 select-none gap-0.5"
         onClick={(e) => e.stopPropagation()}
@@ -127,14 +122,12 @@ export function DiscussionCard({
             discussion.isLiked ? "text-rose-500" : "text-text/70",
           )}
         >
-          {formatCount(discussion.likeCount ?? discussion.upvotes)}
+          {formatCompactCount(discussion.likeCount ?? discussion.upvotes)}
         </span>
       </div>
 
-      {/* Right side: Discussion details */}
       <div className="flex-1 p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-2.5">
         <div>
-          {/* Metadata Row */}
           <div className="flex items-center flex-wrap gap-2 text-xs text-text/50 mb-1.5">
             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
               <Avatar
@@ -161,17 +154,14 @@ export function DiscussionCard({
             )}
           </div>
 
-          {/* Question Title */}
           <h2 className="text-base sm:text-lg font-bold text-text group-hover:text-primary transition-colors leading-snug tracking-tight">
             {discussion.title}
           </h2>
 
-          {/* Question Preview Excerpt */}
           <p className="text-sm text-text/65 line-clamp-2 mt-1.5 leading-relaxed">
             {discussion.content}
           </p>
 
-          {/* Tags */}
           {discussion.tags.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 mt-3">
               {discussion.tags.map((tag) => (
@@ -190,7 +180,6 @@ export function DiscussionCard({
           )}
         </div>
 
-        {/* Footer Actions */}
         <div className="flex items-center justify-between pt-2 border-t border-border/50 text-xs text-text/60">
           <div className="flex items-center gap-1">
             <button

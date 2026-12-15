@@ -1,11 +1,5 @@
-import type { ReactNode } from "react";
 import { FiGrid, FiBookOpen, FiVideo, FiCode, FiTool, FiFileText, FiAward } from "react-icons/fi";
-
-export interface ResourceCategory {
-  id: string;
-  label: string;
-  icon: ReactNode;
-}
+import type { ResourceCategory } from "@/features/resources/types/resources.types";
 
 export const RESOURCE_CATEGORIES: ResourceCategory[] = [
   { id: "all", label: "All", icon: <FiGrid className="w-4 h-4" /> },

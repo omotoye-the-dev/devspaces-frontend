@@ -37,7 +37,6 @@ interface ProfileHeaderProps {
   resourcesCount: number;
 }
 
-/** Banner, avatar, bio, social links, actions and the 2x2 stats grid. */
 export function ProfileHeader({
   avatarUrl,
   displayName,
@@ -61,14 +60,11 @@ export function ProfileHeader({
 }: ProfileHeaderProps): JSX.Element {
   return (
     <section className="relative bg-white border border-border/70 rounded-2xl md:rounded-3xl shadow-xs overflow-hidden">
-      {/* Soft atmospheric gradient banner */}
       <div className="h-28 sm:h-32 bg-linear-to-r from-blue-100/60 via-purple-100/40 to-indigo-100/30" />
 
       <div className="px-6 pb-6 sm:px-8 sm:pb-8 -mt-14 sm:-mt-16">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          {/* Left: Avatar + Details */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 flex-1 min-w-0">
-            {/* Shared Avatar Component with 2xl size & status dot */}
             <Avatar
               src={avatarUrl}
               alt={displayName}
@@ -79,7 +75,6 @@ export function ProfileHeader({
               className="ring-4 ring-white shadow-md shrink-0"
             />
 
-            {/* User Identity & Info */}
             <div className="space-y-2 flex-1 min-w-0">
               <div>
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -96,7 +91,6 @@ export function ProfileHeader({
                 <p className="text-xs sm:text-sm text-text/80 leading-relaxed max-w-2xl">{bio}</p>
               )}
 
-              {/* Social & Meta Links */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-text/60 pt-0.5">
                 {location && (
                   <span className="flex items-center gap-1">
@@ -150,7 +144,7 @@ export function ProfileHeader({
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[#1DA1F2] hover:underline font-medium"
+                      className="flex items-center gap-1 text-brand-twitter hover:underline font-medium"
                     >
                       <FiTwitter className="w-3.5 h-3.5 shrink-0" />
                       <span>{twitter}</span>
@@ -167,7 +161,7 @@ export function ProfileHeader({
                       href={linkedInUrl.startsWith("http") ? linkedInUrl : `https://${linkedInUrl}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[#0A66C2] hover:underline font-medium"
+                      className="flex items-center gap-1 text-brand-linkedin hover:underline font-medium"
                     >
                       <FiLinkedin className="w-3.5 h-3.5 shrink-0" />
                       <span>LinkedIn</span>
@@ -176,7 +170,6 @@ export function ProfileHeader({
                 )}
               </div>
 
-              {/* Action Buttons using shared Button component */}
               <div className="flex items-center gap-2.5 pt-2">
                 {!isOwnProfile && (
                   <Button
@@ -235,10 +228,8 @@ export function ProfileHeader({
             </div>
           </div>
 
-          {/* Right: 2x2 Stats Grid */}
           <div className="lg:pl-8 lg:border-border/60 shrink-0 w-full sm:w-auto">
             <div className="grid grid-cols-2 divide-x divide-y shadow-2xl divide-border/60  rounded-2xl bg-white/80 overflow-hidden text-center min-w-60 sm:min-w-67.5">
-              {/* Followers */}
               <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1">
                 <FiUsers className="w-4.5 h-4.5 text-text/40" />
                 <span className="text-xl sm:text-2xl font-bold text-text tracking-tight">
@@ -247,7 +238,6 @@ export function ProfileHeader({
                 <span className="text-[11px] font-medium text-text/50">Followers</span>
               </div>
 
-              {/* Following */}
               <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1">
                 <FiUserPlus className="w-4.5 h-4.5 text-text/40" />
                 <span className="text-xl sm:text-2xl font-bold text-text tracking-tight">
@@ -256,7 +246,6 @@ export function ProfileHeader({
                 <span className="text-[11px] font-medium text-text/50">Following</span>
               </div>
 
-              {/* Articles */}
               <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1">
                 <FiFileText className="w-4.5 h-4.5 text-text/40" />
                 <span className="text-xl sm:text-2xl font-bold text-text tracking-tight">
@@ -265,7 +254,6 @@ export function ProfileHeader({
                 <span className="text-[11px] font-medium text-text/50">Articles</span>
               </div>
 
-              {/* Resources */}
               <div className="p-3.5 sm:p-4 flex flex-col items-center justify-center gap-1">
                 <FiBookOpen className="w-4.5 h-4.5 text-text/40" />
                 <span className="text-xl sm:text-2xl font-bold text-text tracking-tight">

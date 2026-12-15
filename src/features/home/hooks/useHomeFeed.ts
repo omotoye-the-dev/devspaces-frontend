@@ -11,8 +11,10 @@ import {
 import { useAuthStore } from "@/store";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
 import { mapApiArticleToFeedItem } from "@/features/home/utils/feedMappers";
-import { PAGE_SIZE } from "@/features/home/constants";
-import type { ArticleFeedItem } from "@/features/home/types";
+import { PAGE_SIZE } from "@/features/home/constants/home.constants";
+import type { ArticleFeedItem } from "@/features/home/types/home.types";
+import { toggleLiked, toggleSaved, updateById } from "@/features/home/utils/feedToggles";
+import { toast } from "@/shared/hooks/useToast";
 
 /** Paged article feed for the For You / Following / Latest tabs, with like and save. */
 export function useHomeFeed() {
@@ -74,25 +76,23 @@ export function useHomeFeed() {
 
   const handleLike = async (id: string): Promise<void> => {
     if (!requireAuth("like this article")) return;
-    setArticles((prev) =>
-      prev.map((a) =>
-        a.id === id ? { ...a, liked: !a.liked, likes: a.liked ? a.likes - 1 : a.likes + 1 } : a,
-      ),
-    );
+    setArticles((prev) => updateById(prev, id, toggleLiked));
     try {
       await likeArticle(id);
     } catch {
-      // errors
+      setArticles((prev) => updateById(prev, id, toggleLiked));
+      toast.error("Unable to like this article.");
     }
   };
 
   const handleSave = async (id: string): Promise<void> => {
     if (!requireAuth("save this article")) return;
-    setArticles((prev) => prev.map((a) => (a.id === id ? { ...a, saved: !a.saved } : a)));
+    setArticles((prev) => updateById(prev, id, toggleSaved));
     try {
       await saveArticle(id);
     } catch {
-      // errors
+      setArticles((prev) => updateById(prev, id, toggleSaved));
+      toast.error("Unable to save this article.");
     }
   };
 

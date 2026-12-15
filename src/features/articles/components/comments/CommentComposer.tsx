@@ -42,7 +42,6 @@ export function CommentComposer({
             />
           </div>
 
-          {/* Actions */}
           <div className="flex justify-end gap-1.5 sm:gap-2">
             <button
               type="button"

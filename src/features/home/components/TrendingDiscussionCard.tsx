@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { useNavigate } from "react-router-dom";
 import { Avatar, Tag } from "@/shared/ui";
-import type { TrendingDiscussionItem } from "@/features/home/types";
+import type { TrendingDiscussionItem } from "@/features/home/types/home.types";
 import { HiOutlineHeart, HiOutlineChatBubbleOvalLeft, HiHeart } from "react-icons/hi2";
 import { LuMessageSquare } from "react-icons/lu";
 

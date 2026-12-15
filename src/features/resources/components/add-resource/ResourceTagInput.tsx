@@ -1,17 +1,11 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type JSX,
-  type KeyboardEvent,
-} from "react";
-import type { Tag } from "@/features/articles/api/tagApi";
+import { useMemo, useRef, useState, type ChangeEvent, type JSX, type KeyboardEvent } from "react";
 import { toast } from "@/shared/hooks/useToast";
 import { cn } from "@/shared/lib/utils/cn";
-import { MAX_TAGS } from "./addResource.config";
+import { MAX_TAGS } from "../../constants/addResource.constants";
 import { FiX, FiHash, FiLock } from "react-icons/fi";
+import type { Tag } from "@/features/articles/types/tag.types";
+import { TAG_SUGGESTION_LIMIT } from "@/features/resources/constants/resource.constants";
+import { useClickOutside } from "@/shared/hooks/useClickOutside";
 
 interface ResourceTagInputProps {
   tags: string[];
@@ -29,18 +23,7 @@ export function ResourceTagInput({
   const [isTagDropdownOpen, setIsTagDropdownOpen] = useState<boolean>(false);
   const [highlightedTagIndex, setHighlightedTagIndex] = useState<number>(-1);
 
-  // Close tag suggestions on click outside
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent): void {
-      if (tagContainerRef.current && !tagContainerRef.current.contains(e.target as Node)) {
-        setIsTagDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+  useClickOutside(tagContainerRef, true, () => setIsTagDropdownOpen(false));
 
   const isTagLimitReached = tags.length >= MAX_TAGS;
 
@@ -49,8 +32,10 @@ export function ResourceTagInput({
     const unselected = availableTags.filter(
       (t) => !tags.some((selected) => selected.toLowerCase() === t.name.toLowerCase()),
     );
-    if (!q) return unselected.slice(0, 6);
-    return unselected.filter((t) => t.name.toLowerCase().includes(q)).slice(0, 6);
+    if (!q) return unselected.slice(0, TAG_SUGGESTION_LIMIT);
+    return unselected
+      .filter((t) => t.name.toLowerCase().includes(q))
+      .slice(0, TAG_SUGGESTION_LIMIT);
   }, [tagInput, availableTags, tags]);
 
   const handleAddTag = (tagNameToAdd?: string): void => {
@@ -163,7 +148,6 @@ export function ResourceTagInput({
         </span>
       </div>
 
-      {/* Suggestions Dropdown */}
       {!isTagLimitReached && isTagDropdownOpen && tagSuggestions.length > 0 && (
         <ul
           role="listbox"
@@ -204,7 +188,6 @@ export function ResourceTagInput({
         </ul>
       )}
 
-      {/* Selected Tag Chips (ArticleEditor style) */}
       {tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 pt-0.5">
           {tags.map((t) => (

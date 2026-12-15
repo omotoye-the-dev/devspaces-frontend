@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useAuthStore } from "@/store";
-import { getUserProfile, type UserProfile } from "@/features/profile/api/user.api";
+import { getUserProfile } from "@/features/profile/api/user.api";
 import { getArticles, getMyPosts, type Article } from "@/features/articles/api/articleApi";
 import { getResources } from "@/features/resources/api/resources.api";
 import type { ResourceListItem } from "@/features/resources/types/resources.types";
+import type { UserProfile } from "@/features/profile/types/profile.types";
+import { PROFILE_RESOURCES_PAGE_SIZE } from "@/features/profile/constants/profile.constants";
 
 /**
  * Loads a profile plus that user's articles and resources.
@@ -41,7 +43,6 @@ export function useProfileData(id: string | undefined, isOwnProfile: boolean) {
               : false;
         setIsFollowing(isFollowedInitial);
 
-        // Determine if this is the logged-in user's own profile
         const myId = currentUser?.id || (profileRes.id as string | undefined);
         const myUsername = (
           currentUser?.username ||
@@ -61,7 +62,6 @@ export function useProfileData(id: string | undefined, isOwnProfile: boolean) {
         let userArticles: Article[] = [];
         let userResources: ResourceListItem[] = [];
 
-        // ── 1. Fetch Articles ───────────────────────────────────────────
         if (isViewingSelf) {
           try {
             const myPosts = await getMyPosts();
@@ -119,24 +119,22 @@ export function useProfileData(id: string | undefined, isOwnProfile: boolean) {
           }
         }
 
-        // ── 2. Fetch Resources ──────────────────────────────────────────
         try {
           const targetResId = isViewingSelf ? myId : (profileRes.id as string | undefined) || id;
           const targetResUsername = isViewingSelf
             ? myUsername
             : ((profileRes.userName || profileRes.username) as string | undefined)?.toLowerCase();
 
-          // Try querying getResources with uploaderId filter
           const resQuery = await getResources({
             uploaderId: targetResId,
-            pageSize: 50,
+            pageSize: PROFILE_RESOURCES_PAGE_SIZE,
           });
 
           if (Array.isArray(resQuery.data) && resQuery.data.length > 0) {
             userResources = resQuery.data;
           } else {
             // Fall back to querying feed and filtering by uploader
-            const allRes = await getResources({ pageSize: 50 });
+            const allRes = await getResources({ pageSize: PROFILE_RESOURCES_PAGE_SIZE });
             if (Array.isArray(allRes.data)) {
               userResources = allRes.data.filter((r) => {
                 const uploaderId = r.uploader?.userId;

@@ -8,7 +8,6 @@ import { ResourceLiveSync } from "@/features/resources/components/ResourceLiveSy
 
 import type { UseResourcesListResult } from "@/features/resources/hooks/useResourcesList";
 
-/** Skeletons, empty state or the resource grid with load-more. */
 export function ResourcesFeed({ list }: { list: UseResourcesListResult }): JSX.Element {
   const {
     selectedCategory,
@@ -34,7 +33,6 @@ export function ResourcesFeed({ list }: { list: UseResourcesListResult }): JSX.E
     <>
       <div className="mt-4">
         {isLoading ? (
-          /* Skeleton Loading Grid */
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
@@ -64,7 +62,6 @@ export function ResourcesFeed({ list }: { list: UseResourcesListResult }): JSX.E
             ))}
           </div>
         ) : error ? (
-          /* Error state */
           <div className="py-12 text-center bg-white border border-border rounded-2xl p-8 space-y-3">
             <p className="text-rose-600 font-semibold text-sm">{error}</p>
             <Button
@@ -78,7 +75,6 @@ export function ResourcesFeed({ list }: { list: UseResourcesListResult }): JSX.E
             </Button>
           </div>
         ) : resources.length > 0 ? (
-          /* Resource Cards Grid */
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {sortedResources.map((item) => (
@@ -95,7 +91,6 @@ export function ResourcesFeed({ list }: { list: UseResourcesListResult }): JSX.E
               ))}
             </div>
 
-            {/* Pagination Controls */}
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 pt-6 pb-4">
                 <Button
@@ -127,7 +122,6 @@ export function ResourcesFeed({ list }: { list: UseResourcesListResult }): JSX.E
             )}
           </div>
         ) : (
-          /* Empty State */
           <div className="mt-8 sm:mt-12">
             <EmptyState
               size="lg"

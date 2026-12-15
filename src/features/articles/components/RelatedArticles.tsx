@@ -6,6 +6,7 @@ import { getArticles, type Article } from "@/features/articles/api/articleApi";
 import articlePlaceholder from "@/assets/images/article-placeholder.jpg";
 import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/shared/lib/queryKeys";
+import { RELATED_ARTICLES_LIMIT } from "@/features/articles/constants/article.constants";
 
 interface RelatedArticlesProps {
   currentArticleId: string;
@@ -28,7 +29,7 @@ export function RelatedArticles({ currentArticleId }: RelatedArticlesProps): JSX
     () =>
       (latest ?? [])
         .filter((article) => article.id !== currentArticleId && article.status === "published")
-        .slice(0, 3),
+        .slice(0, RELATED_ARTICLES_LIMIT),
     [latest, currentArticleId],
   );
 
@@ -55,7 +56,6 @@ export function RelatedArticles({ currentArticleId }: RelatedArticlesProps): JSX
               to={`/articles/${article.id}`}
               className="group block space-y-2 hover:opacity-80 transition-opacity"
             >
-              {/* Cover image */}
               <div className="relative overflow-hidden rounded-lg h-24 bg-gray-100">
                 <img
                   src={article.coverImage || articlePlaceholder}
@@ -68,12 +68,10 @@ export function RelatedArticles({ currentArticleId }: RelatedArticlesProps): JSX
                 />
               </div>
 
-              {/* Title */}
               <h4 className="text-sm font-semibold text-gray-900 line-clamp-2 group-hover:text-blue-600 transition-colors">
                 {article.title}
               </h4>
 
-              {/* Tags */}
               {article.tagNames && article.tagNames.length > 0 && (
                 <div className="flex flex-wrap gap-1">
                   {article.tagNames.slice(0, 2).map((tag) => (
@@ -87,7 +85,6 @@ export function RelatedArticles({ currentArticleId }: RelatedArticlesProps): JSX
                 </div>
               )}
 
-              {/* Meta */}
               <p className="text-xs text-gray-400">
                 {new Date(article.createdAt).toLocaleDateString("en-US", {
                   month: "short",
@@ -97,7 +94,6 @@ export function RelatedArticles({ currentArticleId }: RelatedArticlesProps): JSX
             </Link>
           ))}
 
-          {/* View all articles link */}
           <Link
             to="/articles"
             className="block text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline text-center py-2"

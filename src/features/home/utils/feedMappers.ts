@@ -6,9 +6,13 @@ import type {
   TrendingPostItem,
   TrendingDiscussionItem,
   TrendingResourceItem,
-} from "@/features/home/types";
-
-/* Map API models to the home-feed view models. */
+} from "@/features/home/types/home.types";
+import {
+  FEED_ARTICLE_DESCRIPTION_LENGTH,
+  TRENDING_POST_EXCERPT_LENGTH,
+  TRENDING_DISCUSSION_PREVIEW_LENGTH,
+  TRENDING_RESOURCE_DESCRIPTION_LENGTH,
+} from "@/features/home/constants/home.constants";
 
 export function mapApiArticleToFeedItem(art: Article): ArticleFeedItem {
   const authorName =
@@ -39,7 +43,7 @@ export function mapApiArticleToFeedItem(art: Article): ArticleFeedItem {
     },
     date: formattedDate,
     title: art.title || "Untitled Article",
-    description: art.excerpt || art.content?.slice(0, 140) || "",
+    description: art.excerpt || art.content?.slice(0, FEED_ARTICLE_DESCRIPTION_LENGTH) || "",
     tags: tagsList,
     likes: art.likeCount ?? art.likes ?? 0,
     comments: art.commentCount ?? art.comments ?? 0,
@@ -55,7 +59,7 @@ export function mapTrendingPost(art: Article): TrendingPostItem {
     kind: "post",
     id: art.id,
     title: art.title || "Untitled",
-    excerpt: art.excerpt || art.content?.slice(0, 160) || "",
+    excerpt: art.excerpt || art.content?.slice(0, TRENDING_POST_EXCERPT_LENGTH) || "",
     coverImage: art.coverImageUrl || art.coverImage || undefined,
     authorName: art.author?.name || art.author?.userName || art.authorName || "DevSpace Author",
     authorAvatar: art.author?.avatarUrl || undefined,
@@ -76,7 +80,7 @@ export function mapTrendingDiscussion(d: Discussion): TrendingDiscussionItem {
     kind: "discussion",
     id: d.id,
     title: d.title,
-    content: d.content?.slice(0, 200) || "",
+    content: d.content?.slice(0, TRENDING_DISCUSSION_PREVIEW_LENGTH) || "",
     authorName: d.author?.name || d.author?.username || "DevSpace",
     authorAvatar: d.author?.avatarUrl || undefined,
     date: d.createdAt
@@ -94,7 +98,7 @@ export function mapTrendingResource(r: ResourceListItem): TrendingResourceItem {
     kind: "resource",
     id: r.id,
     title: r.title,
-    description: r.description?.slice(0, 160) || "",
+    description: r.description?.slice(0, TRENDING_RESOURCE_DESCRIPTION_LENGTH) || "",
     category: r.category || "General",
     logoUrl: r.logoUrl || undefined,
     uploaderName: r.uploader?.name || r.uploader?.username || "DevSpace",

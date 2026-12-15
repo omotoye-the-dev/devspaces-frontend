@@ -17,7 +17,6 @@ interface MobileActionBarProps {
   onShare: () => void;
 }
 
-/** Inline action buttons shown below the article on small screens. */
 export function MobileActionBar({
   isLiked,
   likeCount,
@@ -33,7 +32,6 @@ export function MobileActionBar({
 }: MobileActionBarProps): JSX.Element {
   return (
     <div className="mt-8 flex items-center gap-2 overflow-x-auto border-t border-gray-200 py-4 lg:hidden">
-      {/* Like */}
       <button
         type="button"
         onClick={onLike}
@@ -50,7 +48,6 @@ export function MobileActionBar({
         <span className="text-sm font-semibold">{likeCount}</span>
       </button>
 
-      {/* Comments */}
       <button
         type="button"
         onClick={onToggleComments}
@@ -66,7 +63,6 @@ export function MobileActionBar({
         <span className="text-sm font-semibold">{commentCount}</span>
       </button>
 
-      {/* Bookmark */}
       <button
         type="button"
         onClick={onBookmark}
@@ -85,7 +81,6 @@ export function MobileActionBar({
         )}
       </button>
 
-      {/* Share */}
       <button
         type="button"
         onClick={onShare}

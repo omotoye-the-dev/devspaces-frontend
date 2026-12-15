@@ -5,7 +5,6 @@ import { Button } from "@/shared/ui";
 
 import type { UseResourceEditorResult } from "@/features/resources/hooks/useResourceEditor";
 
-/** Back link, title and view/delete actions. */
 export function EditorTopBar({ editor }: { editor: UseResourceEditorResult }): JSX.Element {
   const { setShowDeleteModal, id, navigate } = editor;
 

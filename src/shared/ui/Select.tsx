@@ -1,13 +1,7 @@
 import { useId, type SelectHTMLAttributes, type ReactNode, type JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type SelectSize = "sm" | "md" | "lg";
-
-export interface SelectOption {
-  label: string;
-  value: string | number;
-  disabled?: boolean;
-}
+import type { SelectOption, SelectSize } from "@/shared/types/ui.types";
+import { ChevronDownIcon } from "@/assets/icons/ChevronDownIcon";
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "size"> {
   label?: string;
@@ -112,7 +106,6 @@ export function Select({
             : children}
         </select>
 
-        {/* Custom Chevron Indicator */}
         <div
           className={cn(
             "absolute right-3 flex items-center justify-center text-text/50 pointer-events-none",
@@ -120,9 +113,7 @@ export function Select({
           )}
           aria-hidden="true"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
+          <ChevronDownIcon className="w-4 h-4" />
         </div>
       </div>
 

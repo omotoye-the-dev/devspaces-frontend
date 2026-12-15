@@ -5,7 +5,6 @@ import { CategoryPills } from "@/features/resources/components/CategoryPills";
 import { SORT_OPTIONS } from "@/features/resources/constants/resourceListOptions";
 import type { UseResourcesListResult } from "@/features/resources/hooks/useResourcesList";
 
-/** Category pills and sort dropdown. */
 export function ResourcesFilters({ list }: { list: UseResourcesListResult }): JSX.Element {
   const { selectedCategory, sortBy, categoryCounts, handleSelectCategory, handleSelectSort } = list;
 

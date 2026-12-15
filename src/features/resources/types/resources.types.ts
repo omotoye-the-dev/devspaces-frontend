@@ -1,60 +1,16 @@
-/**
- * Generic API response envelope
- */
-export interface ApiResponse<T> {
-  success: boolean;
-  message: string;
-  data: T;
-  errors: string[] | string | null;
-}
-
-/**
- * Standard pagination metadata
- */
-export interface PaginationMeta {
-  currentPage: number;
-  pageSize: number;
-  totalCount: number;
-  totalPages: number;
-  hasNext: boolean;
-  hasPrevious: boolean;
-}
-
-/**
- * Paginated API response envelope
- */
-export interface PaginatedResponse<T> {
-  success: boolean;
-  message: string;
-  data: T[];
-  pagination: PaginationMeta;
-}
-
-/**
- * Resource Access Type
- * 0 or "FileUpload" - Resource is an uploaded file attachment
- * 1 or "ExternalLink" - Resource is an external webpage/URL
- */
-export const ResourceAccessType = {
-  FileUpload: 0,
-  ExternalLink: 1,
-} as const;
-
-export type ResourceAccessTypeValue = (typeof ResourceAccessType)[keyof typeof ResourceAccessType];
+import type {
+  ResourceAccessTypeValue,
+  VoteAction,
+} from "@/features/resources/constants/resourceEnums";
+import type { JSX, ReactNode } from "react";
 
 export type ResourceAccessTypeString = "FileUpload" | "ExternalLink";
 
-/**
- * Image upload response data
- */
 export interface UploadImageResponseData {
   url: string;
   publicId: string;
 }
 
-/**
- * Raw file upload response data
- */
 export interface UploadFileResponseData {
   url: string;
   publicId: string;
@@ -63,18 +19,12 @@ export interface UploadFileResponseData {
   format: string;
 }
 
-/**
- * Resource tag
- */
 export interface ResourceTag {
   id?: string;
   name: string;
   slug?: string;
 }
 
-/**
- * Resource uploader profile
- */
 export interface ResourceUploader {
   userId: string;
   name: string;
@@ -82,9 +32,6 @@ export interface ResourceUploader {
   avatarUrl?: string | null;
 }
 
-/**
- * Resource sub-part
- */
 export interface ResourcePart {
   partId: string;
   title: string;
@@ -96,9 +43,6 @@ export interface ResourcePart {
   createdAt?: string;
 }
 
-/**
- * File details for uploaded resource
- */
 export interface ResourceFileDetails {
   fileUrl: string;
   publicId: string;
@@ -107,9 +51,6 @@ export interface ResourceFileDetails {
   format: string;
 }
 
-/**
- * Link preview data
- */
 export interface LinkPreviewResponseData {
   targetUrl?: string;
   title?: string;
@@ -119,9 +60,6 @@ export interface LinkPreviewResponseData {
   faviconUrl?: string;
 }
 
-/**
- * Detailed Resource object returned by GET /api/resources/{id} and POST /api/resources
- */
 export interface ResourceDetail {
   id: string;
   title: string;
@@ -146,9 +84,6 @@ export interface ResourceDetail {
   parts: ResourcePart[];
 }
 
-/**
- * Resource item returned by the feed list
- */
 export interface ResourceListItem {
   id: string;
   title: string;
@@ -170,29 +105,11 @@ export interface ResourceListItem {
   createdAt: string;
 }
 
-/**
- * Category item returned by GET /api/resources/categories
- */
 export interface ResourceCategoryItem {
   name: string;
   count: number;
 }
 
-/**
- * Vote action integer parameter:
- * 0 = Upvote
- * 1 = Downvote
- */
-export const VoteAction = {
-  Upvote: 0,
-  Downvote: 1,
-} as const;
-
-export type VoteAction = (typeof VoteAction)[keyof typeof VoteAction];
-
-/**
- * Vote response data
- */
 export interface VoteResourceResponseData {
   resourceId?: string;
   upvoteCount?: number;
@@ -208,18 +125,12 @@ export interface VoteResourceResponseData {
   action?: number;
 }
 
-/**
- * Download response data
- */
 export interface DownloadResourceResponseData {
   downloadUrl: string;
   fileName: string;
   totalDownloads: number;
 }
 
-/**
- * Input for creating a resource via multipart/form-data
- */
 export interface CreateResourceInput {
   title: string;
   description: string;
@@ -231,9 +142,6 @@ export interface CreateResourceInput {
   resourceFile?: File | null;
 }
 
-/**
- * Input for updating a resource details via PUT /api/resources/{id}
- */
 export interface UpdateResourceInput {
   title?: string;
   description?: string;
@@ -245,9 +153,6 @@ export interface UpdateResourceInput {
   resourceFile?: File | null;
 }
 
-/**
- * Input for query parameters when fetching feed
- */
 export interface ResourceQueryParams {
   page?: number;
   pageSize?: number;
@@ -260,9 +165,6 @@ export interface ResourceQueryParams {
   sortBy?: "newest" | "upvotes" | "downloads" | "saves" | string;
 }
 
-/**
- * Input for adding a sub-part
- */
 export interface AddResourcePartInput {
   title: string;
   description?: string;
@@ -272,9 +174,6 @@ export interface AddResourcePartInput {
   sequenceOrder: number;
 }
 
-/**
- * Input for updating an existing sub-part via PUT /api/resources/{id}/parts/{partId}
- */
 export interface UpdateResourcePartInput {
   title?: string;
   description?: string;
@@ -284,26 +183,104 @@ export interface UpdateResourcePartInput {
   sequenceOrder?: number;
 }
 
-/**
- * Part reordering item
- */
 export interface ReorderPartItem {
   partId: string;
   sequenceOrder: number;
 }
 
-/**
- * Helper to determine whether a resource part is a file upload or external link
- */
-export function isPartAFile(part: ResourcePart): boolean {
-  if (part.accessType === 0 || part.accessType === "FileUpload") {
-    return true;
-  }
-  if (part.accessType === 1 || part.accessType === "ExternalLink") {
-    return false;
-  }
-  if (part.contentUrl && !part.downloadUrl) {
-    return false;
-  }
-  return Boolean(part.downloadUrl);
+export interface ResourceAuthor {
+  id?: string;
+  name: string;
+  avatarUrl?: string;
 }
+
+export interface ResourceItem {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  icon?: string; // Text initials (e.g. "TS") or image URL
+  iconBgColor?: string; // Optional background color (defaults to blue gradient/primary)
+  url?: string;
+  tags: string[];
+  author: ResourceAuthor;
+  updatedAt: string;
+  upvotesCount: number;
+  downvotesCount?: number;
+  isUpvoted?: boolean;
+  isDownvoted?: boolean;
+  isBookmarked?: boolean;
+}
+
+export interface NewPartDraft {
+  id: string;
+  title: string;
+  description?: string;
+  accessType: 0 | 1;
+  contentUrl?: string;
+  partFile?: File | null;
+}
+
+export type ResourceCategoryType =
+  "courses" | "documentation" | "books" | "videos" | "repositories" | "tools";
+
+export type UploadMode = "url" | "file";
+
+export interface NewResourcePayload {
+  title: string;
+  category: ResourceCategoryType;
+  uploadMode: UploadMode;
+  url?: string;
+  file?: File | null;
+  coverImage?: string | null;
+  description: string;
+  tags: string[];
+}
+
+export interface CategoryConfig {
+  id: ResourceCategoryType;
+  label: string;
+  icon: JSX.Element;
+  defaultMode: UploadMode;
+  urlPlaceholder: string;
+  urlHint: string;
+  fileLabel: string;
+  fileAccept: string;
+  fileHint: string;
+}
+
+export interface ResourceCategory {
+  id: string;
+  label: string;
+  icon: ReactNode;
+}
+
+export interface ResourceCounts {
+  upvoteCount?: number;
+  downvoteCount?: number;
+  viewCount?: number;
+  saveCount?: number;
+  downloadCount?: number;
+}
+
+export interface VoteState {
+  upvoteCount: number;
+  downvoteCount: number;
+  isUpvotedByMe: boolean;
+  isDownvotedByMe: boolean;
+}
+
+export interface VoteTransitionResult {
+  allowed: boolean;
+  reason?: string;
+  action?: VoteAction;
+  optimisticState: VoteState;
+}
+
+export type ResourceVoteChangeHandler = (
+  resourceId: string,
+  isUpvoted: boolean,
+  newCount: number,
+  isDownvoted?: boolean,
+  newDownvoteCount?: number,
+) => void;

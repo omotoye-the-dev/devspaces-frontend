@@ -9,9 +9,6 @@ export function ModalSection(): JSX.Element {
   const [modalSize, setModalSize] = useState<ModalSize>("md");
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 8. MODAL COMPONENT                                                       */}
-      {/* ========================================================================= */}
       <section
         id="modal"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -74,7 +71,6 @@ export function ModalSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Active Modal */}
         <Modal
           open={modalOpen}
           onClose={() => setModalOpen(false)}

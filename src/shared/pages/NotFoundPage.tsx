@@ -9,7 +9,6 @@ export function NotFoundPage(): JSX.Element {
 
   return (
     <div className="min-h-[75vh] flex flex-col items-center justify-center text-center px-4 py-12 font-inter select-none">
-      {/* 404 Visual Graphic / Badge */}
       <div className="relative mb-6">
         <div className="text-8xl sm:text-9xl font-extrabold font-mono text-primary/10 tracking-widest select-none">
           404
@@ -23,7 +22,6 @@ export function NotFoundPage(): JSX.Element {
         </div>
       </div>
 
-      {/* Title and Description */}
       <h1 className="text-2xl sm:text-4xl font-bold text-text tracking-tight mb-3">
         Page Not Found
       </h1>
@@ -32,7 +30,6 @@ export function NotFoundPage(): JSX.Element {
         unavailable.
       </p>
 
-      {/* Action Buttons */}
       <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
         <Button
           variant="primary"
@@ -52,7 +49,6 @@ export function NotFoundPage(): JSX.Element {
         </Button>
       </div>
 
-      {/* Quick Links Container */}
       <div className="w-full max-w-md bg-white border border-border rounded-xl p-5 text-left shadow-xs">
         <h2 className="text-xs font-bold text-text/40 uppercase tracking-wider mb-3">
           Popular Destinations

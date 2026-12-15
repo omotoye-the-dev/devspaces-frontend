@@ -2,10 +2,8 @@ import type { JSX } from "react";
 import { FiBookmark } from "react-icons/fi";
 import { Button } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils/cn";
-import {
-  RESOURCE_CATEGORIES,
-  type ResourceCategory,
-} from "@/features/resources/constants/resourceCategories";
+import { RESOURCE_CATEGORIES } from "@/features/resources/constants/resourceCategories";
+import type { ResourceCategory } from "@/features/resources/types/resources.types";
 
 export type { ResourceCategory };
 
@@ -31,7 +29,6 @@ export function ResourceSidebar({
         className,
       )}
     >
-      {/* Top: Category List */}
       <div className="space-y-4">
         <h2 className="px-3 text-sm font-bold text-text tracking-tight">Categories</h2>
 
@@ -77,7 +74,6 @@ export function ResourceSidebar({
         </nav>
       </div>
 
-      {/* Bottom: Share Knowledge Promo Card */}
       <div className="p-4 bg-slate-50/80 border border-border/80 rounded-xl flex flex-col items-center text-center mt-6 shadow-2xs">
         <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-3">
           <FiBookmark className="w-4 h-4 fill-primary/20" />

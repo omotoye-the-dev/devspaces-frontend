@@ -1,25 +1,5 @@
-import { createContext, useContext, useCallback, type ReactNode } from "react";
-
-export type ConfirmVariant = "default" | "danger";
-
-export interface ConfirmOptions {
-  title?: ReactNode;
-  description?: ReactNode;
-  confirmLabel?: string;
-  cancelLabel?: string;
-  variant?: ConfirmVariant;
-}
-
-export interface ConfirmRequest extends ConfirmOptions {
-  id: string;
-  resolve: (confirmed: boolean) => void;
-}
-
-export interface ConfirmDialogContextValue {
-  request: ConfirmRequest | null;
-  requestConfirm: (options: ConfirmOptions) => Promise<boolean>;
-  resolveRequest: (confirmed: boolean) => void;
-}
+import { createContext, useContext, useCallback } from "react";
+import type { ConfirmDialogContextValue, ConfirmOptions } from "@/shared/types/confirm.types";
 
 export const ConfirmDialogContext = createContext<ConfirmDialogContextValue | null>(null);
 

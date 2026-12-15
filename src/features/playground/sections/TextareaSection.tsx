@@ -7,9 +7,6 @@ export function TextareaSection(): JSX.Element {
   );
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 3. TEXTAREA COMPONENT                                                    */}
-      {/* ========================================================================= */}
       <section
         id="textarea"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"

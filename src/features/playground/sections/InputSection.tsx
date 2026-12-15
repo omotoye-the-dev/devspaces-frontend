@@ -1,5 +1,7 @@
 import { useState, type JSX } from "react";
 import { Input, Tag } from "@/shared/ui";
+import { EyeIcon } from "@/assets/icons/EyeIcon";
+import { SearchIcon } from "@/assets/icons/SearchIcon";
 
 export function InputSection(): JSX.Element {
   const [inputVal, setInputVal] = useState("");
@@ -7,9 +9,6 @@ export function InputSection(): JSX.Element {
   const [emailVal, setEmailVal] = useState("user@invalid-domain");
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 2. INPUT COMPONENT                                                       */}
-      {/* ========================================================================= */}
       <section
         id="input"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -38,37 +37,13 @@ export function InputSection(): JSX.Element {
             placeholder="Search repositories..."
             value={searchVal}
             onChange={(e) => setSearchVal(e.target.value)}
-            leftIcon={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-            }
+            leftIcon={<SearchIcon className="w-4 h-4" strokeWidth={2} />}
           />
 
           <Input
             label="With Right Icon"
             placeholder="Enter access token"
-            rightIcon={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                />
-              </svg>
-            }
+            rightIcon={<EyeIcon className="w-4 h-4" />}
           />
 
           <Input

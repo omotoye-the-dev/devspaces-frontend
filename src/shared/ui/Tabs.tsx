@@ -8,27 +8,7 @@ import {
   type JSX,
 } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type TabsVariant = "line" | "pills" | "enclosed";
-export type TabsSize = "sm" | "md" | "lg";
-
-export interface TabItem {
-  id: string;
-  label: ReactNode;
-  count?: number | string;
-  icon?: ReactNode;
-  badge?: ReactNode;
-  content?: ReactNode;
-  disabled?: boolean;
-}
-
-interface TabsContextValue {
-  activeTab: string;
-  setActiveTab: (id: string) => void;
-  variant: TabsVariant;
-  size: TabsSize;
-  baseId: string;
-}
+import type { TabItem, TabsContextValue, TabsSize, TabsVariant } from "@/shared/types/ui.types";
 
 const TabsContext = createContext<TabsContextValue | null>(null);
 
@@ -40,9 +20,6 @@ function useTabsContext(): TabsContextValue {
   return context;
 }
 
-// ---------------------------------------------------------
-// Root Tabs Container
-// ---------------------------------------------------------
 export interface TabsProps {
   value?: string;
   defaultValue?: string;
@@ -123,9 +100,6 @@ export function Tabs({
   );
 }
 
-// ---------------------------------------------------------
-// TabList Component
-// ---------------------------------------------------------
 export interface TabListProps {
   fullWidth?: boolean;
   className?: string;
@@ -188,9 +162,6 @@ export function TabList({ fullWidth = false, className, children }: TabListProps
   );
 }
 
-// ---------------------------------------------------------
-// Tab Component
-// ---------------------------------------------------------
 export interface TabProps {
   id: string;
   disabled?: boolean;
@@ -274,9 +245,6 @@ export function Tab({
   );
 }
 
-// ---------------------------------------------------------
-// TabPanel Component
-// ---------------------------------------------------------
 export interface TabPanelProps {
   id: string;
   className?: string;

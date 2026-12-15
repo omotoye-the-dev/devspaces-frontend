@@ -4,7 +4,6 @@ import { LuArrowUp } from "react-icons/lu";
 
 import type { UseArticlesListResult } from "@/features/articles/hooks/useArticlesList";
 
-/** Floating scroll-to-top button. */
 export function ScrollToTopButton({ list }: { list: UseArticlesListResult }): JSX.Element {
   const { showScrollTop, topRef } = list;
 

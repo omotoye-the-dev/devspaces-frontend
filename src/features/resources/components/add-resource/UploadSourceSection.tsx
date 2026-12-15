@@ -1,7 +1,8 @@
 import { useState, type ChangeEvent, type DragEvent, type JSX, type RefObject } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-import { formatFileSize, type CategoryConfig, type UploadMode } from "./addResource.config";
+import { formatFileSize } from "@/features/resources/utils/resourceFormat";
 import { FiLink, FiUploadCloud, FiFile, FiX, FiCheckCircle, FiGlobe } from "react-icons/fi";
+import type { CategoryConfig, UploadMode } from "@/features/resources/types/resources.types";
 
 interface UploadSourceSectionProps {
   uploadMode: UploadMode;
@@ -16,7 +17,6 @@ interface UploadSourceSectionProps {
   onFileChange: (file: File | null) => void;
 }
 
-/** Lets the user provide the resource either as a URL or as an uploaded file. */
 export function UploadSourceSection({
   uploadMode,
   onUploadModeChange,
@@ -73,7 +73,6 @@ export function UploadSourceSection({
           )}
         </span>
 
-        {/* Mode Switcher pill */}
         <div className="flex items-center bg-white border border-border rounded-lg p-0.5 shadow-2xs">
           <button
             type="button"
@@ -104,7 +103,6 @@ export function UploadSourceSection({
         </div>
       </div>
 
-      {/* Mode 1: URL Input */}
       {uploadMode === "url" && (
         <div className="space-y-1">
           <div className="relative flex items-center">
@@ -129,7 +127,6 @@ export function UploadSourceSection({
         </div>
       )}
 
-      {/* Mode 2: Drag & Drop File Upload */}
       {uploadMode === "file" && (
         <div>
           <input

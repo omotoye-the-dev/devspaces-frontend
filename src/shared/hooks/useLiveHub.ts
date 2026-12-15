@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { HubConnection } from "@microsoft/signalr";
-import { createLiveHubConnection, type LiveHubType } from "@/shared/lib/signalr/signalr";
+import { createLiveHubConnection } from "@/shared/lib/signalr/signalr";
+import type { LiveHubType } from "@/shared/types/signalr.types";
 
 export interface UseLiveHubOptions<T = unknown> {
   type: LiveHubType;
@@ -46,7 +47,6 @@ export function useLiveHub<T = unknown>({
       connection = conn;
       connectionRef.current = conn;
 
-      // Backend broadcasts updates via the "update" method
       conn.on("update", (data: T) => {
         if (!isCancelled) {
           callbackRef.current(data);

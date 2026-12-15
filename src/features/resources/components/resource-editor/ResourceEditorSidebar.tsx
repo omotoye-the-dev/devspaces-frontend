@@ -3,7 +3,6 @@ import { FiUpload } from "react-icons/fi";
 
 import type { UseResourceEditorResult } from "@/features/resources/hooks/useResourceEditor";
 
-/** Logo upload card and engagement stats. */
 export function ResourceEditorSidebar({
   editor,
 }: {
@@ -14,7 +13,6 @@ export function ResourceEditorSidebar({
   return (
     <>
       <div className="space-y-6">
-        {/* Logo / Cover Image Card */}
         <div className="bg-white border border-border rounded-2xl p-5 space-y-4 shadow-2xs">
           <h3 className="text-sm font-bold text-text">Resource Logo / Icon</h3>
           <div className="flex flex-col items-center justify-center p-4 border border-dashed border-border rounded-xl bg-slate-50/50 gap-3">
@@ -47,7 +45,6 @@ export function ResourceEditorSidebar({
           </div>
         </div>
 
-        {/* Quick Stats Summary */}
         <div className="bg-white border border-border rounded-2xl p-5 space-y-3 shadow-2xs">
           <h3 className="text-sm font-bold text-text">Stats & Engagement</h3>
           <div className="grid grid-cols-2 gap-3 text-center">

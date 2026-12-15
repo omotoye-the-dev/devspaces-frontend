@@ -1,26 +1,12 @@
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
-import type { UserProfile } from "@/features/profile/api/user.api";
+import type { UpdateProfilePayload } from "@/features/onboarding/types/onboarding.types";
+import type { UserProfile } from "@/features/profile/types/profile.types";
 
-export interface UpdateProfilePayload {
-  firstName?: string;
-  lastName?: string;
-  userName?: string;
-  avatar?: File;
-  bio?: string;
-  xUrl?: string;
-  linkedInUrl?: string;
-  githubUrl?: string;
-  websiteUrl?: string;
-  isProfileCompleted?: boolean;
-}
-
-/** POST /api/v1/users/me/interested-tags */
 export async function updateInterestedTags(tagIds: string[]): Promise<void> {
   await apiClient.post(ENDPOINTS.USER.INTERESTED_TAGS, { tags: tagIds });
 }
 
-/** PATCH /api/v1/users/profile (multipart/form-data) */
 export async function updateProfile(payload: UpdateProfilePayload): Promise<UserProfile> {
   const formData = new FormData();
 

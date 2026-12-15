@@ -1,13 +1,12 @@
 import { useState, type JSX } from "react";
 import { Button, Tag } from "@/shared/ui";
+import { ArrowRightIcon } from "@/assets/icons/ArrowRightIcon";
+import { PlusIcon } from "@/assets/icons/PlusIcon";
 
 export function ButtonSection(): JSX.Element {
   const [btnLoading, setBtnLoading] = useState(false);
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 1. BUTTON COMPONENT                                                      */}
-      {/* ========================================================================= */}
       <section
         id="button"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -22,7 +21,6 @@ export function ButtonSection(): JSX.Element {
           <Tag variant="primary">Button.tsx</Tag>
         </div>
 
-        {/* Variants */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">Variants</h3>
           <div className="flex flex-wrap items-center gap-3">
@@ -35,7 +33,6 @@ export function ButtonSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Sizes */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">Sizes</h3>
           <div className="flex flex-wrap items-center gap-3">
@@ -45,7 +42,6 @@ export function ButtonSection(): JSX.Element {
           </div>
         </div>
 
-        {/* States & Icons */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             States & Icons
@@ -61,40 +57,15 @@ export function ButtonSection(): JSX.Element {
               {btnLoading ? "Processing..." : "Click for Loading State"}
             </Button>
             <Button disabled>Disabled Button</Button>
-            <Button
-              variant="primary"
-              leftIcon={
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
-              }
-            >
+            <Button variant="primary" leftIcon={<PlusIcon className="w-4 h-4" />}>
               With Left Icon
             </Button>
-            <Button
-              variant="secondary"
-              rightIcon={
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  />
-                </svg>
-              }
-            >
+            <Button variant="secondary" rightIcon={<ArrowRightIcon className="w-4 h-4" />}>
               With Right Icon
             </Button>
           </div>
         </div>
 
-        {/* Full Width */}
         <div className="space-y-2 max-w-sm">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             Full Width (fullWidth)

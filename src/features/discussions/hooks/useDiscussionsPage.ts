@@ -18,9 +18,9 @@ import type {
   Discussion,
   DiscussionSortOption,
   CreateDiscussionDto,
+  DiscussionCounts,
 } from "@/features/discussions/types/discussions.types";
 import { useLiveHub } from "@/shared/hooks/useLiveHub";
-import type { DiscussionCounts } from "@/features/discussions/utils/liveUpdate";
 
 /** Discussions list: sort/tag/search filters, live counts, votes, saves and the detail/create modals. */
 export function useDiscussionsPage() {
@@ -94,13 +94,11 @@ export function useDiscussionsPage() {
     void openDiscussionFromRoute();
   }, [discussionIdFromRoute]);
 
-  // Find currently active discussion for detail modal
   const selectedDiscussion = useMemo(() => {
     if (!selectedDiscussionId) return null;
     return discussions.find((d) => d.id === selectedDiscussionId) ?? null;
   }, [discussions, selectedDiscussionId]);
 
-  // Extract all available tags dynamically from discussions
   const availableTags = useMemo(() => {
     const tagSet = new Set<string>();
     discussions.forEach((d) => {
@@ -109,12 +107,10 @@ export function useDiscussionsPage() {
     return Array.from(tagSet);
   }, [discussions]);
 
-  // Patch live count updates from SignalR into the discussion list state
   const handleLiveCounts = useCallback((id: string, counts: DiscussionCounts): void => {
     setDiscussions((prev) => prev.map((d) => (d.id === id ? { ...d, ...counts } : d)));
   }, []);
 
-  // Refresh comments for the open discussion when the comment hub fires
   const handleLiveCommentUpdate = useCallback(async (): Promise<void> => {
     if (!selectedDiscussionId) return;
     try {
@@ -127,8 +123,6 @@ export function useDiscussionsPage() {
     }
   }, [selectedDiscussionId]);
 
-  // Real-time comment updates for the currently open discussion
-  // Hub: /ws/hub/discussions/comments/{id}/live
   useLiveHub({
     type: "discussion-comment",
     id: selectedDiscussionId,
@@ -138,7 +132,6 @@ export function useDiscussionsPage() {
     },
   });
 
-  // Handle discussion vote (up / down)
   const handleVote = async (discussionId: string, direction: "up" | "down"): Promise<void> => {
     if (direction === "down") {
       toast.info("Discussions support likes; replies support upvotes and downvotes.");
@@ -166,7 +159,6 @@ export function useDiscussionsPage() {
     }
   };
 
-  // Handle bookmark toggle
   const handleToggleBookmark = async (discussionId: string): Promise<void> => {
     const previous = discussions;
     setDiscussions((current) =>
@@ -181,7 +173,6 @@ export function useDiscussionsPage() {
     }
   };
 
-  // Handle adding comment
   const handleAddComment = async (discussionId: string, content: string): Promise<void> => {
     try {
       const newComment = await createDiscussionReply(discussionId, { content });
@@ -201,7 +192,6 @@ export function useDiscussionsPage() {
     }
   };
 
-  // Handle deleting a reply
   const handleDeleteComment = async (discussionId: string, commentId: string): Promise<void> => {
     const previous = discussions;
     setDiscussions((current) =>
@@ -225,7 +215,6 @@ export function useDiscussionsPage() {
     }
   };
 
-  // Handle voting on a comment
   const handleVoteComment = async (
     discussionId: string,
     commentId: string,
@@ -244,7 +233,6 @@ export function useDiscussionsPage() {
     }
   };
 
-  // Handle creating a new discussion
   const handleCreateDiscussion = async (data: CreateDiscussionDto): Promise<void> => {
     try {
       const newDiscussion = await createDiscussion(data);
@@ -264,7 +252,6 @@ export function useDiscussionsPage() {
     }
   };
 
-  // Handle deleting a discussion (only the author can do this)
   const handleDeleteDiscussion = async (discussionId: string): Promise<void> => {
     const previous = discussions;
     setDiscussions((current) => current.filter((d) => d.id !== discussionId));
@@ -298,17 +285,14 @@ export function useDiscussionsPage() {
     }
   };
 
-  // Filter & sort discussions
   const filteredDiscussions = useMemo(() => {
     return discussions
       .filter((disc) => {
-        // Tag filter
         if (selectedTag) {
           const matchTag = disc.tags.some((t) => t.toLowerCase() === selectedTag.toLowerCase());
           if (!matchTag) return false;
         }
 
-        // Search query filter
         if (searchQuery.trim()) {
           const query = searchQuery.toLowerCase();
           const matchTitle = disc.title.toLowerCase().includes(query);
@@ -336,7 +320,6 @@ export function useDiscussionsPage() {
           return b.commentsCount - a.commentsCount;
         }
 
-        // Default: latest
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       });
   }, [discussions, selectedTag, searchQuery, activeSort]);

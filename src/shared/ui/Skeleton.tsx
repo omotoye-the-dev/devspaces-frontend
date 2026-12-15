@@ -1,7 +1,6 @@
 import type { HTMLAttributes, CSSProperties, JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type SkeletonVariant = "text" | "circular" | "rectangular" | "rounded";
+import type { SkeletonVariant } from "@/shared/types/ui.types";
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   variant?: SkeletonVariant;

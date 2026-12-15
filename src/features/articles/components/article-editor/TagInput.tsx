@@ -1,16 +1,10 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ChangeEvent,
-  type JSX,
-  type KeyboardEvent,
-} from "react";
+import { useMemo, useRef, useState, type ChangeEvent, type JSX, type KeyboardEvent } from "react";
 import { clsx } from "clsx";
 import { toast } from "@/shared/hooks/useToast";
 import { HiOutlineXMark, HiOutlineLockClosed } from "react-icons/hi2";
 import { useTags } from "@/features/articles/api/tagQueries";
+import { TAG_SUGGESTION_LIMIT } from "@/features/articles/constants/article.constants";
+import { useClickOutside } from "@/shared/hooks/useClickOutside";
 
 interface TagInputProps {
   /** Currently selected tag names (max 4). */
@@ -18,7 +12,6 @@ interface TagInputProps {
   onChange: (tags: string[]) => void;
 }
 
-/** Tag picker with server-backed suggestions and keyboard navigation. */
 export function TagInput({ tags: tagNamesValue, onChange }: TagInputProps): JSX.Element {
   const [tagInput, setTagInput] = useState("");
   const [isTagDropdownOpen, setIsTagDropdownOpen] = useState(false);
@@ -28,18 +21,7 @@ export function TagInput({ tags: tagNamesValue, onChange }: TagInputProps): JSX.
   const { data: allTagsData } = useTags(100);
   const allTags = useMemo(() => allTagsData ?? [], [allTagsData]);
 
-  useEffect(() => {
-    if (!isTagDropdownOpen) return;
-    function handleClickOutside(e: MouseEvent) {
-      if (tagDropdownRef.current && !tagDropdownRef.current.contains(e.target as Node)) {
-        setIsTagDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isTagDropdownOpen]);
+  useClickOutside(tagDropdownRef, isTagDropdownOpen, () => setIsTagDropdownOpen(false));
 
   const tagSuggestions = useMemo(() => {
     const query = tagInput.trim().toLowerCase();
@@ -52,7 +34,7 @@ export function TagInput({ tags: tagNamesValue, onChange }: TagInputProps): JSX.
         const notAlreadyAdded = !tagNamesValue.some((t) => t.toLowerCase() === name);
         return matchesQuery && notAlreadyAdded;
       })
-      .slice(0, 6);
+      .slice(0, TAG_SUGGESTION_LIMIT);
   }, [tagInput, allTags, tagNamesValue]);
 
   const activeHighlightedIndex =
@@ -193,7 +175,6 @@ export function TagInput({ tags: tagNamesValue, onChange }: TagInputProps): JSX.
         </span>
       </div>
 
-      {/* Suggestions Dropdown — only shown when not locked */}
       {!isTagLimitReached && isTagDropdownOpen && tagSuggestions.length > 0 && (
         <ul
           role="listbox"

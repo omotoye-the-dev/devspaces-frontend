@@ -5,6 +5,7 @@ import { previewLink } from "@/features/resources/api/resources.api";
 import type { LinkPreviewResponseData } from "@/features/resources/types/resources.types";
 import { cn } from "@/shared/lib/utils/cn";
 import { toast } from "@/shared/hooks/useToast";
+import { COPY_FEEDBACK_MS } from "@/features/resources/constants/resource.constants";
 
 export interface ResourceLinkPreviewCardProps {
   url: string;
@@ -84,7 +85,6 @@ export function ResourceLinkPreviewCard({
           onPreviewLoadedRef.current?.(response.data);
         }
       } catch {
-        // Fall back gracefully if link preview scraping fails or is rate-limited (429)
         if (isMounted) {
           setPreview(null);
           setCurrentImageUrl(null);
@@ -110,7 +110,7 @@ export function ResourceLinkPreviewCard({
       await navigator.clipboard.writeText(url);
       setIsCopied(true);
       toast.success("Link copied to clipboard!");
-      setTimeout(() => setIsCopied(false), 2000);
+      setTimeout(() => setIsCopied(false), COPY_FEEDBACK_MS);
     } catch {
       toast.error("Failed to copy link");
     }
@@ -180,7 +180,6 @@ export function ResourceLinkPreviewCard({
       )}
     >
       <div className="p-4 sm:p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-stretch">
-        {/* Thumbnail Preview (if OpenGraph image is available) */}
         {showImage && (
           <div className="w-full sm:w-48 sm:min-w-48 h-36 sm:h-auto rounded-xl overflow-hidden bg-slate-100 border border-border/60 shrink-0 relative">
             <img
@@ -192,10 +191,8 @@ export function ResourceLinkPreviewCard({
           </div>
         )}
 
-        {/* Content Details */}
         <div className="flex-1 min-w-0 flex flex-col justify-between space-y-3">
           <div className="space-y-1.5">
-            {/* Site / Domain badge */}
             <div className="flex items-center gap-2 text-xs text-text/60">
               {preview?.faviconUrl ? (
                 <img
@@ -214,18 +211,15 @@ export function ResourceLinkPreviewCard({
               <span className="truncate text-text/50">{domain}</span>
             </div>
 
-            {/* Title */}
             <h3 className="text-base font-bold text-text group-hover:text-primary transition-colors line-clamp-1">
               {displayTitle}
             </h3>
 
-            {/* Description */}
             <p className="text-xs sm:text-sm text-text/60 line-clamp-2 leading-relaxed">
               {displayDescription}
             </p>
           </div>
 
-          {/* Action Row */}
           <div className="pt-2 flex flex-wrap items-center gap-2.5">
             <a
               href={url}

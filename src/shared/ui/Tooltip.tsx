@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef, useId, type ReactNode, type JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
-
-export type TooltipPosition = "top" | "bottom" | "left" | "right";
+import type { TooltipPosition } from "@/shared/types/ui.types";
 
 export interface TooltipProps {
   content: ReactNode;

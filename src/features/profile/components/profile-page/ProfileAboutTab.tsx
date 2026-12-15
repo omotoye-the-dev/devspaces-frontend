@@ -81,7 +81,7 @@ export function ProfileAboutTab({
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-[#1DA1F2] border border-border/60 hover:border-sky-300 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-brand-twitter border border-border/60 hover:border-sky-300 transition-colors"
               >
                 <FiTwitter className="w-3.5 h-3.5" />
                 <span>X (Twitter)</span>
@@ -92,7 +92,7 @@ export function ProfileAboutTab({
                 href={linkedInUrl.startsWith("http") ? linkedInUrl : `https://${linkedInUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-[#0A66C2] border border-border/60 hover:border-blue-300 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-brand-linkedin border border-border/60 hover:border-blue-300 transition-colors"
               >
                 <FiLinkedin className="w-3.5 h-3.5" />
                 <span>LinkedIn</span>

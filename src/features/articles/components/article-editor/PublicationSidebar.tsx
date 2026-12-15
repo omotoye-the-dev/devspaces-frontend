@@ -26,7 +26,6 @@ export function PublicationSidebar({
           Publication
         </h3>
 
-        {/* Status Select */}
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-text">Status</label>
           <div className="relative">
@@ -36,29 +35,11 @@ export function PublicationSidebar({
             >
               <option value="draft">• Draft</option>
               <option value="published">• Published</option>
-              {/* <option value="scheduled">• Scheduled</option> */}
-              {/* <option value="archived">• Archived</option> */}
             </select>
             <HiOutlineChevronDown className="w-3.5 h-3.5 text-text/50 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
 
-        {/* Scheduled For — shown only when status is "scheduled" */}
-        {/* {statusValue === "scheduled" && (
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-text">Scheduled for</label>
-                  <input
-                    type="datetime-local"
-                    {...register("scheduledFor")}
-                    className="w-full text-xs p-2.5 rounded-lg border border-border bg-slate-50 text-text font-medium focus:outline-none focus:ring-2 focus:ring-primary/40"
-                  />
-                  {errors.scheduledFor && (
-                    <p className="text-xs text-red-500 font-medium">{errors.scheduledFor.message}</p>
-                  )}
-                </div>
-              )} */}
-
-        {/* Publish To Radio Options */}
         <div className="space-y-2 pt-1">
           <label className="text-xs font-medium text-text">Publish to</label>
 
@@ -95,7 +76,6 @@ export function PublicationSidebar({
           </div>
         </div>
 
-        {/* Series Selector */}
         <div className="space-y-1.5 pt-1">
           <label className="flex items-center gap-1 text-xs font-medium text-text">
             Series
@@ -118,7 +98,6 @@ export function PublicationSidebar({
           </div>
         </div>
 
-        {/* Excerpt Textarea */}
         <div className="space-y-1.5 pt-1">
           <div className="flex items-center justify-between">
             <label className="flex items-center gap-1 text-xs font-medium text-text">
@@ -141,7 +120,6 @@ export function PublicationSidebar({
           </div>
         </div>
 
-        {/* Cover Image Alt Text */}
         <div className="space-y-1.5">
           <label className="flex items-center gap-1 text-xs font-medium text-text">
             Cover image alt text
@@ -159,7 +137,6 @@ export function PublicationSidebar({
           <p className="text-[10px] text-text/50">Helps with accessibility and SEO.</p>
         </div>
 
-        {/* Advanced Collapsible */}
         <div className="pt-2 border-t border-border/60">
           <button
             type="button"
@@ -190,7 +167,6 @@ export function PublicationSidebar({
         </div>
       </div>
 
-      {/* Auto-save Info Card */}
       <div className="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3.5 space-y-1 text-xs">
         <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

@@ -4,7 +4,6 @@ import type { ResourceDetail } from "@/features/resources/types/resources.types"
 
 import type { UseResourceDetailsResult } from "@/features/resources/hooks/useResourceDetails";
 
-/** Author card and engagement stats. */
 export function ResourceDetailsSidebar({
   details,
   resource,
@@ -17,7 +16,6 @@ export function ResourceDetailsSidebar({
   return (
     <>
       <aside className="space-y-6">
-        {/* Author Profile Card */}
         <div className="p-4 sm:p-6 rounded-2xl bg-white border border-border space-y-4 shadow-2xs text-center">
           <Avatar
             name={resource.uploader?.name || resource.uploader?.username || "Author"}
@@ -45,7 +43,6 @@ export function ResourceDetailsSidebar({
           )}
         </div>
 
-        {/* Resource Engagement Stats Card */}
         <div className="p-4 sm:p-6 rounded-2xl bg-white border border-border space-y-4 shadow-2xs">
           <h3 className="text-sm font-bold text-text">Resource Statistics</h3>
           <div className="divide-y divide-border text-xs">

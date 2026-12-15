@@ -4,9 +4,6 @@ import { Tag, Tabs } from "@/shared/ui";
 export function TabsSection(): JSX.Element {
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 9. TABS COMPONENT                                                        */}
-      {/* ========================================================================= */}
       <section
         id="tabs"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -21,7 +18,6 @@ export function TabsSection(): JSX.Element {
           <Tag variant="primary">Tabs.tsx</Tag>
         </div>
 
-        {/* Line Variant */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             1. Line Variant (Underline Indicator)
@@ -74,7 +70,6 @@ export function TabsSection(): JSX.Element {
           </div>
         </div>
 
-        {/* Pills Variant */}
         <div className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-text/50">
             2. Pills Variant

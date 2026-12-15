@@ -5,7 +5,6 @@ import { ArticleCard } from "@/features/articles/components/ArticleCard";
 
 import type { UseArticlesListResult } from "@/features/articles/hooks/useArticlesList";
 
-/** Skeletons, empty state or the article grid/list with load-more. */
 export function ArticlesFeed({ list }: { list: UseArticlesListResult }): JSX.Element {
   const {
     isLoading,
@@ -85,7 +84,6 @@ export function ArticlesFeed({ list }: { list: UseArticlesListResult }): JSX.Ele
           </div>
         )
       ) : filteredArticles.length === 0 ? (
-        /* Empty state */
         <div className="flex flex-col items-center justify-center py-16 sm:py-20 bg-white border border-border rounded-2xl text-center p-6 space-y-4">
           <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center">
             <LuPenLine className="w-7 h-7" />
@@ -124,7 +122,6 @@ export function ArticlesFeed({ list }: { list: UseArticlesListResult }): JSX.Ele
       ) : (
         <>
           {layout === "list" ? (
-            /* Feed list */
             <div className="space-y-4">
               {filteredArticles.map((article) => (
                 <ArticleCard
@@ -157,7 +154,6 @@ export function ArticlesFeed({ list }: { list: UseArticlesListResult }): JSX.Ele
               ))}
             </div>
           ) : (
-            /* Grid */
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredArticles.map((article) => (
                 <ArticleCard
@@ -191,7 +187,6 @@ export function ArticlesFeed({ list }: { list: UseArticlesListResult }): JSX.Ele
             </div>
           )}
 
-          {/* Endless Scroll Sentinel & Indicators */}
           <div className="pt-4">
             <div ref={sentinelRef} className="h-4 w-full pointer-events-none" />
 

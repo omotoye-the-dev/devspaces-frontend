@@ -79,3 +79,11 @@ export interface ResendOtpPayload {
 export interface LogoutPayload {
   refreshToken?: string;
 }
+
+export interface RefreshTokenPayload {
+  refreshToken: string;
+}
+
+export interface VerifyAccountLocationState {
+  email?: string;
+}

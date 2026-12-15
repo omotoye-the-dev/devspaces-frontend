@@ -1,10 +1,7 @@
 import { useState, type ReactNode, type JSX } from "react";
 import { cn } from "@/shared/lib/utils/cn";
 import { Link } from "react-router-dom";
-
-export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
-export type AvatarStatus = "online" | "busy" | "away" | "offline";
-export type AvatarShape = "circle" | "rounded" | "square";
+import type { AvatarShape, AvatarSize, AvatarStatus } from "@/shared/types/ui.types";
 
 export interface AvatarProps {
   src?: string;

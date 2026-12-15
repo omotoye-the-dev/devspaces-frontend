@@ -25,14 +25,12 @@ export default function OAuthCallbackPage(): JSX.Element {
       const state = searchParams.get("state") ?? undefined;
       const error = searchParams.get("error") || searchParams.get("error_description");
 
-      // Check if backend or provider passed an error
       if (error) {
         toast.error(`Authentication failed: ${error}`);
         navigate("/auth/sign-up");
         return;
       }
 
-      // Determine provider from route param or search params
       const providerStr =
         paramProvider?.toLowerCase() || searchParams.get("provider")?.toLowerCase() || "";
       const provider: "google" | "github" = providerStr.includes("github") ? "github" : "google";

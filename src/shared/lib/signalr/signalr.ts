@@ -1,12 +1,9 @@
 import type { HubConnection } from "@microsoft/signalr";
 import { API_BASE_URL } from "@/shared/lib/api/endpoints";
 import { STORAGE_KEYS, storage } from "@/shared/lib/storage";
+import type { LiveHubType } from "@/shared/types/signalr.types";
+import { SIGNALR_RECONNECT_DELAYS_MS } from "@/shared/lib/constants/realtime";
 
-export type LiveHubType = "post" | "comment" | "resource" | "discussion" | "discussion-comment";
-
-/**
- * Returns the hub endpoint URL based on entity type and target ID.
- */
 export function getLiveHubUrl(type: LiveHubType, id: string): string {
   const normalizedId = encodeURIComponent(id.trim());
   const baseUrl = (API_BASE_URL || "").replace(/\/+$/, "");
@@ -40,7 +37,7 @@ async function buildConnection(url: string, token?: string | null): Promise<HubC
       },
       transport: signalR.HttpTransportType.WebSockets | signalR.HttpTransportType.LongPolling,
     })
-    .withAutomaticReconnect([0, 2000, 5000, 10000, 30000])
+    .withAutomaticReconnect(SIGNALR_RECONNECT_DELAYS_MS)
     .configureLogging(import.meta.env.DEV ? signalR.LogLevel.Information : signalR.LogLevel.Warning)
     .build();
 }

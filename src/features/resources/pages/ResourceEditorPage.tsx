@@ -25,27 +25,20 @@ export default function ResourceEditorPage(): JSX.Element {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-8">
-      {/* Top Navigation & Actions Bar */}
       <EditorTopBar editor={editor} />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column (2 Cols): Resource Details Form */}
         <ResourceDetailsForm editor={editor} />
 
-        {/* Right Column (1 Col): Logo & Sub-Parts Navigation */}
         <ResourceEditorSidebar editor={editor} />
       </div>
 
-      {/* ── Sub-Parts (Chapters / Modules) Section ──────────────────────── */}
       <ResourcePartsSection editor={editor} />
 
-      {/* ── Sub-Part Add/Edit Modal ─────────────────────────────────────── */}
       <PartFormModal editor={editor} />
 
-      {/* ── Sub-Part Delete Confirmation Modal ─────────────────────────── */}
       <DeletePartModal editor={editor} />
 
-      {/* ── Entire Resource Delete Confirmation Modal ───────────────────── */}
       <DeleteResourceModal editor={editor} />
     </div>
   );

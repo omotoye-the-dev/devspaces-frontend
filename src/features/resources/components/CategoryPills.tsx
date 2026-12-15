@@ -1,9 +1,7 @@
 import type { JSX } from "react";
-import {
-  RESOURCE_CATEGORIES,
-  type ResourceCategory,
-} from "@/features/resources/constants/resourceCategories";
+import { RESOURCE_CATEGORIES } from "@/features/resources/constants/resourceCategories";
 import { cn } from "@/shared/lib/utils/cn";
+import type { ResourceCategory } from "@/features/resources/types/resources.types";
 
 export interface CategoryPillsProps {
   selectedCategory: string;

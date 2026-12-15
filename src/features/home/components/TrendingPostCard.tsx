@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { useNavigate } from "react-router-dom";
 import { Avatar, Tag } from "@/shared/ui";
-import type { TrendingPostItem } from "@/features/home/types";
+import type { TrendingPostItem } from "@/features/home/types/home.types";
 import {
   HiOutlineHeart,
   HiOutlineChatBubbleOvalLeft,

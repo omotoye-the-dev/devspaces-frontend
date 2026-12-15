@@ -2,8 +2,12 @@ import type { JSX } from "react";
 import { Avatar, Tooltip } from "@/shared/ui";
 import { useAuthStore } from "@/store";
 import { cn } from "@/shared/lib/utils/cn";
-import { CATEGORIES, type CategoryConfig, type ResourceCategoryType } from "./addResource.config";
+import { CATEGORIES } from "../../constants/addResource.constants";
 import { FiX, FiMaximize2, FiMinimize2, FiChevronDown } from "react-icons/fi";
+import type {
+  CategoryConfig,
+  ResourceCategoryType,
+} from "@/features/resources/types/resources.types";
 
 interface AddResourceHeaderProps {
   category: ResourceCategoryType;
@@ -35,7 +39,6 @@ export function AddResourceHeader({
         isExpanded && "px-4 sm:px-8 pt-4 sm:pt-5",
       )}
     >
-      {/* Left: User Avatar + Category Dropdown Picker */}
       <div className="relative flex items-center gap-2 sm:gap-2.5">
         <Avatar
           name={
@@ -61,7 +64,6 @@ export function AddResourceHeader({
             <FiChevronDown className="w-3 h-3 text-text/50" />
           </button>
 
-          {/* Category Popover Menu */}
           {categoryDropdownOpen && (
             <>
               <div
@@ -97,7 +99,6 @@ export function AddResourceHeader({
         </div>
       </div>
 
-      {/* Right Header Icons */}
       <div className="flex items-center gap-1 text-text/50">
         <Tooltip content={isExpanded ? "Exit full screen" : "Expand full screen"}>
           <button

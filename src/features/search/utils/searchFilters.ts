@@ -1,8 +1,7 @@
 import { getFeedArticles } from "@/features/articles/api/articleApi";
-import type { Tag } from "@/features/articles/api/tagApi";
-import type { ArticleResult, TagResult } from "@/features/search/types";
-
-export const MAX_PER_SECTION = 3;
+import type { ArticleResult, TagResult } from "@/features/search/types/search.types";
+import type { Tag } from "@/features/articles/types/tag.types";
+import { SEARCH_RESULTS_PER_SECTION } from "@/features/search/constants/search.constants";
 
 export function filterArticles(
   items: Awaited<ReturnType<typeof getFeedArticles>>["data"],
@@ -13,7 +12,7 @@ export function filterArticles(
     .filter(
       (a) => a.title?.toLowerCase().includes(lower) || a.excerpt?.toLowerCase().includes(lower),
     )
-    .slice(0, MAX_PER_SECTION)
+    .slice(0, SEARCH_RESULTS_PER_SECTION)
     .map((a) => ({
       kind: "article" as const,
       id: a.id,
@@ -27,8 +26,6 @@ export function filterTags(tags: Tag[], q: string): TagResult[] {
   const lower = q.toLowerCase();
   return tags
     .filter((t) => t.name.toLowerCase().includes(lower))
-    .slice(0, MAX_PER_SECTION)
+    .slice(0, SEARCH_RESULTS_PER_SECTION)
     .map((t) => ({ kind: "tag" as const, name: t.name, slug: t.slug, usageCount: t.usageCount }));
 }
-
-// ─── Component ─────────────────────────────────────────────────────────────────

@@ -1,8 +1,12 @@
 import type { JSX, RefObject } from "react";
 import { Button, Tooltip } from "@/shared/ui";
 import { cn } from "@/shared/lib/utils/cn";
-import type { CategoryConfig, ResourceCategoryType, UploadMode } from "./addResource.config";
 import { FiLink, FiImage, FiBold, FiItalic, FiList } from "react-icons/fi";
+import type {
+  CategoryConfig,
+  ResourceCategoryType,
+  UploadMode,
+} from "@/features/resources/types/resources.types";
 
 interface ComposerFooterProps {
   isExpanded: boolean;
@@ -36,9 +40,7 @@ export function ComposerFooter({
         isExpanded && "px-4 sm:px-8 py-3.5 sm:py-4",
       )}
     >
-      {/* Left Toolbar Icons */}
       <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-        {/* Free form / category indicator pill */}
         <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-white text-xs font-semibold text-text shadow-2xs">
           <span>{currentConfig.icon}</span>
           <span className="capitalize">{category}</span>
@@ -46,7 +48,6 @@ export function ComposerFooter({
 
         <div className="h-4 w-px bg-border mx-1 hidden sm:block" />
 
-        {/* Quick action buttons */}
         <Tooltip content="Upload cover image">
           <button
             type="button"
@@ -74,7 +75,6 @@ export function ComposerFooter({
           </button>
         </Tooltip>
 
-        {/* Markdown Text Formatting icons - hidden on tiny screens to avoid overflow */}
         <div className="hidden sm:flex items-center gap-1">
           <Tooltip content="Bold text (**text**)">
             <button
@@ -111,7 +111,6 @@ export function ComposerFooter({
         </div>
       </div>
 
-      {/* Right Action: Post button */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <Button
           type="button"

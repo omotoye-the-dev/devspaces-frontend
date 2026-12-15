@@ -19,9 +19,6 @@ export function CardSection(): JSX.Element {
   const [bookmarked, setBookmarked] = useState(false);
   return (
     <>
-      {/* ========================================================================= */}
-      {/* 7. CARD COMPONENT SYSTEM                                                 */}
-      {/* ========================================================================= */}
       <section
         id="card"
         className="bg-white rounded-lg border border-border p-6 shadow-xs space-y-6"
@@ -37,7 +34,6 @@ export function CardSection(): JSX.Element {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Card Variant: Default */}
           <Card variant="default">
             <CardHeader
               action={
@@ -62,7 +58,6 @@ export function CardSection(): JSX.Element {
             </CardFooter>
           </Card>
 
-          {/* Card Variant: Interactive */}
           <Card
             variant="interactive"
             onClick={() => {
@@ -94,7 +89,6 @@ export function CardSection(): JSX.Element {
             </CardFooter>
           </Card>
 
-          {/* Card Variant: Gradient */}
           <Card variant="gradient">
             <CardHeader
               action={
@@ -118,7 +112,6 @@ export function CardSection(): JSX.Element {
             </CardFooter>
           </Card>
 
-          {/* In-Page Widget: About The Author */}
           <Card className="space-y-3">
             <div className="flex items-center gap-3">
               <Avatar name="Ayomide Olayode" size="lg" status="online" />
@@ -135,7 +128,6 @@ export function CardSection(): JSX.Element {
             </Button>
           </Card>
 
-          {/* In-Page Widget: Related Discussions */}
           <Card className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-text/50">
               Related Discussions
@@ -153,7 +145,6 @@ export function CardSection(): JSX.Element {
             </div>
           </Card>
 
-          {/* Twin Skeleton Card */}
           <div className="space-y-2">
             <span className="text-xs font-semibold text-text/60">Matching CardSkeleton Twin</span>
             <CardSkeleton hasAvatar lines={2} />

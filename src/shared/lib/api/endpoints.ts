@@ -25,6 +25,9 @@ export const ENDPOINTS = {
     ABOUT: (username: string) => `${API_BASE_URL}/api/v1/users/${username}/about`,
   },
   LEADERBOARD: `${API_BASE_URL}/api/v1/leaderboard`,
+  PEOPLE: {
+    LIST: `${API_BASE_URL}/api/v1/people`,
+  },
   AUTHORS: {
     LIST: `${API_BASE_URL}/api/authors`,
     DETAIL: (id: string) => `${API_BASE_URL}/api/authors/${id}`,

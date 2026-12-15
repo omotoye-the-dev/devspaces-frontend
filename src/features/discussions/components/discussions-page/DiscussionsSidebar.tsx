@@ -4,14 +4,12 @@ import { Button } from "@/shared/ui";
 
 import type { UseDiscussionsPageResult } from "@/features/discussions/hooks/useDiscussionsPage";
 
-/** Posting guidelines and community info. */
 export function DiscussionsSidebar({ page }: { page: UseDiscussionsPageResult }): JSX.Element {
   const { setIsCreateModalOpen } = page;
 
   return (
     <>
       <aside className="w-full lg:w-72 xl:w-80 shrink-0 space-y-4">
-        {/* Ask Question Guidelines Card */}
         <div className="bg-white border border-border rounded-lg p-4 sm:p-5 shadow-2xs space-y-3">
           <h3 className="text-sm font-bold text-text flex items-center gap-2">
             <HiOutlineLightBulb className="w-4 h-4 text-amber-500" />

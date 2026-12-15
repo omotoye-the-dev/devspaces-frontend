@@ -1,12 +1,11 @@
 import type { JSX } from "react";
 import { FiTrash2, FiPlus, FiEdit2, FiExternalLink, FiLayers } from "react-icons/fi";
 import { Button, EmptyState } from "@/shared/ui";
-import { isPartAFile } from "@/features/resources/types/resources.types";
 import { cn } from "@/shared/lib/utils/cn";
 
 import type { UseResourceEditorResult } from "@/features/resources/hooks/useResourceEditor";
+import { isPartAFile } from "@/features/resources/utils/resourcePart";
 
-/** Chapters / modules list with add, edit and delete. */
 export function ResourcePartsSection({ editor }: { editor: UseResourceEditorResult }): JSX.Element {
   const { parts, setPartToDelete, handleOpenAddPartModal, handleOpenEditPartModal } = editor;
 

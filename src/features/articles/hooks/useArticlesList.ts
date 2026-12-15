@@ -4,14 +4,15 @@ import { getFeedArticles, likeArticle, saveArticle } from "@/features/articles/a
 import { toast } from "@/shared/hooks/useToast";
 import { useRequireAuth } from "@/features/auth/hooks/useRequireAuth";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-import { type DisplayArticle, mapArticle } from "@/features/articles/utils/articleListMappers";
+import { mapArticle } from "@/features/articles/utils/articleListMappers";
+import type { ArticleListItem } from "@/features/articles/types/article.types";
 
 /** Article list: feed tabs, search, tag filter, layout, paging and like/save. */
 export function useArticlesList() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [articles, setArticles] = useState<DisplayArticle[]>([]);
+  const [articles, setArticles] = useState<ArticleListItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
@@ -21,7 +22,6 @@ export function useArticlesList() {
   const topRef = useRef<HTMLDivElement | null>(null);
   const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
 
-  // Show the floating arrow once the layout's scroll container is scrolled a bit
   useEffect(() => {
     let scroller: HTMLElement | null = topRef.current?.parentElement ?? null;
     while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) {
@@ -43,7 +43,6 @@ export function useArticlesList() {
 
   const PAGE_SIZE = 10;
 
-  // Initial feed load
   useEffect(() => {
     let isSubscribed = true;
 
@@ -109,7 +108,6 @@ export function useArticlesList() {
     };
   }, []);
 
-  // Fetch next page for endless scroll
   const loadMore = useCallback(async (): Promise<void> => {
     if (!hasNextPage || isLoading || isLoadingMore) return;
 
@@ -169,7 +167,6 @@ export function useArticlesList() {
     }
   }, [hasNextPage, isLoading, isLoadingMore, page]);
 
-  // Infinite scroll intersection observer
   useEffect(() => {
     if (!hasNextPage || isLoading || isLoadingMore) return;
 
@@ -218,7 +215,6 @@ export function useArticlesList() {
         toast.success("Saved to bookmarks");
       }
     } catch (err: unknown) {
-      // Revert on failure
       setBookmarkedIds((prev) => {
         const next = new Set(prev);
         if (isCurrentlyBookmarked) {
@@ -241,7 +237,6 @@ export function useArticlesList() {
     const prevLikes = target.likes ?? 0;
     const newLikes = Math.max(0, prevLikes + (wasLiked ? -1 : 1));
 
-    // Immediate optimistic update
     setArticles((prev) =>
       prev.map((art) =>
         art.id === articleId
@@ -257,7 +252,6 @@ export function useArticlesList() {
     try {
       await likeArticle(articleId);
     } catch (err: unknown) {
-      // Revert on failure
       setArticles((prev) =>
         prev.map((art) =>
           art.id === articleId

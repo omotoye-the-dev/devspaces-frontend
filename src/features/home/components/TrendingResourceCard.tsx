@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { useNavigate } from "react-router-dom";
 import { Tag } from "@/shared/ui";
-import type { TrendingResourceItem } from "@/features/home/types";
+import type { TrendingResourceItem } from "@/features/home/types/home.types";
 import { HiOutlineArrowTopRightOnSquare } from "react-icons/hi2";
 import { LuPackage } from "react-icons/lu";
 

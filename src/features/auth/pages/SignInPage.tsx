@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { FaGithub } from "react-icons/fa";
 import { CiLock } from "react-icons/ci";
 import { MdOutlineEmail } from "react-icons/md";
@@ -12,20 +11,7 @@ import { toast } from "@/shared/hooks/useToast";
 import { initiateOAuth, signIn } from "@/features/auth/api/auth.api";
 import { useAuthStore } from "@/store";
 import { getApiErrorMessage } from "@/shared/lib/utils/apiError";
-
-const signInSchema = z.object({
-  usernameOrEmail: z
-    .string()
-    .min(1, "Username or email is required")
-    .refine((val) => !val.startsWith(" "), "Username or email cannot start with a space"),
-  password: z
-    .string()
-    .min(1, "Password is required")
-    .refine((val) => !val.startsWith(" "), "Password cannot start with a space"),
-  rememberMe: z.boolean().optional(),
-});
-
-type SignInFormData = z.infer<typeof signInSchema>;
+import { signInSchema, type SignInFormData } from "@/features/auth/schemas/authSchemas";
 
 export default function SignInPage() {
   const navigate = useNavigate();
@@ -78,13 +64,11 @@ export default function SignInPage() {
 
   return (
     <div className="shadow-xl sm:shadow-2xl rounded-lg flex flex-col gap-2.5 p-4 sm:p-6 items-center w-full max-w-md bg-white border border-border my-auto">
-      {/* Mobile Brand Logo */}
       <div className="lg:hidden flex items-center justify-center gap-1.5 pb-0.5">
         <span className="font-mono font-bold text-primary text-base leading-none">&lt;/&gt;</span>
         <span className="font-bold text-lg text-text tracking-tight">DevSpace</span>
       </div>
 
-      {/* Header */}
       <div className="text-center space-y-0.5 w-full">
         <h1 className="text-text font-black leading-tight font-inter text-lg sm:text-lg tracking-tight">
           Welcome back
@@ -92,7 +76,6 @@ export default function SignInPage() {
         <p className="text-text/70 text-xs sm:text-sm">Sign in to continue to DevSpace</p>
       </div>
 
-      {/* Sign-In Form */}
       <form onSubmit={handleSubmit(submitHandler)} className="flex flex-col w-full gap-2 pt-1">
         <FormInput
           label="Username or Email"
@@ -146,7 +129,6 @@ export default function SignInPage() {
         </Button>
       </form>
 
-      {/* Divider */}
       <div className="my-4 flex w-full items-center gap-3">
         <div className="h-px flex-1 bg-slate-200" />
 
@@ -155,7 +137,6 @@ export default function SignInPage() {
         <div className="h-px flex-1 bg-slate-200" />
       </div>
 
-      {/* Social Logins */}
       <div className="flex gap-2 justify-center items-center w-full">
         <Button
           type="button"
@@ -179,7 +160,6 @@ export default function SignInPage() {
         </Button>
       </div>
 
-      {/* Footer Navigation */}
       <div className="text-center text-base text-text/70">
         New to DevSpace?{" "}
         <Link
@@ -190,7 +170,6 @@ export default function SignInPage() {
         </Link>
       </div>
 
-      {/* Terms & Privacy */}
       <p className="text-text/50 text-[11px] text-center leading-tight">
         By continuing, you agree to DevSpace's{" "}
         <span className="text-primary hover:underline cursor-pointer">terms of service</span> and{" "}

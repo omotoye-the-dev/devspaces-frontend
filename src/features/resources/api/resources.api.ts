@@ -1,8 +1,6 @@
 import { apiClient } from "@/shared/lib/api/client";
 import { ENDPOINTS } from "@/shared/lib/api/endpoints";
 import type {
-  ApiResponse,
-  PaginatedResponse,
   ResourceDetail,
   ResourceListItem,
   ResourceCategoryItem,
@@ -14,17 +12,14 @@ import type {
   AddResourcePartInput,
   UpdateResourcePartInput,
   ReorderPartItem,
-  VoteAction,
   VoteResourceResponseData,
   DownloadResourceResponseData,
   LinkPreviewResponseData,
   ResourcePart,
 } from "@/features/resources/types/resources.types";
+import type { VoteAction } from "@/features/resources/constants/resourceEnums";
+import type { ApiResponse, PaginatedResponse } from "@/shared/types/api.types";
 
-/**
- * Uploads a standalone logo/cover image for a resource.
- * POST /api/resources/upload-image
- */
 export async function uploadResourceImage(
   file: File,
 ): Promise<ApiResponse<UploadImageResponseData>> {
@@ -44,10 +39,6 @@ export async function uploadResourceImage(
   return response.data;
 }
 
-/**
- * Uploads a standalone raw document or file attachment before or alongside resource creation.
- * POST /api/resources/upload-file
- */
 export async function uploadResourceFile(file: File): Promise<ApiResponse<UploadFileResponseData>> {
   const formData = new FormData();
   formData.append("file", file);
@@ -65,10 +56,6 @@ export async function uploadResourceFile(file: File): Promise<ApiResponse<Upload
   return response.data;
 }
 
-/**
- * Creates and publishes a new resource via multipart/form-data.
- * POST /api/resources
- */
 export async function createResource(
   payload: CreateResourceInput,
 ): Promise<ApiResponse<ResourceDetail>> {
@@ -109,10 +96,6 @@ export async function createResource(
   return response.data;
 }
 
-/**
- * Searches and browses the resources feed with filtering, search query, and pagination.
- * GET /api/resources
- */
 export async function getResources(
   params?: ResourceQueryParams,
 ): Promise<PaginatedResponse<ResourceListItem>> {
@@ -126,10 +109,6 @@ export async function getResources(
   return response.data;
 }
 
-/**
- * Fetches the current user's saved (bookmarked) resources.
- * GET /api/resources/saved
- */
 export async function getSavedResources(
   params?: ResourceQueryParams,
 ): Promise<PaginatedResponse<ResourceListItem>> {
@@ -143,10 +122,6 @@ export async function getSavedResources(
   return response.data;
 }
 
-/**
- * Fetches the current user's resource viewing/download history.
- * GET /api/resources/history
- */
 export async function getResourceHistory(
   params?: ResourceQueryParams,
 ): Promise<PaginatedResponse<ResourceListItem>> {
@@ -160,20 +135,12 @@ export async function getResourceHistory(
   return response.data;
 }
 
-/**
- * Fetches full resource details by ID including sub-parts.
- * GET /api/resources/{id}
- */
 export async function getResourceById(id: string): Promise<ApiResponse<ResourceDetail>> {
   const response = await apiClient.get<ApiResponse<ResourceDetail>>(ENDPOINTS.RESOURCES.DETAIL(id));
 
   return response.data;
 }
 
-/**
- * Returns available categories in use along with live resource counts.
- * GET /api/resources/categories
- */
 export async function getResourceCategories(): Promise<ApiResponse<ResourceCategoryItem[]>> {
   const response = await apiClient.get<ApiResponse<ResourceCategoryItem[]>>(
     ENDPOINTS.RESOURCES.CATEGORIES,
@@ -185,10 +152,6 @@ export async function getResourceCategories(): Promise<ApiResponse<ResourceCateg
 // In-memory cache for scraped link previews to prevent rate-limiting (429) and duplicate fetches
 const linkPreviewCache = new Map<string, ApiResponse<LinkPreviewResponseData>>();
 
-/**
- * Scrapes OpenGraph tags for external links in real time.
- * POST /api/resources/preview-link
- */
 export async function previewLink(url: string): Promise<ApiResponse<LinkPreviewResponseData>> {
   const normalized = url.trim();
   const cached = linkPreviewCache.get(normalized);
@@ -205,10 +168,6 @@ export async function previewLink(url: string): Promise<ApiResponse<LinkPreviewR
   return response.data;
 }
 
-/**
- * Updates an existing resource via multipart/form-data.
- * PUT /api/resources/{id}
- */
 export async function updateResource(
   id: string,
   payload: UpdateResourceInput,
@@ -254,10 +213,6 @@ export async function updateResource(
   return response.data;
 }
 
-/**
- * Permanently deletes a resource.
- * DELETE /api/resources/{id}
- */
 export async function deleteResource(id: string): Promise<ApiResponse<unknown>> {
   const response = await apiClient.delete<ApiResponse<unknown>>(ENDPOINTS.RESOURCES.DETAIL(id));
 
@@ -283,20 +238,12 @@ export async function voteResource(
   return response.data;
 }
 
-/**
- * Saves or unsaves (bookmarks) a resource.
- * POST /api/resources/{id}/save?saved=true (or saved=false)
- */
 export async function saveResource(id: string, saved: boolean): Promise<ApiResponse<unknown>> {
   const response = await apiClient.post<ApiResponse<unknown>>(ENDPOINTS.RESOURCES.SAVE(id, saved));
 
   return response.data;
 }
 
-/**
- * Initializes download for a resource or a specific sub-part.
- * POST /api/resources/{id}/download?partId=...
- */
 export async function downloadResource(
   id: string,
   partId?: string,
@@ -308,10 +255,6 @@ export async function downloadResource(
   return response.data;
 }
 
-/**
- * Adds a sub-part (chapter/lesson) to an existing resource.
- * POST /api/resources/{id}/parts
- */
 export async function addResourcePart(
   resourceId: string,
   payload: AddResourcePartInput,
@@ -346,10 +289,6 @@ export async function addResourcePart(
   return response.data;
 }
 
-/**
- * Updates a specific sub-part of an existing resource.
- * PUT /api/resources/{id}/parts/{partId}
- */
 export async function updateResourcePart(
   resourceId: string,
   partId: string,
@@ -388,10 +327,6 @@ export async function updateResourcePart(
   return response.data;
 }
 
-/**
- * Permanently deletes a specific sub-part of a resource.
- * DELETE /api/resources/{id}/parts/{partId}
- */
 export async function deleteResourcePart(
   resourceId: string,
   partId: string,
@@ -403,10 +338,6 @@ export async function deleteResourcePart(
   return response.data;
 }
 
-/**
- * Reorders parts of a resource.
- * PUT /api/resources/{id}/parts/reorder
- */
 export async function reorderResourceParts(
   resourceId: string,
   parts: ReorderPartItem[],

@@ -5,7 +5,6 @@ import { cn } from "@/shared/lib/utils/cn";
 import { CATEGORIES } from "@/features/resources/constants/editorCategories";
 import type { UseResourceEditorResult } from "@/features/resources/hooks/useResourceEditor";
 
-/** General information form: title, category, access type, URL/file, description, tags. */
 export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResult }): JSX.Element {
   const {
     isSaving,
@@ -43,7 +42,6 @@ export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResul
             <span className="text-xs text-text/50">PUT /api/Resources/{id}</span>
           </div>
 
-          {/* Title */}
           <div className="space-y-1.5">
             <label htmlFor="res-title" className="block text-xs font-semibold text-text">
               Title <span className="text-rose-500">*</span>
@@ -57,7 +55,6 @@ export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResul
             />
           </div>
 
-          {/* Category & Access Type */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label htmlFor="res-cat" className="block text-xs font-semibold text-text">
@@ -111,7 +108,6 @@ export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResul
             </div>
           </div>
 
-          {/* External URL (if Link) */}
           {accessType === 1 && (
             <div className="space-y-1.5">
               <label htmlFor="res-url" className="block text-xs font-semibold text-text">
@@ -127,7 +123,6 @@ export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResul
             </div>
           )}
 
-          {/* Resource File Replacement (if File) */}
           {accessType === 0 && (
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-text">
@@ -153,7 +148,6 @@ export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResul
             </div>
           )}
 
-          {/* Description */}
           <div className="space-y-1.5">
             <label htmlFor="res-desc" className="block text-xs font-semibold text-text">
               Description
@@ -167,7 +161,6 @@ export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResul
             />
           </div>
 
-          {/* Tags Input */}
           <div className="space-y-2">
             <label htmlFor="res-tags" className="block text-xs font-semibold text-text">
               Tags
@@ -213,7 +206,6 @@ export function ResourceDetailsForm({ editor }: { editor: UseResourceEditorResul
             )}
           </div>
 
-          {/* Save Button */}
           <div className="pt-2 flex justify-end">
             <Button
               type="submit"

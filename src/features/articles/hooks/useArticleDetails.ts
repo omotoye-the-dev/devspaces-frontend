@@ -19,22 +19,7 @@ import { useAuthStore } from "@/store";
 import { useLiveHub } from "@/shared/hooks/useLiveHub";
 import { countAllComments } from "@/features/articles/utils/commentTree";
 import { invalidateArticles, removeArticleFromCache } from "@/features/articles/api/articleQueries";
-
-export interface DisplayArticle extends Article {
-  authorName?: string;
-  authorUserName?: string;
-  authorAvatar?: string;
-}
-
-/** Cached snapshot behind the article page (article + the reader's interaction state). */
-interface ArticleDetailState {
-  article: DisplayArticle | null;
-  isLiked: boolean;
-  isBookmarked: boolean;
-  isFollowing: boolean;
-  likeCount: number;
-  commentCount: number;
-}
+import type { ArticleDetail, ArticleDetailState } from "@/features/articles/types/article.types";
 
 /**
  * Loads an article (plus its comment count), keeps it in sync with live updates,
@@ -91,7 +76,7 @@ export function useArticleDetails(id: string | undefined) {
         );
         const articleAuthor = data.author as Record<string, unknown> | undefined;
 
-        const displayArticle: DisplayArticle = {
+        const displayArticle: ArticleDetail = {
           ...data,
 
           authorName: typeof articleAuthor?.name === "string" ? articleAuthor.name : undefined,
@@ -143,7 +128,6 @@ export function useArticleDetails(id: string | undefined) {
   const [likeCount, setLikeCount] = useCacheField(queryKey, data, "likeCount", 0);
   const [commentCount, setCommentCount] = useCacheField(queryKey, data, "commentCount", 0);
 
-  // Real-time updates via SignalR (/ws/hub/posts/{id}/live)
   useLiveHub({
     type: "post",
     id,

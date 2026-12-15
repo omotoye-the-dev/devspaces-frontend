@@ -33,7 +33,6 @@ export default function ResourcesPage(): JSX.Element {
 
   return (
     <div className="flex h-full w-full bg-background overflow-hidden">
-      {/* In-page Left Sidebar with Live Counts */}
       <ResourceSidebar
         selectedCategory={selectedCategory}
         onSelectCategory={handleSelectCategory}
@@ -41,18 +40,13 @@ export default function ResourcesPage(): JSX.Element {
         counts={categoryCounts}
       />
 
-      {/* Main Content Container */}
       <section className="flex-1 h-full overflow-y-auto p-3.5 sm:p-6 lg:p-8">
-        {/* Header row */}
         <ResourcesHeader list={list} />
 
-        {/* Search Input */}
         <ResourcesSearch list={list} />
 
-        {/* Categories Pills & Sort dropdown */}
         <ResourcesFilters list={list} />
 
-        {/* Results metadata bar */}
         {!isLoading && !error && (
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-text/60 pt-3 sm:pt-4 pb-1">
             <span className="truncate">
@@ -72,11 +66,9 @@ export default function ResourcesPage(): JSX.Element {
           </div>
         )}
 
-        {/* Main Feed Content */}
         <ResourcesFeed list={list} />
       </section>
 
-      {/* Add Resource Modal */}
       {isModalOpen && (
         <AddResourceModal
           open={isModalOpen}
@@ -86,7 +78,6 @@ export default function ResourcesPage(): JSX.Element {
         />
       )}
 
-      {/* Resource Detail Modal */}
       {selectedDetailId !== null && (
         <ResourceDetailModal
           resourceId={selectedDetailId}

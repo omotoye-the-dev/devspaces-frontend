@@ -5,7 +5,6 @@ import { cn } from "@/shared/lib/utils/cn";
 
 import type { UseResourceEditorResult } from "@/features/resources/hooks/useResourceEditor";
 
-/** Add / edit chapter modal. */
 export function PartFormModal({ editor }: { editor: UseResourceEditorResult }): JSX.Element {
   const {
     isPartModalOpen,

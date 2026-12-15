@@ -6,7 +6,6 @@ import { ArticleSearchDropdown } from "@/features/articles/components/ArticleSea
 
 import type { UseArticlesListResult } from "@/features/articles/hooks/useArticlesList";
 
-/** Search, feed/sort controls, layout toggle and active tag chip. */
 export function ArticlesFilterBar({ list }: { list: UseArticlesListResult }): JSX.Element {
   const {
     searchQuery,
@@ -24,7 +23,6 @@ export function ArticlesFilterBar({ list }: { list: UseArticlesListResult }): JS
     <>
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-          {/* Search container with 2-column dropdown */}
           <div className="relative flex-1 max-w-xl">
             <Input
               value={searchQuery}
@@ -69,7 +67,6 @@ export function ArticlesFilterBar({ list }: { list: UseArticlesListResult }): JS
             />
           </div>
 
-          {/* Layout toggle */}
           <div className="flex items-center bg-white border border-border rounded-lg overflow-hidden shrink-0 self-end sm:self-auto shadow-2xs">
             <button
               type="button"
@@ -100,11 +97,10 @@ export function ArticlesFilterBar({ list }: { list: UseArticlesListResult }): JS
           </div>
         </div>
 
-        {/* Active tag filter indicator */}
         {selectedCategory !== "All" && (
           <div className="flex items-center gap-2 pt-0.5">
             <span className="text-xs text-text/50 font-medium">Filtered by tag:</span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white shadow-[0_0_12px_rgba(99,102,241,0.6)]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white shadow-glow-primary-sm">
               #{selectedCategory}
               <button
                 type="button"
